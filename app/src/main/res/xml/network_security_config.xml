@@ -1,11 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <network-security-config>
-    <!-- Deny unencrypted HTTP for all destinations by default. -->
+    <!-- Keep cleartext disabled globally. -->
     <base-config cleartextTrafficPermitted="false" />
-
-    <!-- Permit HTTP only for the two loopback forms used by local Termux MCP. -->
+    <!-- Exact loopback endpoint used by Termux MCP. -->
     <domain-config cleartextTrafficPermitted="true">
-        <domain>localhost</domain>
-        <domain>127.0.0.1</domain>
+        <domain includeSubdomains="false">127.0.0.1</domain>
     </domain-config>
 </network-security-config>
