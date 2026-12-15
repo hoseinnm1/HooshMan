@@ -1,11 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <network-security-config>
-    <!-- Keep cleartext disabled by default for every non-loopback destination. -->
+    <!-- Deny unencrypted HTTP for all destinations by default. -->
     <base-config cleartextTrafficPermitted="false" />
 
-    <!-- The Termux MCP server runs on this same Android device. -->
+    <!-- Permit HTTP only for the loopback hostname used by the on-device Termux MCP server. -->
     <domain-config cleartextTrafficPermitted="true">
         <domain>localhost</domain>
-        <domain>127.0.0.1</domain>
     </domain-config>
 </network-security-config>
