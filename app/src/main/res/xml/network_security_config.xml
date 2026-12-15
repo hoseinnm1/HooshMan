@@ -3,8 +3,9 @@
     <!-- Deny unencrypted HTTP for all destinations by default. -->
     <base-config cleartextTrafficPermitted="false" />
 
-    <!-- Permit HTTP only for the loopback hostname used by the on-device Termux MCP server. -->
+    <!-- Permit HTTP only for the two loopback forms used by local Termux MCP. -->
     <domain-config cleartextTrafficPermitted="true">
         <domain>localhost</domain>
+        <domain>127.0.0.1</domain>
     </domain-config>
 </network-security-config>
