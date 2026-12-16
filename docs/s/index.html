@@ -242,8 +242,8 @@
       <h1 id="chat-title">در حال بازکردن گفت‌وگوی اشتراکی…</h1>
       <p id="chat-meta" class="meta-line">اطلاعات گفت‌وگو در همین مرورگر رمزگشایی می‌شود.</p>
       <div class="actions">
-        <a id="open-solus-btn" class="btn btn-primary" href="solus://share">بازکردن در هوش من</a>
-        <a class="btn btn-secondary" href="https://github.com/hoseinnm1/Solus/releases" rel="noopener noreferrer">دریافت هوش من از گیت‌هاب</a>
+        <a id="open-hooshman-btn" class="btn btn-primary" href="solus://share">بازکردن در هوش من</a>
+        <a class="btn btn-secondary" href="https://github.com/hoseinnm1/HooshMan/releases" rel="noopener noreferrer">دریافت هوش من از گیت‌هاب</a>
       </div>
     </section>
 
@@ -261,7 +261,7 @@
       const MAX_DECOMPRESSED_BYTES = 2 * 1024 * 1024;
       const titleEl = document.getElementById('chat-title');
       const metaEl = document.getElementById('chat-meta');
-      const openBtn = document.getElementById('open-solus-btn');
+      const openBtn = document.getElementById('open-hooshman-btn');
       const previewCard = document.getElementById('preview-card');
       const پیامEl = document.getElementById('پیام');
       const errorCard = document.getElementById('error-card');
@@ -388,7 +388,7 @@
 
         const isAndroid = /Android/i.test(navigator.userAgent || '');
         const customUri = `solus://share#v1=${token}`;
-        const fallbackUrl = encodeURIComponent('https://github.com/hoseinnm1/Solus/releases');
+        const fallbackUrl = encodeURIComponent('https://github.com/hoseinnm1/HooshMan/releases');
         const intentUri = `intent://share#v1=${token}#Intent;scheme=solus;package=com.shounak.localmeshai;S.browser_fallback_url=${fallbackUrl};end`;
         openBtn.setAttribute('href', isAndroid ? intentUri : customUri);
 
