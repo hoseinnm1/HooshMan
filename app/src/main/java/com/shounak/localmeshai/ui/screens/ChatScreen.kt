@@ -8648,9 +8648,43 @@ internal fun ToolUseChip(uses: List<com.shounak.localmeshai.ai.tools.ToolUse>, m
             Text("Used ${uses.map { it.name }.distinct().joinToString()} ${if (expanded) "▴" else "▾"}",
                 style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
             if (expanded) uses.forEach { use ->
-                val arguments = runCatching { org.json.JSONObject(use.arguments).optString("expression", use.arguments) }.getOrDefault(use.arguments)
-                Text("${use.name}: $arguments = ${use.result}", style = MaterialTheme.typography.bodySmall,
+                val context = LocalContext.current
+                val prettyArguments = runCatching { org.json.JSONObject(use.arguments).toString(2) }
+                    .recoverCatching { org.json.JSONArray(use.arguments).toString(2) }
+                    .getOrDefault(use.arguments)
+                val prettyResult = runCatching { org.json.JSONObject(use.result).toString(2) }
+                    .recoverCatching { org.json.JSONArray(use.result).toString(2) }
+                    .getOrDefault(use.result)
+                Text(use.name, style = MaterialTheme.typography.titleSmall,
+                    color = MaterialTheme.colorScheme.primary)
+                Text("Input", style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
+                SelectionContainer {
+                    Text(prettyArguments, modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                        style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace),
+                        textAlign = TextAlign.Left, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween) {
+                    Text("Raw tool result", style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    IconButton(onClick = {
+                        val clipboard = context.getSystemService(android.content.Context.CLIPBOARD_SERVICE)
+                            as android.content.ClipboardManager
+                        clipboard.setPrimaryClip(android.content.ClipData.newPlainText("MCP tool result", prettyResult))
+                    }) {
+                        Icon(AppIcons.Copy, contentDescription = "Copy raw tool result",
+                            tint = MaterialTheme.colorScheme.primary)
+                    }
+                }
+                Surface(color = MaterialTheme.colorScheme.surfaceContainerLowest,
+                    shape = RoundedCornerShape(8.dp)) {
+                    SelectionContainer {
+                        Text(prettyResult, modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())
+                            .padding(10.dp), style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace),
+                            textAlign = TextAlign.Left, color = MaterialTheme.colorScheme.onSurface)
+                    }
+                }
                 ToolSkillResultContent(use)
             }
         }
