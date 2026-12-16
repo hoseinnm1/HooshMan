@@ -5,7 +5,7 @@
 **Created by حسین · سازنده: حسین**
 
 
-<img src="https://github.com/user-attachments/assets/6d0fec0c-5f12-4c6d-83b4-9478065aca5b" width="160" alt="HooshMan logo" />
+<img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3FJlPFArNoeuSQxLSZ5Tubl6Zxn/d734a778-926f-4003-b387-1ce2a45b4139.png" width="240" alt="HooshMan app logo" />
 
 # HooshMan
 
