@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="fa" dir="rtl">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark light">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
-  <title>Solus — Shared Offline Chat</title>
+  <title>هوش من — گفت‌وگوی اشتراکی آفلاین</title>
   <style>
     :root {
       --bg: #080a10;
@@ -177,7 +177,7 @@
       border-color: var(--border-accent);
     }
 
-    .messages {
+    .پیام {
       display: flex;
       flex-direction: column;
       gap: 0.85rem;
@@ -236,19 +236,19 @@
   <main class="container">
     <section class="glass-card" aria-labelledby="chat-title">
       <div class="brand-row">
-        <span class="brand-badge"><span class="dot" aria-hidden="true"></span>Solus Shared Chat</span>
-        <span class="privacy-pill">Zero-server link · Data stays in URL fragment</span>
+        <span class="brand-badge"><span class="dot" aria-hidden="true"></span>گفت‌وگوی اشتراکی هوش من</span>
+        <span class="privacy-pill">لینک بدون سرور · داده‌ها در نشانی همین صفحه نگهداری می‌شوند</span>
       </div>
-      <h1 id="chat-title">Opening shared conversation…</h1>
-      <p id="chat-meta" class="meta-line">Decoding payload locally in your browser.</p>
+      <h1 id="chat-title">در حال بازکردن گفت‌وگوی اشتراکی…</h1>
+      <p id="chat-meta" class="meta-line">اطلاعات گفت‌وگو در همین مرورگر رمزگشایی می‌شود.</p>
       <div class="actions">
-        <a id="open-solus-btn" class="btn btn-primary" href="solus://share">Open in Solus</a>
-        <a class="btn btn-secondary" href="https://github.com/ShounakPatra/Solus/releases" rel="noopener noreferrer">Download Solus (GitHub Releases)</a>
+        <a id="open-solus-btn" class="btn btn-primary" href="solus://share">بازکردن در هوش من</a>
+        <a class="btn btn-secondary" href="https://github.com/hoseinnm1/Solus/releases" rel="noopener noreferrer">دریافت هوش من از گیت‌هاب</a>
       </div>
     </section>
 
     <section id="preview-card" class="glass-card" hidden>
-      <div id="messages" class="messages" aria-live="polite"></div>
+      <div id="پیام" class="پیام" aria-live="polite"></div>
     </section>
 
     <section id="error-card" class="glass-card" hidden>
@@ -263,13 +263,13 @@
       const metaEl = document.getElementById('chat-meta');
       const openBtn = document.getElementById('open-solus-btn');
       const previewCard = document.getElementById('preview-card');
-      const messagesEl = document.getElementById('messages');
+      const پیامEl = document.getElementById('پیام');
       const errorCard = document.getElementById('error-card');
       const errorText = document.getElementById('error-text');
 
       function showError(msg) {
-        titleEl.textContent = 'Shared Solus Chat';
-        metaEl.textContent = 'Offline link bridge';
+        titleEl.textContent = 'گفت‌وگوی اشتراکی هوش من';
+        metaEl.textContent = 'پل ارتباطی آفلاین';
         errorText.textContent = msg;
         errorCard.hidden = false;
       }
@@ -298,7 +298,7 @@
 
       async function decompressGzipBounded(bytes) {
         if (typeof DecompressionStream === 'undefined') {
-          throw new Error('This browser does not support DecompressionStream("gzip"). Tap "Open in Solus" above to view in the app.');
+          throw new Error('This browser does not support DecompressionStream("gzip"). Tap "بازکردن در هوش من" above to view in the app.');
         }
         const ds = new DecompressionStream('gzip');
         const stream = new Blob([bytes]).stream().pipeThrough(ds);
@@ -311,7 +311,7 @@
           total += value.byteLength;
           if (total > MAX_DECOMPRESSED_BYTES) {
             await reader.cancel();
-            throw new Error('Shared payload exceeds the 2 MB safety limit.');
+            throw new Error('حجم اطلاعات اشتراکی از محدودیت ایمنی ۲ مگابایت بیشتر است.');
           }
           chunks.push(value);
         }
@@ -347,18 +347,18 @@
 
       function renderChat(payload) {
         if (!payload || payload.v !== 1 || !Array.isArray(payload.m) || payload.m.length === 0) {
-          showError('This shared link has an unrecognized format.');
+          showError('ساختار این پیوند اشتراکی شناخته‌شده نیست.');
           return;
         }
-        const title = typeof payload.title === 'string' && payload.title.trim() ? payload.title.trim() : 'Shared Solus Chat';
+        const title = typeof payload.title === 'string' && payload.title.trim() ? payload.title.trim() : 'گفت‌وگوی اشتراکی هوش من';
         titleEl.textContent = title;
-        const metaParts = [`${payload.m.length} messages`];
+        const metaParts = [`${payload.m.length} پیام`];
         if (typeof payload.model === 'string' && payload.model.trim()) {
-          metaParts.push(`Model: ${payload.model.trim()}`);
+          metaParts.push(`مدل: ${payload.model.trim()}`);
         }
         metaEl.textContent = metaParts.join(' · ');
 
-        messagesEl.replaceChildren();
+        پیامEl.replaceChildren();
         for (const entry of payload.m) {
           if (!Array.isArray(entry) || entry.length < 2) continue;
           const roleRaw = String(entry[0]).toLowerCase();
@@ -370,11 +370,11 @@
 
           const roleEl = document.createElement('div');
           roleEl.className = 'msg-role';
-          roleEl.textContent = isUser ? 'User' : 'Solus';
+          roleEl.textContent = isUser ? 'کاربر' : 'هوش من';
           card.appendChild(roleEl);
 
           renderMessageText(card, text);
-          messagesEl.appendChild(card);
+          پیامEl.appendChild(card);
         }
         previewCard.hidden = false;
       }
@@ -382,13 +382,13 @@
       async function boot() {
         const token = extractV1Token(window.location.hash);
         if (!token) {
-          showError('No shared chat payload found in this URL (#v1=...).');
+          showError('اطلاعات گفت‌وگوی اشتراکی در این پیوند پیدا نشد.');
           return;
         }
 
         const isAndroid = /Android/i.test(navigator.userAgent || '');
         const customUri = `solus://share#v1=${token}`;
-        const fallbackUrl = encodeURIComponent('https://github.com/ShounakPatra/Solus/releases');
+        const fallbackUrl = encodeURIComponent('https://github.com/hoseinnm1/Solus/releases');
         const intentUri = `intent://share#v1=${token}#Intent;scheme=solus;package=com.shounak.localmeshai;S.browser_fallback_url=${fallbackUrl};end`;
         openBtn.setAttribute('href', isAndroid ? intentUri : customUri);
 
@@ -404,7 +404,7 @@
           const payload = JSON.parse(jsonText);
           renderChat(payload);
         } catch (err) {
-          showError(err && err.message ? err.message : 'Unable to decode this shared conversation.');
+          showError(err && err.message ? err.message : 'رمزگشایی گفت‌وگوی اشتراکی ممکن نشد.');
         }
       }
 
