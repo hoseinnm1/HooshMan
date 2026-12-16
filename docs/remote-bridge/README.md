@@ -1,16 +1,16 @@
-# Solus Remote Bridge — Architecture and Security Plan
+# HooshMan Remote Bridge — Architecture and Security Plan
 
 Status: design baseline (not yet deployed)
 
 ## Goal
 
-Allow an explicitly enrolled Solus Android device to receive narrowly-scoped tasks from a remote MCP service and return results, without exposing an inbound port on the phone.
+Allow an explicitly enrolled HooshMan Android device to receive narrowly-scoped tasks from a remote MCP service and return results, without exposing an inbound port on the phone.
 
 ## Selected deployment shape
 
 - Cloud edge: Cloudflare Worker serving the remote MCP endpoint over HTTPS.
 - Per-device mailbox: Cloudflare Durable Object with SQLite storage, keyed by a random device identifier.
-- Android transport: Solus-initiated outbound HTTPS long-poll/poll requests. No public listener on Android.
+- Android transport: HooshMan-initiated outbound HTTPS long-poll/poll requests. No public listener on Android.
 - ChatGPT integration: remote MCP over Streamable HTTP, with OAuth-based authorization where supported by the selected ChatGPT surface.
 - Existing Termux MCP remains a separate local integration. The cloud bridge must not expose the Termux endpoint or arbitrary shell access.
 
@@ -24,23 +24,23 @@ Cloudflare is the initial implementation target because it supports HTTPS Worker
 4. The relay stores only bounded, short-lived task envelopes and results. Add expiry, maximum payload size, request rate limits, replay protection, and per-device isolation.
 5. The relay must not accept arbitrary shell commands, arbitrary URLs, or arbitrary tool names.
 6. Tools are allowlisted and schema-validated. Read-only device diagnostics are the first enabled capability.
-7. Mutating operations remain disabled until a separate per-tool approval and explicit confirmation flow is implemented in Solus.
+7. Mutating operations remain disabled until a separate per-tool approval and explicit confirmation flow is implemented in HooshMan.
 8. Audit events contain task IDs, tool IDs, timestamps, and outcomes only; avoid recording message bodies or personal content.
 9. Disconnect/revoke must immediately stop task delivery to the device.
 10. No cloud bridge starts automatically after installation. The user must explicitly enable it and accept the data-flow disclosure.
 
 ### Important encryption distinction
 
-V1 provides transport encryption (HTTPS/TLS) and encrypted-at-rest storage for relay secrets and persisted data where supported by the platform. The relay must process MCP tool arguments to route and validate tasks, so this version is **not end-to-end encrypted against the relay operator**. Do not describe it as E2EE. True end-to-end payload encryption would require a compatible client-side key exchange and encryption/decryption on both the ChatGPT-side client and Solus; ordinary ChatGPT custom MCP calls do not provide that device-specific cryptographic client automatically.
+V1 provides transport encryption (HTTPS/TLS) and encrypted-at-rest storage for relay secrets and persisted data where supported by the platform. The relay must process MCP tool arguments to route and validate tasks, so this version is **not end-to-end encrypted against the relay operator**. Do not describe it as E2EE. True end-to-end payload encryption would require a compatible client-side key exchange and encryption/decryption on both the ChatGPT-side client and HooshMan; ordinary ChatGPT custom MCP calls do not provide that device-specific cryptographic client automatically.
 
 ## Protocol outline
 
 ### Device enrollment
-- User enables Remote Bridge in Solus.
-- Solus requests a short-lived pairing code from the relay using a one-time bootstrap flow.
+- User enables Remote Bridge in HooshMan.
+- HooshMan requests a short-lived pairing code from the relay using a one-time bootstrap flow.
 - User completes the pairing step in the authorized MCP account/app.
 - Relay binds the resulting device identity to a new random device credential.
-- Solus stores the credential using Android Keystore-backed encryption.
+- HooshMan stores the credential using Android Keystore-backed encryption.
 - Pairing code expires quickly and cannot be reused.
 
 ### Device channel
@@ -52,7 +52,7 @@ V1 provides transport encryption (HTTPS/TLS) and encrypted-at-rest storage for r
 - Device retries use exponential backoff with jitter and never replay an expired task.
 
 ### Initial allowlisted tools
-- `device_status`: Android model/version and Solus bridge status.
+- `device_status`: Android model/version and HooshMan bridge status.
 - `battery_status`: battery percentage, charging state, temperature, health.
 - `storage_status`: aggregate free/total storage only.
 - `network_status`: connection type and connectivity state, no traffic capture.
@@ -65,7 +65,7 @@ No arbitrary terminal, SMS sending, calls, file deletion, app installation, or s
 1. **Design baseline:** this document, threat model, protocol, and explicit encryption claims.
 2. **Relay service:** Worker + Durable Object, authentication boundaries, task queue, expiry, replay/idempotency tests, MCP Streamable HTTP endpoint.
 3. **Android client:** opt-in settings, pairing UX, Keystore credential storage, foreground/background lifecycle, polling and result submission.
-4. **Read-only tools:** connect a small allowlist to existing Solus/Android service implementations.
+4. **Read-only tools:** connect a small allowlist to existing HooshMan/Android service implementations.
 5. **Safety gates:** per-tool approval, confirmation UI for mutations, local audit history, disconnect and revoke.
 6. **Integration validation:** MCP Inspector and ChatGPT connection tests, Android CI, and real-device testing.
 
