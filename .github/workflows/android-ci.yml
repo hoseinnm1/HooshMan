@@ -86,7 +86,7 @@ jobs:
       - name: Upload debug APK
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: solus-debug-apk
+          name: hooshman-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
@@ -109,7 +109,7 @@ jobs:
       - name: Upload release APK (unsigned CI build)
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: solus-release-apk
+          name: hooshman-release-apk
           path: ${{ env.RELEASE_APK }}
           if-no-files-found: error
           retention-days: 14
@@ -118,7 +118,7 @@ jobs:
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: solus-apk-size-report
+          name: hooshman-apk-size-report
           path: build/reports/apk-size/release-size-report.json
           if-no-files-found: warn
           retention-days: 14
@@ -127,7 +127,7 @@ jobs:
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: solus-release-r8-mapping
+          name: hooshman-release-r8-mapping
           path: app/build/outputs/mapping/release/
           if-no-files-found: warn
           retention-days: 14
@@ -136,27 +136,7 @@ jobs:
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: solus-release-native-symbols
+          name: hooshman-release-native-symbols
           path: app/build/outputs/native-debug-symbols/release/
           if-no-files-found: warn
           retention-days: 14
-
-      - name: Send Browser Notification
-        if: always()
-        run: |
-          if [ "${{ job.status }}" = "success" ]; then
-            curl -s \
-              -d "Test, lint, and build passed successfully!" \
-              -H "Title: Solus CI: Succeeded ✅" \
-              -H "Tags: white_check_mark" \
-              -H "Click: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
-              https://ntfy.sh/solus-ci-patra
-          else
-            curl -s \
-              -d "Test, lint, and build failed. Click to view logs." \
-              -H "Title: Solus CI: Failed ❌" \
-              -H "Tags: x" \
-              -H "Priority: high" \
-              -H "Click: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
-              https://ntfy.sh/solus-ci-patra
-          fi
