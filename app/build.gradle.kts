@@ -78,12 +78,13 @@ val hasHexagonSdk = hexagonSdkDir.isNotEmpty() && file(hexagonSdkDir).isDirector
 val hasNeuropilotSdk = neuropilotSdkDir.isNotEmpty() && file(neuropilotSdkDir).isDirectory
 
 android {
+    // Keep the existing Kotlin namespace during the package migration to avoid breaking generated R/BuildConfig references.
     namespace = "com.shounak.localmeshai"
     compileSdk = 37
     ndkVersion = "28.2.13676358"
 
     defaultConfig {
-        applicationId = "com.shounak.localmeshai"
+        applicationId = "com.hooshman.ai"
         minSdk = 30
         targetSdk = 37
         versionCode = 15
