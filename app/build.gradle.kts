@@ -146,6 +146,8 @@ android {
 
     buildTypes {
         debug {
+            // Install the Termux-enabled test build alongside the original app.
+            applicationIdSuffix = ".termuxtest"
             if (debugKeystoreFile.isFile) {
                 signingConfig = signingConfigs.findByName("debugConfig")
             }
