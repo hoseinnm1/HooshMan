@@ -1,13 +1,14 @@
 # AGENTS.md — Coding Agent Guide for HooshMan
 
-This file provides repository context, toolchain rules, and verification standards for AI coding agents and contributors working on **HooshMan** (`com.shounak.localmeshai`).
+This file provides repository context, toolchain rules, and verification standards for AI coding agents and contributors working on **HooshMan** (`com.hooshman.ai`). The Android source namespace is being migrated separately; do not change it independently of Kotlin package declarations and generated-resource imports.
 
 ---
 
 ## 1. Repository & Stack Overview
 
 - **Product:** Offline-first Android AI studio (local LLM chat, vision/audio multimodal, 512×512 offline image generation, hands-free Silero VAD + Whisper + TinyVoca TTS voice mode, Rust RAG Workspaces, local OpenAI-compatible HTTP server, MCP client).
-- **Package / App ID:** `com.shounak.localmeshai`
+- **Android application ID:** `com.hooshman.ai`
+- **Android source namespace:** legacy namespace retained temporarily for source compatibility; migrate only together with all Kotlin packages and generated `R`/`BuildConfig` imports.
 - **Build & SDK Configuration (`app/build.gradle.kts`, `gradle/libs.versions.toml`):**
   - `compileSdk = 37`, `targetSdk = 37`, `minSdk = 30` (Android 11+)
   - Kotlin `2.5.0`, AGP `9.5.3`, Gradle wrapper `9.9.2`
