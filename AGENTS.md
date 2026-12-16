@@ -1,6 +1,6 @@
-# AGENTS.md — Coding Agent Guide for Solus
+# AGENTS.md — Coding Agent Guide for HooshMan
 
-This file provides repository context, toolchain rules, and verification standards for AI coding agents and contributors working on **Solus** (`com.shounak.localmeshai`).
+This file provides repository context, toolchain rules, and verification standards for AI coding agents and contributors working on **HooshMan** (`com.shounak.localmeshai`).
 
 ---
 
@@ -18,7 +18,7 @@ This file provides repository context, toolchain rules, and verification standar
 ### Directory Map
 - `app/src/main/java/com/shounak/localmeshai/` — Kotlin / Jetpack Compose app (`ui/`, `ai/`, `services/`, `utils/`, `data/`, `features/`, `receivers/`)
 - `app/src/main/cpp/` — Native C++17 JNI & inference libraries:
-  - `llama.cpp/` — Vendored in-tree with Solus downstream patches (CodeQL fixes, Dependabot webui fixes, CMake build identity pins)
+  - `llama.cpp/` — Vendored in-tree with project-specific downstream patches (CodeQL fixes, Dependabot webui fixes, CMake build identity pins)
   - `third_party/stable-diffusion.cpp/` — Git submodule pinned via `.gitmodules`
   - `vulkan-headers/` — Git submodule pinned via `.gitmodules` (`v1.4.363`)
   - `spirv-headers/` — Small header-only set vendored in-tree
@@ -41,7 +41,7 @@ This file provides repository context, toolchain rules, and verification standar
    - **Lazy TinyVoca TTS initialization** (0 MB startup RAM overhead).
    - **Pre-flight RAM guards & clean unloading** via `ModelMemoryAssessment` and `ModelRuntimeCoordinator` before initializing native engines.
 4. **Gradle lock safety:** Before running any Gradle task, check `./gradlew --status` (or `.\gradlew.bat --status`). Never kill an active build daemon belonging to another run.
-5. **UI consistency:** Match Solus's **Aurora Glass** design system (`SolusDialog`, `GlassDispersionCard`, `LiquidGlassButton`, `HazeState` `1.7.3`) instead of introducing unstyled flat Material dialogs.
+5. **UI consistency:** Match HooshMan's **Aurora Glass** design system (`SolusDialog`, `GlassDispersionCard`, `LiquidGlassButton`, `HazeState` `1.7.3`) instead of introducing unstyled flat Material dialogs.
 6. **Do not upgrade dependencies or alter `abiFilters`** (`arm64-v8a`) without an explicit maintainer request.
 7. **Keep crash reporting accurate:** Never surface `"App Crash Detected"` prompts on normal background memory reclaims (`importance >= 300`), never show `"Send to Repo"` for LMK / OOM / expected stops / cancellations / storage limits, and never mask genuine exceptions or stack traces.
 
