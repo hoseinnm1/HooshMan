@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">هوش من</string>
+    <string name="model_error_title_non_model">لطفاً یک مدل GGUF انتخاب کنید</string>
+    <string name="model_error_title_unreadable">خواندن این فایل مدل ممکن نیست</string>
+    <string name="model_error_title_unsupported">این مدل هنوز پشتیبانی نمی‌شود</string>
+    <string name="model_error_title_missing_shards">بخشی از فایل‌های مدل موجود نیست</string>
+    <string name="model_error_title_unrelated_models">هر بار فقط یک مدل انتخاب کنید</string>
+    <string name="model_error_title_projector_without_main">فایل اصلی مدل پیدا نشد</string>
+    <string name="model_error_title_access_denied">دسترسی به این فایل ممکن نیست</string>
+    <string name="model_error_title_save_failed">ذخیره مدل انجام نشد</string>
+    <string name="model_error_title_removal_failed">حذف مدل انجام نشد</string>
+    <string name="model_error_title_unknown">واردکردن این مدل انجام نشد</string>
+</resources>
