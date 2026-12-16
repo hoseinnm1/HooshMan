@@ -57,8 +57,8 @@
 پیش‌نیازها شامل Android SDK، ابزار ساخت Gradle، JDK و ابزارهای NDK/CMake موردنیاز پروژه است. برای دریافت کد:
 
 ```bash
-git clone https://github.com/hoseinnm1/Solus.git
-cd Solus
+git clone https://github.com/hoseinnm1/HooshMan.git
+cd HooshMan
 git submodule update --init --recursive
 ./gradlew assembleDebug
 ```
