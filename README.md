@@ -16,26 +16,26 @@
 **v7.0.8 · Android 11+ · ARM64-v8a · 100% Free & Open Source**
 
 <p>
-  <a href="https://github.com/ShounakPatra/HooshMan/releases/download/v7.0.8/app-release.apk" title="Download HooshMan v7.0.8 APK from GitHub">
-    <img src="https://raw.githubusercontent.com/ShounakPatra/HooshMan/main/docs/assets/download-hooshman-apk.svg?v=7.0.8" alt="Download the signed HooshMan APK from GitHub" width="300" height="60" />
+  <a href="https://github.com/ShounakPatra/Solus/releases/download/v7.0.8/app-release.apk" title="Download HooshMan v7.0.8 APK from GitHub">
+    <img src="https://raw.githubusercontent.com/ShounakPatra/Solus/main/docs/assets/download-hooshman-apk.svg?v=7.0.8" alt="Download the signed HooshMan APK from GitHub" width="300" height="60" />
   </a>
 </p>
 
 <img src="docs/assets/google-play-coming-soon.svg" alt="Coming soon on Google Play" width="180" height="53" />
 
-<sub>Get HooshMan v7.0.8 from <a href="https://github.com/ShounakPatra/HooshMan/releases/tag/v7.0.8">GitHub Releases</a>.</sub>
+<sub>Get HooshMan v7.0.8 from <a href="https://github.com/ShounakPatra/Solus/releases/tag/v7.0.8">GitHub Releases</a>.</sub>
 
 <p>
-  <a href="https://github.com/ShounakPatra/HooshMan/actions/workflows/android-ci.yml"><img src="https://github.com/ShounakPatra/HooshMan/actions/workflows/android-ci.yml/badge.svg" alt="Android CI" /></a>
-  <a href="https://github.com/ShounakPatra/HooshMan/actions/workflows/native-deps-drift.yml"><img src="https://github.com/ShounakPatra/HooshMan/actions/workflows/native-deps-drift.yml/badge.svg" alt="Native Deps" /></a>
-  <a href="https://github.com/ShounakPatra/HooshMan/releases/tag/v7.0.8"><img src="https://img.shields.io/badge/version-v7.0.8-0EA5E9?style=flat-square" alt="Version v7.0.8" /></a>
+  <a href="https://github.com/ShounakPatra/Solus/actions/workflows/android-ci.yml"><img src="https://github.com/ShounakPatra/Solus/actions/workflows/android-ci.yml/badge.svg" alt="Android CI" /></a>
+  <a href="https://github.com/ShounakPatra/Solus/actions/workflows/native-deps-drift.yml"><img src="https://github.com/ShounakPatra/Solus/actions/workflows/native-deps-drift.yml/badge.svg" alt="Native Deps" /></a>
+  <a href="https://github.com/ShounakPatra/Solus/releases/tag/v7.0.8"><img src="https://img.shields.io/badge/version-v7.0.8-0EA5E9?style=flat-square" alt="Version v7.0.8" /></a>
   <img src="https://img.shields.io/badge/Android-11%2B%20(API%2030%E2%80%9337)-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android 11+ (API 30-37)" />
   <img src="https://img.shields.io/badge/ABI-arm64--v8a-22C55E?style=flat-square" alt="ABI arm64-v8a" />
   <img src="https://img.shields.io/badge/16KB_Page_Size-Compliant-06B6D4?style=flat-square" alt="16KB Page Size Compliant" />
   <img src="https://img.shields.io/badge/Telemetry-Zero-10B981?style=flat-square" alt="Zero Telemetry" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-A970FF?style=flat-square" alt="Apache 2.0 License" /></a>
-  <a href="https://github.com/ShounakPatra/HooshMan/releases"><img src="https://img.shields.io/github/downloads/ShounakPatra/HooshMan/total?style=flat-square&label=Downloads&color=14B8A6" alt="Total downloads" /></a>
-  <a href="https://github.com/ShounakPatra/HooshMan/stargazers"><img src="https://img.shields.io/github/stars/ShounakPatra/HooshMan?style=flat-square&color=F59E0B" alt="GitHub Stars" /></a>
+  <a href="https://github.com/ShounakPatra/Solus/releases"><img src="https://img.shields.io/github/downloads/ShounakPatra/Solus/total?style=flat-square&label=Downloads&color=14B8A6" alt="Total downloads" /></a>
+  <a href="https://github.com/ShounakPatra/Solus/stargazers"><img src="https://img.shields.io/github/stars/ShounakPatra/Solus?style=flat-square&color=F59E0B" alt="GitHub Stars" /></a>
 </p>
 
 [What's New](#whats-new-in-v708) · [Why HooshMan](#why-hooshman) · [Screenshots](#app-preview) · [Compare Apps](#how-hooshman-compares) · [Get Started](#get-started-in-60-seconds) · [Model Formats](#model-compatibility) · [Build from Source](#build-from-source)
@@ -107,7 +107,7 @@ Most Android local LLM apps wrap a single runtime in a basic chat list — and l
 
 ## Get started in 60 seconds
 
-1. **Install** the [signed APK](https://github.com/ShounakPatra/HooshMan/releases/download/v7.0.8/app-release.apk) (**Android 11+**, **ARM64-v8a**). Verify integrity with the matching [`.sha256` checksum](https://github.com/ShounakPatra/HooshMan/releases/download/v7.0.8/app-release.apk.sha256) in [v7.0.8 release assets](https://github.com/ShounakPatra/HooshMan/releases/tag/v7.0.8).
+1. **Install** the [signed APK](https://github.com/ShounakPatra/Solus/releases/download/v7.0.8/app-release.apk) (**Android 11+**, **ARM64-v8a**). Verify integrity with the matching [`.sha256` checksum](https://github.com/ShounakPatra/Solus/releases/download/v7.0.8/app-release.apk.sha256) in [v7.0.8 release assets](https://github.com/ShounakPatra/Solus/releases/tag/v7.0.8).
 2. **Download a model** inside **Models** (try **Gemma 3 270M** for instant low-RAM testing, **Llama 3.2 1B / Qwen3.5 4B** for daily chat, or **Gemma 4 E2B IT** for vision & audio) — or tap **+ Add model** to import any Hugging Face repo, direct URL, or local phone file.
 3. **Start chatting, talking, or generating:**
    - Tap the **voice orb** for hands-free offline voice mode (downloads Silero VAD, Whisper, and TinyVoca on demand).
@@ -165,7 +165,7 @@ Most Android local LLM apps wrap a single runtime in a basic chat list — and l
 HooshMan is built with **Kotlin 2.5.0** (AGP `9.5.3`, Jetpack Compose BOM `2026.06.01`, Haze `1.7.3`, `latexRenderer` `1.8.0`), **Rust 1.90.0** (in-tree Cargo workspace: `hooshman_candle`, `hooshman-rag-rs`, `hooshman-ai-rs`), and **C/C++17** (`llama.cpp` + `GGML_VULKAN` + `stable-diffusion.cpp` submodule), using **Gradle 9.9.2**, **Android SDK 37**, **NDK 28.2.13676358**, and **CMake 3.22.1**.
 
 ```bash
-git clone https://github.com/ShounakPatra/HooshMan.git
+git clone https://github.com/ShounakPatra/Solus.git
 cd HooshMan
 git submodule update --init --depth 1
 git -C app/src/main/cpp/third_party/stable-diffusion.cpp submodule update --init --depth 1 ggml
@@ -193,7 +193,7 @@ On Windows, use `.\gradlew.bat` (see [tools/prepare-native-tools.ps1](tools/prep
 ### Contact & Maintainer
 
 Built & maintained by **[Shounak Patra](https://github.com/ShounakPatra)**  
-📧 Contact / Collaborations: [shounakpatra68@gmail.com](mailto:shounakpatra68@gmail.com) · 🔒 [Privacy Policy](https://shounakpatra.github.io/HooshMan/privacy-policy.html) · 🐛 Bugs & Feature Requests: [GitHub Issues](https://github.com/ShounakPatra/HooshMan/issues)
+📧 Contact / Collaborations: [shounakpatra68@gmail.com](mailto:shounakpatra68@gmail.com) · 🔒 [Privacy Policy](https://shounakpatra.github.io/HooshMan/privacy-policy.html) · 🐛 Bugs & Feature Requests: [GitHub Issues](https://github.com/ShounakPatra/Solus/issues)
 
 Licensed under [Apache 2.0](LICENSE)
 
