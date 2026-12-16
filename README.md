@@ -1,39 +1,44 @@
 <div align="center">
 
-<img src="https://github.com/user-attachments/assets/6d0fec0c-5f12-4c6d-83b4-9478065aca5b" width="160" alt="Solus logo" />
+<img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3FJlPFArNoeuSQxLSZ5Tubl6Zxn/814421e5-dbdb-4a73-89b3-4eafffd40460.png" width="180" alt="حسین، سازنده هوش من" />
 
-# Solus
+**Created by حسین · سازنده: حسین**
 
-### The All-in-One Offline AI Studio for Android.
+
+<img src="https://github.com/user-attachments/assets/6d0fec0c-5f12-4c6d-83b4-9478065aca5b" width="160" alt="HooshMan logo" />
+
+# HooshMan
+
+### هوش من — دستیار هوش مصنوعی آفلاین اندروید.
 
 **ChatGPT-style Offline Voice · 512×512 Image Gen · NPU + Vulkan · Rust RAG · Free Local API · Zero Paywalls**
 
 **v7.0.8 · Android 11+ · ARM64-v8a · 100% Free & Open Source**
 
 <p>
-  <a href="https://github.com/ShounakPatra/Solus/releases/download/v7.0.8/app-release.apk" title="Download Solus v7.0.8 APK from GitHub">
-    <img src="https://raw.githubusercontent.com/ShounakPatra/Solus/main/docs/assets/download-solus-apk.svg?v=7.0.8" alt="Download the signed Solus APK from GitHub" width="300" height="60" />
+  <a href="https://github.com/ShounakPatra/HooshMan/releases/download/v7.0.8/app-release.apk" title="Download HooshMan v7.0.8 APK from GitHub">
+    <img src="https://raw.githubusercontent.com/ShounakPatra/HooshMan/main/docs/assets/download-hooshman-apk.svg?v=7.0.8" alt="Download the signed HooshMan APK from GitHub" width="300" height="60" />
   </a>
 </p>
 
 <img src="docs/assets/google-play-coming-soon.svg" alt="Coming soon on Google Play" width="180" height="53" />
 
-<sub>Get Solus v7.0.8 from <a href="https://github.com/ShounakPatra/Solus/releases/tag/v7.0.8">GitHub Releases</a>.</sub>
+<sub>Get HooshMan v7.0.8 from <a href="https://github.com/ShounakPatra/HooshMan/releases/tag/v7.0.8">GitHub Releases</a>.</sub>
 
 <p>
-  <a href="https://github.com/ShounakPatra/Solus/actions/workflows/android-ci.yml"><img src="https://github.com/ShounakPatra/Solus/actions/workflows/android-ci.yml/badge.svg" alt="Android CI" /></a>
-  <a href="https://github.com/ShounakPatra/Solus/actions/workflows/native-deps-drift.yml"><img src="https://github.com/ShounakPatra/Solus/actions/workflows/native-deps-drift.yml/badge.svg" alt="Native Deps" /></a>
-  <a href="https://github.com/ShounakPatra/Solus/releases/tag/v7.0.8"><img src="https://img.shields.io/badge/version-v7.0.8-0EA5E9?style=flat-square" alt="Version v7.0.8" /></a>
+  <a href="https://github.com/ShounakPatra/HooshMan/actions/workflows/android-ci.yml"><img src="https://github.com/ShounakPatra/HooshMan/actions/workflows/android-ci.yml/badge.svg" alt="Android CI" /></a>
+  <a href="https://github.com/ShounakPatra/HooshMan/actions/workflows/native-deps-drift.yml"><img src="https://github.com/ShounakPatra/HooshMan/actions/workflows/native-deps-drift.yml/badge.svg" alt="Native Deps" /></a>
+  <a href="https://github.com/ShounakPatra/HooshMan/releases/tag/v7.0.8"><img src="https://img.shields.io/badge/version-v7.0.8-0EA5E9?style=flat-square" alt="Version v7.0.8" /></a>
   <img src="https://img.shields.io/badge/Android-11%2B%20(API%2030%E2%80%9337)-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android 11+ (API 30-37)" />
   <img src="https://img.shields.io/badge/ABI-arm64--v8a-22C55E?style=flat-square" alt="ABI arm64-v8a" />
   <img src="https://img.shields.io/badge/16KB_Page_Size-Compliant-06B6D4?style=flat-square" alt="16KB Page Size Compliant" />
   <img src="https://img.shields.io/badge/Telemetry-Zero-10B981?style=flat-square" alt="Zero Telemetry" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-A970FF?style=flat-square" alt="Apache 2.0 License" /></a>
-  <a href="https://github.com/ShounakPatra/Solus/releases"><img src="https://img.shields.io/github/downloads/ShounakPatra/Solus/total?style=flat-square&label=Downloads&color=14B8A6" alt="Total downloads" /></a>
-  <a href="https://github.com/ShounakPatra/Solus/stargazers"><img src="https://img.shields.io/github/stars/ShounakPatra/Solus?style=flat-square&color=F59E0B" alt="GitHub Stars" /></a>
+  <a href="https://github.com/ShounakPatra/HooshMan/releases"><img src="https://img.shields.io/github/downloads/ShounakPatra/HooshMan/total?style=flat-square&label=Downloads&color=14B8A6" alt="Total downloads" /></a>
+  <a href="https://github.com/ShounakPatra/HooshMan/stargazers"><img src="https://img.shields.io/github/stars/ShounakPatra/HooshMan?style=flat-square&color=F59E0B" alt="GitHub Stars" /></a>
 </p>
 
-[What's New](#whats-new-in-v708) · [Why Solus](#why-solus) · [Screenshots](#app-preview) · [Compare Apps](#how-solus-compares) · [Get Started](#get-started-in-60-seconds) · [Model Formats](#model-compatibility) · [Build from Source](#build-from-source)
+[What's New](#whats-new-in-v708) · [Why HooshMan](#why-hooshman) · [Screenshots](#app-preview) · [Compare Apps](#how-hooshman-compares) · [Get Started](#get-started-in-60-seconds) · [Model Formats](#model-compatibility) · [Build from Source](#build-from-source)
 
 </div>
 
@@ -55,26 +60,26 @@
 ## App preview
 
 <p align="center">
-  <img src="docs/screenshots/Screenshot_20261127-005851.jpg" width="210" alt="Solus chat home with Live Aurora background, telemetry capsule, and Hands-Free Voice launcher" />
+  <img src="docs/screenshots/Screenshot_20261127-005851.jpg" width="210" alt="HooshMan chat home with Live Aurora background, telemetry capsule, and Hands-Free Voice launcher" />
   &nbsp;
-  <img src="docs/screenshots/Screenshot_20261127-005036.jpg" width="210" alt="Solus offline image generation in chat using MiniT2I B/16 Flow" />
+  <img src="docs/screenshots/Screenshot_20261127-005036.jpg" width="210" alt="HooshMan offline image generation in chat using MiniT2I B/16 Flow" />
   &nbsp;
-  <img src="docs/screenshots/Screenshot_20261127-004937.jpg" width="210" alt="Solus Hands-Free Offline Voice Mode with Silero VAD, Whisper STT, and TinyVoca TTS" />
+  <img src="docs/screenshots/Screenshot_20261127-004937.jpg" width="210" alt="HooshMan Hands-Free Offline Voice Mode with Silero VAD, Whisper STT, and TinyVoca TTS" />
   &nbsp;
-  <img src="docs/screenshots/Screenshot_20261127-005020.jpg" width="210" alt="Solus Settings with TinyVoca voice, Personas, Memory, and Agent tools" />
+  <img src="docs/screenshots/Screenshot_20261127-005020.jpg" width="210" alt="HooshMan Settings with TinyVoca voice, Personas, Memory, and Agent tools" />
 </p>
 
 <p align="center"><sub><b>Aurora Glass UI:</b> Live Aurora home with real-time NPU/RAM/thermal HUD · Inline 512×512 offline image generation · Hands-Free Voice Mode (Silero VAD + Whisper + TinyVoca) · 74+ searchable on-device settings.</sub></p>
 
 ---
 
-## Why Solus
+## Why HooshMan
 
-Most Android local LLM apps wrap a single runtime in a basic chat list — and lock voice mode or a local API server behind a subscription. **Solus** packs a full desktop-class, multi-engine AI stack into a native Kotlin + C++ + Rust Android app with every feature unlocked for free:
+Most Android local LLM apps wrap a single runtime in a basic chat list — and lock voice mode or a local API server behind a subscription. **HooshMan** packs a full desktop-class, multi-engine AI stack into a native Kotlin + C++ + Rust Android app with every feature unlocked for free:
 
-- **🎙️ ChatGPT-Style Hands-Free Offline Voice:** Talk naturally with zero internet. **Silero VAD** listens locally, **Whisper** transcribes on-device, **TinyVoca** neural TTS speaks back sentence-by-sentence with **audio-locked live word highlighting**, and speaking over Solus triggers instant **barge-in interruption**.
+- **🎙️ ChatGPT-Style Hands-Free Offline Voice:** Talk naturally with zero internet. **Silero VAD** listens locally, **Whisper** transcribes on-device, **TinyVoca** neural TTS speaks back sentence-by-sentence with **audio-locked live word highlighting**, and speaking over HooshMan triggers instant **barge-in interruption**.
 - **🎨 On-Device 512×512 Image Generation:** Generate images directly inside chat using compact ONNX flow models (like `MiniT2I B/16`) with seed control and gallery export — no cloud credits required.
-- **⚡ Multi-Runtime + Hardware NPU & Vulkan:** Run **6 model formats** (`.gguf`, `.litertlm`, `.task`, `.onnx`, `.safetensors`, `.tflite`) across `llama.cpp` (Vulkan GPU + dynamic ARM CPU dispatch), **LiteRT-LM 0.20.1** (Qualcomm Hexagon & MediaTek NPU), **ONNX Runtime**, and our in-tree **Rust `solus_candle`** core.
+- **⚡ Multi-Runtime + Hardware NPU & Vulkan:** Run **6 model formats** (`.gguf`, `.litertlm`, `.task`, `.onnx`, `.safetensors`, `.tflite`) across `llama.cpp` (Vulkan GPU + dynamic ARM CPU dispatch), **LiteRT-LM 0.20.1** (Qualcomm Hexagon & MediaTek NPU), **ONNX Runtime**, and our in-tree **Rust `hooshman_candle`** core.
 - **🦀 Rust-Accelerated Offline RAG & Knowledge Bases:** Index PDFs, DOCX, and notes locally in seconds using our Rust JNI engine (`librag_rs.so`) + optional `7.5 MB` `potion-base-2M` embeddings, with collapsible **Sources** citations and persistent cross-chat Workspaces.
 - **🔌 Free Local OpenAI-Compatible API Server:** Turn your phone into a private local AI server (`/v1/chat/completions` with SSE streaming, `/v1/models`, `/v1/embeddings`) for Obsidian, Termux, or LAN tools — localhost by default, optional bearer token for LAN, **no paid tier**.
 - **🧠 Passive Template-Native Thinking & Autonomous Web Search:** Native `enable_thinking` toggle across GGUF, LiteRT-LM, ONNX, and Candle with collapsible reasoning blocks (`<think>`, `<|channel>thought`), optional DuckDuckGo web search, Personas, Memory, and zero-server shareable chat links.
@@ -82,9 +87,9 @@ Most Android local LLM apps wrap a single runtime in a basic chat list — and l
 
 ---
 
-## How Solus compares
+## How HooshMan compares
 
-| Feature | **Solus v7.0.8** | PocketPal AI | AnythingLLM Mobile | AI Edge Gallery | MLC Chat |
+| Feature | **HooshMan v7.0.8** | PocketPal AI | AnythingLLM Mobile | AI Edge Gallery | MLC Chat |
 | --- | :---: | :---: | :---: | :---: | :---: |
 | **100% Free & All Features Unlocked** | ✅ 100% Free (No paywall) | 💰 Optional Plus tier | 💰 Optional Cloud sync | ✅ 100% Free | ✅ 100% Free |
 | **Hands-Free Offline Voice + Barge-In** | ✅ VAD + Whisper + TinyVoca | ✅ Hands-free voice & Whisper (some extras in Plus) | ❌ | ⚠️ Audio Scribe (STT) | ❌ |
@@ -102,7 +107,7 @@ Most Android local LLM apps wrap a single runtime in a basic chat list — and l
 
 ## Get started in 60 seconds
 
-1. **Install** the [signed APK](https://github.com/ShounakPatra/Solus/releases/download/v7.0.8/app-release.apk) (**Android 11+**, **ARM64-v8a**). Verify integrity with the matching [`.sha256` checksum](https://github.com/ShounakPatra/Solus/releases/download/v7.0.8/app-release.apk.sha256) in [v7.0.8 release assets](https://github.com/ShounakPatra/Solus/releases/tag/v7.0.8).
+1. **Install** the [signed APK](https://github.com/ShounakPatra/HooshMan/releases/download/v7.0.8/app-release.apk) (**Android 11+**, **ARM64-v8a**). Verify integrity with the matching [`.sha256` checksum](https://github.com/ShounakPatra/HooshMan/releases/download/v7.0.8/app-release.apk.sha256) in [v7.0.8 release assets](https://github.com/ShounakPatra/HooshMan/releases/tag/v7.0.8).
 2. **Download a model** inside **Models** (try **Gemma 3 270M** for instant low-RAM testing, **Llama 3.2 1B / Qwen3.5 4B** for daily chat, or **Gemma 4 E2B IT** for vision & audio) — or tap **+ Add model** to import any Hugging Face repo, direct URL, or local phone file.
 3. **Start chatting, talking, or generating:**
    - Tap the **voice orb** for hands-free offline voice mode (downloads Silero VAD, Whisper, and TinyVoca on demand).
@@ -121,15 +126,15 @@ Most Android local LLM apps wrap a single runtime in a basic chat list — and l
 | **`.litertlm`** | LiteRT-LM **0.20.1** (Qualcomm/MediaTek NPU, GPU, CPU) | Fast hardware-accelerated Gemma 3 / Gemma 4 multimodal |
 | **`.task`** | MediaPipe GenAI **0.10.35** | Packaged lightweight mobile LLMs |
 | **`.onnx`** | ONNX Runtime (XNNPACK / CPU) | `MiniT2I` 512×512 image gen, `TinyVoca` TTS, `Silero VAD`, `Whisper`, `potion-base-2M` RAG |
-| **`.safetensors`** | In-tree Rust **Candle** (`solus_candle`, `candle-core` 0.9.1) | Memory-safe portable text, Whisper & media adapters |
+| **`.safetensors`** | In-tree Rust **Candle** (`hooshman_candle`, `candle-core` 0.9.1) | Memory-safe portable text, Whisper & media adapters |
 | **`.tflite`** | LiteRT / TensorFlow Lite | Compact on-device graph models |
 
 <details>
 <summary><b>Detailed compatibility notes, import methods &amp; privacy guarantees</b></summary>
 
 ### Import Methods
-- **Hugging Face / URL:** Paste any repository, folder, or file link. Solus resolves immutable revisions, pulls required companion files (`.onnx.data`, tokenizers, configs), and checks compatibility before downloading full weights.
-- **Phone files:** Import directly from local storage or `.zip` / `.solusmodel` bundles. Use **Relink files** if you move external files later.
+- **Hugging Face / URL:** Paste any repository, folder, or file link. HooshMan resolves immutable revisions, pulls required companion files (`.onnx.data`, tokenizers, configs), and checks compatibility before downloading full weights.
+- **Phone files:** Import directly from local storage or `.zip` / `.hooshmanmodel` bundles. Use **Relink files** if you move external files later.
 
 ### Technical Notes
 - A file extension alone does not guarantee compatibility; architecture adapters and tensor contracts must match the export.
@@ -138,9 +143,9 @@ Most Android local LLM apps wrap a single runtime in a basic chat list — and l
 - See [portable-model contracts](docs/portable-models.md) and [llama.cpp integration notes](docs/llama-upstream.md) for deep runtime details.
 
 ### Privacy & Security
-- **Zero telemetry:** Solus never uploads conversations, documents, voice recordings, or crash reports automatically.
+- **Zero telemetry:** HooshMan never uploads conversations, documents, voice recordings, or crash reports automatically.
 - **Explicit network boundaries:** Network access is used only when you trigger model downloads, optional web search, update checks, or explicitly enable LAN mode on the local API server (protected by a generated bearer token).
-- **Encrypted credentials:** Hugging Face tokens are stored with Android Keystore encryption and excluded from backups. Read [SECURITY.md](SECURITY.md) and our [Privacy Policy](https://shounakpatra.github.io/Solus/privacy-policy.html) for full details.
+- **Encrypted credentials:** Hugging Face tokens are stored with Android Keystore encryption and excluded from backups. Read [SECURITY.md](SECURITY.md) and our [Privacy Policy](https://shounakpatra.github.io/HooshMan/privacy-policy.html) for full details.
 
 </details>
 
@@ -157,11 +162,11 @@ Most Android local LLM apps wrap a single runtime in a basic chat list — and l
 ![AGP](https://img.shields.io/badge/AGP-9.5.3-3DDC84?style=flat-square&logo=android&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white)
 
-Solus is built with **Kotlin 2.5.0** (AGP `9.5.3`, Jetpack Compose BOM `2026.06.01`, Haze `1.7.3`, `latexRenderer` `1.8.0`), **Rust 1.90.0** (in-tree Cargo workspace: `solus_candle`, `solus-rag-rs`, `solus-ai-rs`), and **C/C++17** (`llama.cpp` + `GGML_VULKAN` + `stable-diffusion.cpp` submodule), using **Gradle 9.9.2**, **Android SDK 37**, **NDK 28.2.13676358**, and **CMake 3.22.1**.
+HooshMan is built with **Kotlin 2.5.0** (AGP `9.5.3`, Jetpack Compose BOM `2026.06.01`, Haze `1.7.3`, `latexRenderer` `1.8.0`), **Rust 1.90.0** (in-tree Cargo workspace: `hooshman_candle`, `hooshman-rag-rs`, `hooshman-ai-rs`), and **C/C++17** (`llama.cpp` + `GGML_VULKAN` + `stable-diffusion.cpp` submodule), using **Gradle 9.9.2**, **Android SDK 37**, **NDK 28.2.13676358**, and **CMake 3.22.1**.
 
 ```bash
-git clone https://github.com/ShounakPatra/Solus.git
-cd Solus
+git clone https://github.com/ShounakPatra/HooshMan.git
+cd HooshMan
 git submodule update --init --depth 1
 git -C app/src/main/cpp/third_party/stable-diffusion.cpp submodule update --init --depth 1 ggml
 rustup target add aarch64-linux-android
@@ -183,12 +188,12 @@ On Windows, use `.\gradlew.bat` (see [tools/prepare-native-tools.ps1](tools/prep
 
 <div align="center">
 
-**If Solus is useful to you, consider giving the repo a ⭐ — it helps more people discover private, 100% free offline AI on Android.**
+**If HooshMan is useful to you, consider giving the repo a ⭐ — it helps more people discover private, 100% free offline AI on Android.**
 
 ### Contact & Maintainer
 
 Built & maintained by **[Shounak Patra](https://github.com/ShounakPatra)**  
-📧 Contact / Collaborations: [shounakpatra68@gmail.com](mailto:shounakpatra68@gmail.com) · 🔒 [Privacy Policy](https://shounakpatra.github.io/Solus/privacy-policy.html) · 🐛 Bugs & Feature Requests: [GitHub Issues](https://github.com/ShounakPatra/Solus/issues)
+📧 Contact / Collaborations: [shounakpatra68@gmail.com](mailto:shounakpatra68@gmail.com) · 🔒 [Privacy Policy](https://shounakpatra.github.io/HooshMan/privacy-policy.html) · 🐛 Bugs & Feature Requests: [GitHub Issues](https://github.com/ShounakPatra/HooshMan/issues)
 
 Licensed under [Apache 2.0](LICENSE)
 

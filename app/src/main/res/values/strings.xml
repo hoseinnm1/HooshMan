@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Solus</string>
+    <string name="app_name">هوش من</string>
     <string name="model_error_title_non_model">Choose a GGUF model</string>
     <string name="model_error_title_unreadable">This model file can’t be read</string>
     <string name="model_error_title_unsupported">This model isn’t supported yet</string>
