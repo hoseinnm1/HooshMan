@@ -69,8 +69,8 @@ jobs:
         run: |
           set -euo pipefail
           case "$APK_KIND" in
-            debug) artifact=solus-debug-apk ;;
-            signed-release) artifact=solus-release-apk ;;
+            debug) artifact=hooshman-debug-apk ;;
+            signed-release) artifact=hooshman-release-apk ;;
             *) echo 'Unsupported APK kind'; exit 1 ;;
           esac
           gh run download "$SOURCE_RUN_ID" --repo "$GITHUB_REPOSITORY" \
