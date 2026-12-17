@@ -2281,16 +2281,13 @@ fun SettingsDialog(
                                         ) {
                                             Column(modifier = Modifier.fillMaxWidth()) {
                                                 AboutRowAction(
-                                                    icon = AppIcons.Email,
+                                                    icon = AppIcons.Bug,
                                                     title = "Contact support",
                                                     subtitle = "Open the HooshMan issue tracker",
                                                     showChevron = true,
                                                     onClick = {
                                                         try {
-                                                            val intent = Intent(Intent.ACTION_SENDTO).apply {
-                                                                data = Uri.parse(AppUpdateManager.GITHUB_REPO_URL + "/issues")
-                                                                putExtra(Intent.EXTRA_SUBJECT, "[HooshMan Support] v${BuildConfig.VERSION_NAME}")
-                                                            }
+                                                            val intent = Intent(Intent.ACTION_VIEW, Uri.parse(AppUpdateManager.GITHUB_REPO_URL + "/issues"))
                                                             context.startActivity(intent)
                                                         } catch (e: Exception) {
                                                             Toast.makeText(context, "Could not open the HooshMan issue tracker.", Toast.LENGTH_LONG).show()
