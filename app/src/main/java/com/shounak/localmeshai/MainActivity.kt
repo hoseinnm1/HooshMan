@@ -236,7 +236,7 @@ class MainActivity : ComponentActivity() {
                     if (decoded != null) {
                         viewModel.openIncomingSharedChat(decoded)
                     } else {
-                        viewModel.reportShareLinkError("This shared Solus link is invalid or unsupported.")
+                        viewModel.reportShareLinkError("This shared chat link is invalid or unsupported.")
                     }
                     clearIncomingShareIntent(intent)
                 }
@@ -250,7 +250,7 @@ class MainActivity : ComponentActivity() {
                         if (decoded != null) {
                             viewModel.openIncomingSharedChat(decoded)
                         } else {
-                            viewModel.reportShareLinkError("Could not read this .soluschat file.")
+                            viewModel.reportShareLinkError("Could not read this legacy shared-chat file.")
                         }
                     }
                     clearIncomingShareIntent(intent)
@@ -901,7 +901,7 @@ private fun RamWarningGlassDialog(
                         text = if (warning.isDownload) {
                             "What may happen: Downloading uses storage only and saves the model, but loading it later when model size exceeds available + reclaimable RAM may cause heavy lag, Android closing background apps, or Out-Of-Memory initialization failure."
                         } else {
-                            "What may happen: Android can free some extra RAM by compressing memory (zRAM) and closing cached background apps, but this model still exceeds estimated free + reclaimable RAM—so loading may freeze, kill Solus (Out-Of-Memory), or fail initialization."
+                            "What may happen: Android can free some extra RAM by compressing memory (zRAM) and closing cached background apps, but this model still exceeds estimated free + reclaimable RAM—so loading may freeze, terminate HooshMan (out of memory), or fail initialization."
                         },
                         style = MaterialTheme.typography.bodySmall,
                         color = colors.onSurface
