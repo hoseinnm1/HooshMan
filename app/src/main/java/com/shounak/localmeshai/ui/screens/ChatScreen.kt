@@ -2743,11 +2743,11 @@ fun ChatScreen(
                         val shareTitle = if (effectiveSupportsAttachments) {
                             visionViewModel.imageChatSessions.firstOrNull { it.id == visionCurrentSessionId }?.title
                                 ?: visionMessages.firstOrNull { it.isUser }?.text?.take(48)
-                                ?: "Shared Solus Chat"
+                                ?: "Shared chat"
                         } else {
                             chatViewModel.chatSessions.firstOrNull { it.id == textSid }?.title
                                 ?: textMessages.firstOrNull { it.isUser }?.text?.take(48)
-                                ?: "Shared Solus Chat"
+                                ?: "Shared chat"
                         }
                         val msgs = if (effectiveSupportsAttachments) {
                             visionMessages.map { com.shounak.localmeshai.data.SharedChatMessage(it.isUser, it.text) }
@@ -5542,7 +5542,7 @@ private fun ChatFullscreenAndShareOverlays(
                     val res = com.shounak.localmeshai.ai.image.ImageGallerySaver.saveToGallery(context, imgPath)
                     Toast.makeText(
                         context,
-                        if (res.isSuccess) "Saved image to Pictures/Solus" else "Save failed: ${res.exceptionOrNull()?.message ?: "Unknown error"}",
+                        if (res.isSuccess) "Saved image to Pictures/HooshMan" else "Save failed: ${res.exceptionOrNull()?.message ?: "Unknown error"}",
                         Toast.LENGTH_SHORT
                     ).show()
                 },
@@ -7278,7 +7278,7 @@ private fun ChatBubble(
                             val res = com.shounak.localmeshai.ai.image.ImageGallerySaver.saveToGallery(context, imagePath)
                             Toast.makeText(
                                 context,
-                                if (res.isSuccess) "Saved image to Pictures/Solus" else "Save failed: ${res.exceptionOrNull()?.message ?: "Unknown error"}",
+                                if (res.isSuccess) "Saved image to Pictures/HooshMan" else "Save failed: ${res.exceptionOrNull()?.message ?: "Unknown error"}",
                                 Toast.LENGTH_SHORT
                             ).show()
                         },
@@ -7544,7 +7544,7 @@ private fun ChatBubble(
                                     val res = com.shounak.localmeshai.ai.image.ImageGallerySaver.saveToGallery(context, path)
                                     Toast.makeText(
                                         context,
-                                        if (res.isSuccess) "Saved image to Pictures/Solus" else "Save failed: ${res.exceptionOrNull()?.message ?: "Unknown error"}",
+                                        if (res.isSuccess) "Saved image to Pictures/HooshMan" else "Save failed: ${res.exceptionOrNull()?.message ?: "Unknown error"}",
                                         Toast.LENGTH_SHORT
                                     ).show()
                                 }
@@ -8094,7 +8094,7 @@ internal fun ChatHistoryDrawer(
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         Text(
-                            text = "Solus",
+                            text = "HooshMan",
                             style = MaterialTheme.typography.titleLarge.copy(
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 23.sp,
