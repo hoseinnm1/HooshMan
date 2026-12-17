@@ -21,6 +21,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "LocalMeshAI"
+rootProject.name = "HooshMan"
 include(":app")
 
