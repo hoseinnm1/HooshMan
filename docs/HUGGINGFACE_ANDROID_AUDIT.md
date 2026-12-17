@@ -48,3 +48,21 @@ Review Transformers, Transformers.js, smolagents, PEFT, TRL, Datasets, Diffusers
 ## Current release hold
 
 PR #2 (7.0.10 / versionCode 17) currently contains only the version bump. It remains a draft and must stay unmerged while implementation and verification are in progress. The CI run must finish before its build result is reported.
+
+## Additional findings from the next review pass
+
+- **SmolVLM2-500M-Video-Instruct:** Apache-2.0, but the published ONNX merged decoder alone is 1.45 GB; the model card reports about 1.8 GB GPU RAM for video inference. This is not a small-phone drop-in. Keep it out of the default model catalog; consider only an opt-in high-memory experiment after end-to-end image/video runtime testing.
+- **Qwen2.5-VL-3B-Instruct GGUF:** the ggml-org quantization is Apache-2.0; Q4_K_M is about 1.93 GB, Q8_0 3.29 GB, F16 6.18 GB. It requires the matching vision projector and a compatible multimodal GGUF path. Candidate for optional high-memory devices, not a safe default; exact Android peak memory and projector download must be tested.
+- **WeightedAI/Persian_OCR:** Apache-2.0, CNN + Transformer with CTC; published weights are PyTorch `.bin` plus vocabulary and Python source, not a ready Android ONNX/TFLite package. Not directly integrable into the existing ONNX path without conversion and validation.
+- **ParisaOCR:** the Python package preview reports two model assets totaling about 22 MB and CPU operation, but depends on Python/Kraken/PyTorch/Poppler for the documented workflow. A specific Hugging Face model artifact and Android-native inference package still need verification; do not treat the Python package as Android-compatible.
+- **Taraneh-WMedium:** this is Persian automatic speech recognition (Whisper Medium fine-tune), not TTS. License is MIT with a requirement to retain the notice and original Whisper MIT notice. It is a larger ASR alternative, and the documented fast path is CTranslate2/Transformers rather than the app's current Whisper Tiny EN ONNX path.
+- **Solen 1 Agent:** Apache-2.0; 24.7B parameters, 15.5 GB Q4_K_M GGUF plus a separate 0.88 GB vision projector. It is not suitable for the phone's default local model catalog. Its OpenAI-compatible hosted API is a possible optional cloud provider, subject to authentication, cost, privacy and endpoint availability checks.
+- **Common Voice Persian:** a surfaced Common Voice 21 Persian mirror reports 58.78 hours / 51,065 clips, but the exact mirror's dataset-card license/redistribution terms must be checked before any training or redistribution. Dataset use is for evaluation/training, not APK inclusion.
+- **Persian Conversational Audio Raw:** 751.22 hours / 195,937 recordings / 30.77 GB; its card indicates research-commercial approval is required. Not a freely redistributable model asset.
+- **Persian-Farsi Conversational Speech:** 500 hours, but the card says audio is not hosted publicly and is commercially licensed; samples require request. Do not use without the relevant license/permission.
+
+## Branding cleanup checkpoint
+
+- Updated stale visible settings labels from About Solus / Solus Bench Rating Button to HooshMan on the version 17 branch.
+- Updated stale Solus wording in UpdateCheckJobService comments to HooshMan.
+- Legacy internal component/class names and the old .soluschat import handler were not renamed because they are compatibility/code identifiers, not visible branding; renaming them without a migration would risk breaking old shared-chat files.
