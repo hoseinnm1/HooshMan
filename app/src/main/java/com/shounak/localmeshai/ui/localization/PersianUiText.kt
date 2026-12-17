@@ -69,7 +69,7 @@ object PersianUiText {
         "Clear RAG Knowledge Base" to "پاک‌کردن پایگاه دانش RAG",
         "Download" to "دانلود",
         "Delete" to "حذف",
-        "Auto selects the fastest crash-safe accelerator (NPU → Vulkan GPU → ARM CPU). Changing this automatically re-initializes the active model." to "سریع‌ترین شتاب‌دهندهٔ پایدار را به‌صورت خودکار انتخاب می‌کند (NPU ← GPU وولکان ← CPU آرم). تغییر این گزینه مدل فعال را دوباره راه‌اندازی می‌کند.",
+        "Auto selects the fastest crash-safe accelerator (NPU → Vulkan GPU → ARM CPU). Changing this automatically re-initializes the active model." to "سریع‌ترین شتاب‌دهندهٔ پایدار را به‌صورت خودکار انتخاب می‌کند (NPU → GPU وولکان → CPU آرم). تغییر این گزینه مدل فعال را دوباره راه‌اندازی می‌کند.",
         "Hugging Face Read Token" to "توکن خواندن Hugging Face",
         "How to create token" to "روش ساخت توکن",
         "Save Token" to "ذخیرهٔ توکن",
@@ -156,9 +156,6 @@ object PersianUiText {
         "Terms of Use" to "شرایط استفاده",
         "What's new in HooshMan" to "تغییرات هوش من",
         "Offline-First AI Architecture" to "معماری هوش مصنوعی آفلاین‌محور",
-        "Local-First Model Processing" to "پردازش مدل روی دستگاه",
-        "Private App Storage" to "ذخیره‌سازی خصوصی برنامه",
-        "Offline-First Operation" to "کارکرد آفلاین‌محور",
         "Appearance" to "ظاهر برنامه",
         "General" to "عمومی",
         "Chat defaults" to "تنظیمات پیش‌فرض گفت‌وگو",
@@ -170,6 +167,127 @@ object PersianUiText {
         "Storage" to "ذخیره‌سازی",
         "Backup" to "پشتیبان‌گیری",
         "Troubleshooting" to "عیب‌یابی",
+        "Add Model" to "افزودن مدل",
+        "Select model weights along with configuration, tokenizer, or processor files. Multi-folder pipelines can be imported as .zip or .solusmodel archives." to "وزن‌های مدل را همراه با فایل‌های پیکربندی، توکن‌ساز یا پردازشگر انتخاب کنید. بسته‌های چندپوشه‌ای را می‌توان به‌صورت .zip یا آرشیو قدیمی .solusmodel وارد کرد.",
+        "Inspected Model Ready" to "مدل بررسی شد و آماده است",
+        "Artifacts:" to "فایل‌های مدل:",
+        "Registering..." to "در حال ثبت...",
+        "Register Model" to "ثبت مدل",
+        "Cancel repository downloads" to "لغو دانلودهای مخزن",
+        "Browse and download models directly from Hugging Face repositories. Required companions and shards are resolved automatically." to "مدل‌ها را مستقیماً از مخزن‌های Hugging Face مرور و دانلود کنید. فایل‌های همراه و بخش‌های لازم به‌صورت خودکار شناسایی می‌شوند.",
+        "Repository or model URL" to "نشانی مخزن یا مدل",
+        "Listing repository files..." to "در حال فهرست‌کردن فایل‌های مخزن...",
+        "Resolution Notice" to "اطلاعیهٔ شناسایی وابستگی‌ها",
+        "Open Settings for HF Token" to "برای واردکردن توکن HF تنظیمات را باز کنید",
+        "Select files to download. Shards and required companions are included automatically." to "فایل‌های موردنظر برای دانلود را انتخاب کنید. بخش‌ها و فایل‌های همراه لازم به‌صورت خودکار افزوده می‌شوند.",
+        "Filter files" to "فیلتر فایل‌ها",
+        "Select all files" to "انتخاب همهٔ فایل‌ها",
+        "Clear selection" to "لغو انتخاب‌ها",
+        "Open" to "بازکردن",
+        "No files match this filter." to "هیچ فایلی با این فیلتر مطابقت ندارد.",
+        "Save files only (no model import)" to "فقط ذخیرهٔ فایل‌ها (بدون واردکردن مدل)",
+        "Direct Model Download" to "دانلود مستقیم مدل",
+        "Direct HTTP model URLs: .gguf, .task, .litertlm, .onnx, .tflite, .safetensors. Portable models also require config.json and tokenizer.json at the same URL folder." to "نشانی مستقیم HTTP برای مدل‌های .gguf، .task، .litertlm، .onnx، .tflite و .safetensors پشتیبانی می‌شود. مدل‌های قابل‌حمل به config.json و tokenizer.json در همان پوشهٔ نشانی نیز نیاز دارند.",
+        "Model Name (optional)" to "نام مدل (اختیاری)",
+        "Text (LLM)" to "متنی (LLM)",
+        "Vision / Multimodal" to "بینایی / چندوجهی",
+        "SHA-256 Checksum (optional)" to "چک‌سام SHA-256 (اختیاری)",
+        "Adding and Enqueueing..." to "در حال افزودن به صف دانلود...",
+        "Add and Download Model" to "افزودن و دانلود مدل",
+        "These defaults apply to every new answer generated on this device." to "این تنظیمات پیش‌فرض برای همهٔ پاسخ‌های جدید روی این دستگاه اعمال می‌شوند.",
+        "Auto-Unload Timer" to "زمان‌سنج تخلیهٔ خودکار مدل",
+        "Automatically unloads idle model from RAM after inactivity to save battery and memory. 0 turns auto-unload off." to "برای صرفه‌جویی در باتری و حافظه، مدل بدون استفاده را پس از مدتی از RAM خارج می‌کند. مقدار صفر این قابلیت را خاموش می‌کند.",
+        "Compact automatically at" to "فشرده‌سازی خودکار در",
+        "When chat context fills this share of the active model memory, HooshMan automatically summarizes older turns. 0 turns it off." to "وقتی متن زمینهٔ گفت‌وگو به این سهم از حافظهٔ مدل فعال برسد، هوش من پیام‌های قدیمی‌تر را خودکار خلاصه می‌کند. مقدار صفر این قابلیت را خاموش می‌کند.",
+        "Voice & Speech Preferences" to "ترجیحات صدا و گفتار",
+        "Not downloaded" to "دانلود نشده",
+        "Voice" to "صدا",
+        "F2 (Female)" to "F2 (زنانه)",
+        "M2 (Male)" to "M2 (مردانه)",
+        "Speech Speed" to "سرعت گفتار",
+        "Live Text Highlight" to "برجسته‌سازی زندهٔ متن",
+        "BETA" to "آزمایشی",
+        "Highlight words in real time as the voice model reads aloud" to "هنگام خواندن متن توسط مدل صوتی، واژه‌ها را به‌صورت زنده برجسته می‌کند.",
+        "Enable Web Search" to "فعال‌سازی جست‌وجوی وب",
+        "Allow supported models to look up current live web data" to "به مدل‌های پشتیبانی‌شده اجازه می‌دهد اطلاعات زنده و به‌روز وب را جست‌وجو کنند.",
+        "SEARCH PROVIDER" to "ارائه‌دهندهٔ جست‌وجو",
+        "API KEYS" to "کلیدهای API",
+        "Keys are kept securely on this device." to "کلیدها در فضای خصوصی برنامه روی همین دستگاه نگهداری می‌شوند.",
+        "OK" to "تأیید",
+        "Paste key here" to "کلید را اینجا وارد کنید",
+        "Hands-Free Voice" to "گفتار بدون دخالت دست",
+        "Download Offline Voice Models" to "دانلود مدل‌های صوتی آفلاین",
+        "Voice Mode uses local speech recognition and synthesis after the required models are downloaded. Supported languages depend on the installed models; voice assets are not bundled in the APK." to "حالت گفتار پس از دانلود مدل‌های لازم، تشخیص گفتار و تبدیل متن به گفتار را به‌صورت محلی اجرا می‌کند. زبان‌های پشتیبانی‌شده به مدل‌های نصب‌شده بستگی دارند و فایل‌های صوتی در APK قرار ندارند.",
+        "Manage in Model Manager" to "مدیریت در بخش مدل‌ها",
+        "Initializing Silero VAD, Whisper STT, and TinyVoca voice engines…" to "در حال راه‌اندازی موتورهای تشخیص سکوت، تبدیل گفتار به متن و تبدیل متن به گفتار…",
+        "Preparing spoken reply…" to "در حال آماده‌سازی پاسخ صوتی…",
+        "Interrupt" to "قطع پاسخ",
+        "No chat models downloaded" to "هیچ مدل گفت‌وگویی دانلود نشده است",
+        "Tap to open Model Manager" to "برای بازکردن مدیریت مدل‌ها لمس کنید",
+        "Ask something about the image/file…" to "دربارهٔ تصویر یا فایل چیزی بپرسید…",
+        "Image chat history" to "تاریخچهٔ گفت‌وگوی تصویری",
+        "No image questions yet." to "هنوز پرسشی دربارهٔ تصویر ثبت نشده است.",
+        "Clear all" to "پاک‌کردن همه",
+        "New chat" to "گفت‌وگوی جدید",
+        "(Unsupported)" to "(پشتیبانی‌نشده)",
+        "Copied!" to "کپی شد!",
+        "Image Preview" to "پیش‌نمایش تصویر",
+        "Preview" to "پیش‌نمایش",
+        "Retry" to "تلاش دوباره",
+        "Report Crash to Repo" to "گزارش خطا به مخزن",
+        "🧠 Persistent Memory" to "🧠 حافظهٔ پایدار",
+        "Facts and instructions remembered across all chats" to "اطلاعات و دستورهایی که در همهٔ گفت‌وگوها به خاطر سپرده می‌شوند",
+        "Add fact or rule (e.g. 'I prefer Kotlin')" to "افزودن واقعیت یا قانون (مثلاً «Kotlin را ترجیح می‌دهم»)",
+        "Tell HooshMan 'Remember that...' in chat or add entries above." to "در گفت‌وگو به هوش من بگویید «به خاطر بسپار که…» یا موارد را در بالا اضافه کنید.",
+        "Clear All" to "پاک‌کردن همه",
+        "Clear all memories?" to "همهٔ حافظه‌ها پاک شوند؟",
+        "This will permanently delete all saved user memories, preferences, and custom instructions." to "همهٔ حافظه‌های ذخیره‌شده، ترجیحات و دستورهای سفارشی برای همیشه حذف می‌شوند.",
+        "Delete All" to "حذف همه",
+        "📚 RAG Knowledge Base" to "📚 پایگاه دانش RAG",
+        "Semantically indexed documents available to chat models" to "اسنادی که به‌صورت معنایی نمایه‌سازی شده‌اند و در اختیار مدل‌های گفت‌وگو قرار می‌گیرند",
+        "Workspaces" to "فضاهای کاری",
+        "Library Docs" to "اسناد کتابخانه",
+        "Retrieval Parameters" to "پارامترهای بازیابی",
+        "Top Chunks (Top-K):" to "تعداد بخش‌های برتر (Top-K):",
+        "Min Relevance Threshold:" to "حداقل آستانهٔ ارتباط:",
+        "Index File" to "نمایه‌سازی فایل",
+        "Add Text / Note" to "افزودن متن / یادداشت",
+        "Clear All Documents" to "پاک‌کردن همهٔ اسناد",
+        "Add Document / Note to RAG" to "افزودن سند / یادداشت به RAG",
+        "Title / Name" to "عنوان / نام",
+        "e.g. Project Specifications.txt" to "مثلاً Project Specifications.txt",
+        "Document Content" to "محتوای سند",
+        "Paste document text, notes, guidelines, or code..." to "متن سند، یادداشت‌ها، راهنماها یا کد را وارد کنید...",
+        "Index Text" to "نمایه‌سازی متن",
+        "Delete Document?" to "سند حذف شود؟",
+        "Clear RAG Knowledge Base?" to "پایگاه دانش RAG پاک شود؟",
+        "Clear All" to "پاک‌کردن همه",
+        "Use in chat" to "استفاده در گفت‌وگو",
+        "Open / save image" to "بازکردن / ذخیرهٔ تصویر",
+        "Delete mood log?" to "گزارش حال‌و‌هوا حذف شود؟",
+        "Manage skills" to "مدیریت مهارت‌ها",
+        "Tool calling" to "فراخوانی ابزار",
+        "Changes apply to the next message in your current chat. Enable only the skills you need; each uses model context." to "تغییرات از پیام بعدی در گفت‌وگوی فعلی اعمال می‌شوند. فقط مهارت‌های موردنیاز را فعال کنید؛ هر مهارت بخشی از متن زمینهٔ مدل را مصرف می‌کند.",
+        "Search skills" to "جست‌وجوی مهارت‌ها",
+        "+ New skill" to "+ مهارت جدید",
+        "Turn on all" to "فعال‌کردن همه",
+        "Turn off all" to "خاموش‌کردن همه",
+        "Gemma 4 models support tool calling with a compatible chat backend. Custom skills also work with other models and backends that support tool calling." to "مدل‌های Gemma 4 با موتور گفت‌وگوی سازگار از فراخوانی ابزار پشتیبانی می‌کنند. مهارت‌های سفارشی نیز با مدل‌ها و موتورهای دارای پشتیبانی فراخوانی ابزار کار می‌کنند.",
+        "View" to "مشاهده",
+        "Recent mood logs (up to 30, from the last 90 days)" to "گزارش‌های اخیر حال‌و‌هوا (حداکثر ۳۰ مورد از ۹۰ روز گذشته)",
+        "Delete all mood logs" to "حذف همهٔ گزارش‌های حال‌و‌هوا",
+        "Saved reminders (restored reminders are paused)" to "یادآوری‌های ذخیره‌شده (یادآوری‌های بازیابی‌شده متوقف هستند)",
+        "Delete reminder" to "حذف یادآوری",
+        "Edit" to "ویرایش",
+        "Delete all mood logs?" to "همهٔ گزارش‌های حال‌و‌هوا حذف شوند؟",
+        "This removes the mood logs stored in HooshMan. Existing chat messages are kept." to "گزارش‌های حال‌و‌هوای ذخیره‌شده در هوش من حذف می‌شوند؛ پیام‌های گفت‌وگو باقی می‌مانند.",
+        "Custom prompt skill" to "مهارت دستور سفارشی",
+        "Describe when the model should call this skill and the instructions it should follow. Custom skills cannot execute scripts or add device permissions." to "توضیح دهید مدل چه زمانی باید این مهارت را فراخوانی کند و چه دستورهایی را دنبال کند. مهارت‌های سفارشی نمی‌توانند اسکریپت اجرا کنند یا مجوز دستگاه اضافه کنند.",
+        "Saving enables tool calling and this skill for the next message. Your model must support tool calling." to "با ذخیره، فراخوانی ابزار و این مهارت برای پیام بعدی فعال می‌شود. مدل شما باید از فراخوانی ابزار پشتیبانی کند.",
+        "Name" to "نام",
+        "When to use" to "زمان استفاده",
+        "Instructions" to "دستورالعمل‌ها",
+        "Save & enable" to "ذخیره و فعال‌سازی"
         "Diagnostics & Crash Reports" to "عیب‌یابی و گزارش خطا"
     )
 
@@ -286,7 +404,7 @@ object PersianUiText {
             return "• بیشترین مکث نمایش رابط کاربری: ${it.groupValues[1]} میلی‌ثانیه"
         }
         Regex("^Status: (.+)\\nContext: (.+) tokens$").matchEntire(text)?.let {
-            return "وضعیت: ${it.groupValues[1]}\\nمتن زمینه: ${it.groupValues[2]} توکن"
+            return "وضعیت: ${it.groupValues[1]}\nمتن زمینه: ${it.groupValues[2]} توکن"
         }
         Regex("^❌ Diagnostic Error: (.+)$").matchEntire(text)?.let {
             return "❌ خطای عیب‌یابی: ${it.groupValues[1]}"
@@ -294,6 +412,28 @@ object PersianUiText {
         Regex("^(.+) requires a Hugging Face Access Token to download\\.$").matchEntire(text)?.let {
             return "برای دانلود ${it.groupValues[1]} به توکن دسترسی Hugging Face نیاز است."
         }
+        Regex("^Name: (.+)$").matchEntire(text)?.let { return "نام: ${it.groupValues[1]}" }
+        Regex("^Backend: (.+)$").matchEntire(text)?.let { return "موتور اجرا: ${it.groupValues[1]}" }
+        Regex("^Capabilities: (.+)$").matchEntire(text)?.let { return "قابلیت‌ها: ${it.groupValues[1]}" }
+        Regex("^Total Size: (.+)$").matchEntire(text)?.let { return "حجم کل: ${it.groupValues[1]}" }
+        Regex("^Repository: (.+)$").matchEntire(text)?.let { return "مخزن: ${it.groupValues[1]}" }
+        Regex("^Revision: (.+)$").matchEntire(text)?.let { return "بازبینی: ${it.groupValues[1]}" }
+        Regex("^Repository files \\((\\d+)\\)$").matchEntire(text)?.let { return "فایل‌های مخزن (${it.groupValues[1]})" }
+        Regex("^Automatic bundle files \\((\\d+)\\)$").matchEntire(text)?.let { return "فایل‌های خودکار بسته (${it.groupValues[1]})" }
+        Regex("^Search Test Results \\((.+)\\)$").matchEntire(text)?.let { return "نتایج آزمایش جست‌وجو (${it.groupValues[1]})" }
+        Regex("^Query: (.+)$").matchEntire(text)?.let { return "پرس‌وجو: ${it.groupValues[1]}" }
+        Regex("^You: (.+)$").matchEntire(text)?.let { return "شما: ${it.groupValues[1]}" }
+        Regex("^All \\((\\d+)\\)$").matchEntire(text)?.let { return "همه (${it.groupValues[1]})" }
+        Regex("^(\\d+) docs$").matchEntire(text)?.let { return "${it.groupValues[1]} سند" }
+        Regex("^(\\d+) chunks$").matchEntire(text)?.let { return "${it.groupValues[1]} بخش" }
+        Regex("^(\\d+) of (\\d+) active in prompts$").matchEntire(text)?.let { return "${it.groupValues[1]} از ${it.groupValues[2]} مورد در دستورها فعال است" }
+        Regex("^Delete the mood log for (.+)$").matchEntire(text)?.let { return "گزارش حال‌و‌هوای ${it.groupValues[1]} حذف شود؟" }
+        Regex("^Remove (.+)\\?$").matchEntire(text)?.let { return "${it.groupValues[1]} حذف شود؟" }
+        Regex("^This will permanently remove all (\\d+) documents and (\\d+) vector chunks from the on-device knowledge base\\.$").matchEntire(text)?.let {
+            return "همهٔ ${it.groupValues[1]} سند و ${it.groupValues[2]} بخش برداری از پایگاه دانش روی دستگاه برای همیشه حذف می‌شوند."
+        }
+        Regex("^(.+) chunks • (.+) chars$").matchEntire(text)?.let { return "${it.groupValues[1]} بخش • ${it.groupValues[2]} نویسه" }
+        Regex("^\\$\\{.*\\}$").matchEntire(text)?.let { return text }
         Regex("^Nothing found for (.+)\\. Try clearing the filter to see all models\\.$").matchEntire(text)?.let {
             return "برای ${it.groupValues[1]} موردی پیدا نشد. برای دیدن همهٔ مدل‌ها فیلتر را پاک کنید."
         }

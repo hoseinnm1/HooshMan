@@ -1,5 +1,7 @@
 package com.shounak.localmeshai.ui.screens
 
+import com.shounak.localmeshai.ui.localization.localizedUiText
+
 import com.shounak.localmeshai.ui.components.AppIcons
 import androidx.compose.foundation.layout.systemBarsPadding
 
@@ -553,7 +555,7 @@ fun ImageGenScreen(
                                         modifier = Modifier.size(20.dp)
                                     )
                                     Text(
-                                        text = selectedFileName ?: "Attached file",
+                                        localizedUiText(selectedFileName ?: "Attached file"),
                                         style = MaterialTheme.typography.bodyMedium,
                                         maxLines = 1,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -623,7 +625,7 @@ fun ImageGenScreen(
                             modifier = Modifier.fillMaxWidth(),
                             placeholder = {
                                 Text(
-                                    text = "Ask something about the image/file…",
+                                    localizedUiText("Ask something about the image/file…"),
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                             },
@@ -736,7 +738,7 @@ fun VisionFullscreenAnswerPanel(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
-                    Text(title, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface)
+                    Text(localizedUiText(title), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface)
                     LiquidGlassButton(
                         onClick = onClose,
                         hazeState = hazeState,
@@ -802,7 +804,7 @@ fun VisionFullscreenAnswerPanel(
                                                 modifier = Modifier.size(12.dp)
                                             )
                                             Text(
-                                                text = "Open",
+                                                localizedUiText("Open"),
                                                 style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
                                                 color = Color.White
                                             )
@@ -858,7 +860,7 @@ fun VisionFullscreenAnswerPanel(
                                         modifier = Modifier.size(16.dp)
                                     )
                                     Text(
-                                        text = "Stopped before an answer was generated",
+                                        localizedUiText("Stopped before an answer was generated"),
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
@@ -876,14 +878,14 @@ fun VisionFullscreenAnswerPanel(
                         }
                         val visibleText = rawFilteredText.ifBlank { if (message.isUser) "" else "Answers will appear here." }
                         val answerSegments = if (message.isUser || rawFilteredText.isBlank()) {
-                            listOf(ModelAnswerSegment.Text(visibleText))
+                            listOf(ModelAnswerSegment.Text(localizedUiText(visibleText)))
                         } else {
                             presentation.segments
                         }
                         answerSegments.forEach { segment ->
                             when (segment) {
                                 is ModelAnswerSegment.Text -> Text(
-                                    text = segment.text.toAsteriskEmphasisText(),
+                                    localizedUiText(segment.text.toAsteriskEmphasisText()),
                                     modifier = Modifier.fillMaxWidth(),
                                     color = MaterialTheme.colorScheme.onSurface
                                 )
@@ -916,7 +918,7 @@ fun VisionFullscreenAnswerPanel(
                                     horizontalArrangement = Arrangement.spacedBy(4.dp)
                                 ) {
                                     Text(
-                                        text = "📚 Sourced from ${message.ragSources.joinToString(", ")} (${message.ragChunkCount} chunks, ${message.ragTopMatchPct}% match)",
+                                        localizedUiText("📚 Sourced from ${message.ragSources.joinToString("), ")} (${message.ragChunkCount} chunks, ${message.ragTopMatchPct}% match)",
                                         style = MaterialTheme.typography.labelSmall,
                                         color = MaterialTheme.colorScheme.onPrimaryContainer
                                     )
@@ -1109,7 +1111,7 @@ private fun VisionModelPicker(
             contentPadding = PaddingValues(horizontal = 20.dp, vertical = 0.dp)
         ) {
             Text(
-                selectedName,
+                localizedUiText(selectedName),
                 modifier = Modifier.weight(1f),
                 maxLines = 1,
                 softWrap = false,
@@ -1126,7 +1128,7 @@ private fun VisionModelPicker(
                 DropdownMenuItem(
                     text = {
                         Text(
-                            model.cleanDisplayName,
+                            localizedUiText(model.cleanDisplayName),
                             maxLines = 1,
                             softWrap = false,
                             overflow = TextOverflow.Ellipsis
@@ -1177,7 +1179,7 @@ fun ImageChatHistoryDialog(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
-                    Text("Image chat history", style = MaterialTheme.typography.titleMedium)
+                    Text(localizedUiText("Image chat history"), style = MaterialTheme.typography.titleMedium)
                     LiquidGlassButton(
                         onClick = onDismiss,
                         hazeState = hazeState,
@@ -1202,7 +1204,7 @@ fun ImageChatHistoryDialog(
                 }
 
                 if (sortedSessions.isEmpty()) {
-                    Text("No image questions yet.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(localizedUiText("No image questions yet."), color = MaterialTheme.colorScheme.onSurfaceVariant)
                 } else {
                     LazyColumn(
                         modifier = Modifier.heightIn(max = 420.dp),
@@ -1245,7 +1247,7 @@ fun ImageChatHistoryDialog(
                                         verticalArrangement = Arrangement.spacedBy(4.dp)
                                     ) {
                                         Text(
-                                            session.title.ifBlank { "Untitled session" },
+                                            localizedUiText(session.title.ifBlank { "Untitled session" }),
                                             style = MaterialTheme.typography.titleSmall,
                                             maxLines = 1,
                                             overflow = TextOverflow.Ellipsis
@@ -1261,7 +1263,7 @@ fun ImageChatHistoryDialog(
                                                 tint = MaterialTheme.colorScheme.primary.copy(alpha = 0.85f)
                                             )
                                             Text(
-                                                text = ChatDateFormatter.formatChatDate(session.updatedAt),
+                                                localizedUiText(ChatDateFormatter.formatChatDate(session.updatedAt)),
                                                 style = MaterialTheme.typography.labelSmall.copy(
                                                     fontWeight = FontWeight.Medium,
                                                     fontSize = 11.sp
@@ -1270,13 +1272,13 @@ fun ImageChatHistoryDialog(
                                                 maxLines = 1
                                             )
                                             Text(
-                                                text = "•",
+                                                localizedUiText("•"),
                                                 style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
                                                 color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
                                             )
                                             val preview = if (selected) "Current" else session.answer.take(64)
                                             Text(
-                                                text = preview,
+                                                localizedUiText(preview),
                                                 style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp),
                                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                                 maxLines = 1,
@@ -1295,7 +1297,7 @@ fun ImageChatHistoryDialog(
                                         tintColor = MaterialTheme.colorScheme.error.copy(alpha = 0.14f),
                                         contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp)
                                     ) {
-                                        Text("Delete", color = MaterialTheme.colorScheme.error)
+                                        Text(localizedUiText("Delete"), color = MaterialTheme.colorScheme.error)
                                     }
                                 }
                             }
@@ -1317,7 +1319,7 @@ fun ImageChatHistoryDialog(
                     ) {
                         Icon(AppIcons.ClearAll, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text("Clear all", color = MaterialTheme.colorScheme.error)
+                        Text(localizedUiText("Clear all"), color = MaterialTheme.colorScheme.error)
                     }
                     LiquidGlassButton(
                         onClick = onNewChat,
@@ -1326,7 +1328,7 @@ fun ImageChatHistoryDialog(
                         tintColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.24f),
                         contentPadding = PaddingValues(horizontal = 14.dp, vertical = 10.dp)
                     ) {
-                        Text("New chat")
+                        Text(localizedUiText("New chat"))
                     }
                 }
             }
@@ -1342,7 +1344,7 @@ private fun ImageMetricRow(modelName: String) {
             .horizontalScroll(rememberScrollState()),
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        AssistChip(onClick = {}, label = { Text(modelName) })
+        AssistChip(onClick = {}, label = { Text(localizedUiText(modelName)) })
     }
 }
 
@@ -1380,14 +1382,14 @@ private fun EmptyImageState(title: String, subtitle: String, hazeState: HazeStat
             }
             Spacer(modifier = Modifier.height(16.dp))
             Text(
-                title,
+                localizedUiText(title),
                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold),
                 textAlign = TextAlign.Center,
                 color = MaterialTheme.colorScheme.onSurface
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                subtitle,
+                localizedUiText(subtitle),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center
@@ -1403,7 +1405,7 @@ private fun ImageErrorCard(message: String) {
         shape = RoundedCornerShape(16.dp)
     ) {
         Text(
-            message,
+            localizedUiText(message),
             modifier = Modifier.padding(12.dp),
             color = MaterialTheme.colorScheme.onErrorContainer,
             style = MaterialTheme.typography.bodySmall
@@ -1567,10 +1569,10 @@ private fun VisionComposerActions(
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(4.dp)
                             ) {
-                                Text(item.title)
+                                Text(localizedUiText(item.title))
                                 if (item.showUnsupported) {
                                     Text(
-                                        text = "(Unsupported)",
+                                        localizedUiText("(Unsupported)"),
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.error
                                     )
@@ -1799,7 +1801,7 @@ private fun CodeBlock(
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Text(
-                    text = language.ifBlank { "code" }.uppercase(),
+                    localizedUiText(language.ifBlank { "code" }.uppercase()),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.primary
                 )
@@ -1818,7 +1820,7 @@ private fun CodeBlock(
                 ) {
                     if (copied) {
                         Text(
-                            "Copied!",
+                            localizedUiText("Copied!"),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.primary
                         )
@@ -1847,11 +1849,11 @@ private fun CodeBlock(
                     currentMessageId.isNotEmpty() &&
                     findHighlight.focusedMessageId == currentMessageId
                 Text(
-                    text = com.shounak.localmeshai.ui.components.applyFindInChatHighlights(
+                    localizedUiText(com.shounak.localmeshai.ui.components.applyFindInChatHighlights(
                         text = code,
                         query = findHighlight.query,
                         isFocusedMessage = isFocusedMatch
-                    ),
+                    )),
                     fontFamily = FontFamily.Monospace,
                     style = MaterialTheme.typography.bodySmall.copy(
                         fontSize = androidx.compose.ui.unit.TextUnit(
@@ -1914,7 +1916,7 @@ private fun ThinkingProcessCard(
                     modifier = Modifier.size(18.dp)
                 )
                 Text(
-                    text = if (isThinkingActive) "Thinking process…" else "Thinking process",
+                    localizedUiText(if (isThinkingActive) "Thinking process…" else "Thinking process"),
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -1935,11 +1937,11 @@ private fun ThinkingProcessCard(
                 messageId.isNotEmpty() &&
                 findHighlight.focusedMessageId == messageId
             Text(
-                text = com.shounak.localmeshai.ui.components.applyFindInChatHighlights(
+                localizedUiText(com.shounak.localmeshai.ui.components.applyFindInChatHighlights(
                     text = thinkingText,
                     query = findHighlight.query,
                     isFocusedMessage = isFocusedMatch
-                ),
+                )),
                 style = MaterialTheme.typography.bodyMedium.copy(
                     fontStyle = androidx.compose.ui.text.font.FontStyle.Italic
                 ),
@@ -2073,7 +2075,7 @@ fun DocumentAttachmentCard(
                 border = BorderStroke(1.dp, badgeColor.copy(alpha = 0.45f))
             ) {
                 Text(
-                    text = ext,
+                    localizedUiText(ext),
                     style = MaterialTheme.typography.labelSmall.copy(
                         fontWeight = FontWeight.Bold,
                         fontSize = 11.5.sp,
@@ -2084,7 +2086,7 @@ fun DocumentAttachmentCard(
                 )
             }
             Text(
-                text = documentName,
+                localizedUiText(documentName),
                 style = MaterialTheme.typography.bodyMedium.copy(
                     fontWeight = FontWeight.Medium,
                     fontSize = 13.5.sp
@@ -2172,7 +2174,7 @@ fun ImagePreviewModal(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "Image Preview",
+                    localizedUiText("Image Preview"),
                     style = MaterialTheme.typography.titleMedium.copy(
                         fontWeight = FontWeight.SemiBold,
                         color = Color.White
@@ -2325,7 +2327,7 @@ fun VisionChatBubble(
         }
     }
     val segments = if (isUser && (!audioPath.isNullOrBlank() || !documentName.isNullOrBlank())) {
-        listOf(ModelAnswerSegment.Text(displayText))
+        listOf(ModelAnswerSegment.Text(localizedUiText(displayText)))
     } else {
         presentation.segments
     }
@@ -2448,7 +2450,7 @@ fun VisionChatBubble(
                                         modifier = Modifier.size(12.dp)
                                     )
                                     Text(
-                                        text = "Open",
+                                        localizedUiText("Open"),
                                         style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
                                         color = Color.White
                                     )
@@ -2471,7 +2473,7 @@ fun VisionChatBubble(
                                         modifier = Modifier.size(13.dp)
                                     )
                                     Text(
-                                        text = "Preview",
+                                        localizedUiText("Preview"),
                                         style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
                                         color = Color.White
                                     )
@@ -2542,7 +2544,7 @@ fun VisionChatBubble(
                                     modifier = Modifier.size(16.dp)
                                 )
                                 Text(
-                                    text = "Stopped before an answer was generated",
+                                    localizedUiText("Stopped before an answer was generated"),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
@@ -2604,7 +2606,7 @@ fun VisionChatBubble(
                                 horizontalArrangement = Arrangement.spacedBy(4.dp)
                             ) {
                                 Text(
-                                    text = "📚 Sourced from ${ragSources.joinToString(", ")} ($ragChunkCount chunks, $ragTopMatchPct% match)",
+                                    localizedUiText("📚 Sourced from ${ragSources.joinToString("), ")} ($ragChunkCount chunks, $ragTopMatchPct% match)",
                                     style = MaterialTheme.typography.labelSmall,
                                     color = MaterialTheme.colorScheme.onPrimaryContainer
                                 )
@@ -2639,7 +2641,7 @@ fun VisionChatBubble(
                                 verticalArrangement = Arrangement.spacedBy(6.dp)
                             ) {
                                 Text(
-                                    text = effectiveError,
+                                    localizedUiText(effectiveError),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = if (isRecoverableNotice) {
                                         MaterialTheme.colorScheme.onSurface
@@ -2667,7 +2669,7 @@ fun VisionChatBubble(
                                                     modifier = Modifier.size(13.dp)
                                                 )
                                                 Spacer(modifier = Modifier.width(4.dp))
-                                                Text("Retry", style = MaterialTheme.typography.labelSmall)
+                                                Text(localizedUiText("Retry"), style = MaterialTheme.typography.labelSmall)
                                             }
                                         }
                                         if (showRepoReportAction) {
@@ -2693,7 +2695,7 @@ fun VisionChatBubble(
                                             ) {
                                                 Icon(AppIcons.Bug, contentDescription = null, modifier = Modifier.size(13.dp))
                                                 Spacer(modifier = Modifier.width(4.dp))
-                                                Text("Report Crash to Repo", style = MaterialTheme.typography.labelSmall)
+                                                Text(localizedUiText("Report Crash to Repo"), style = MaterialTheme.typography.labelSmall)
                                             }
                                         }
                                     }

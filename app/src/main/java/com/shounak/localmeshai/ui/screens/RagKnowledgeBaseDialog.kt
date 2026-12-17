@@ -1,5 +1,7 @@
 package com.shounak.localmeshai.ui.screens
 
+import com.shounak.localmeshai.ui.localization.localizedUiText
+
 import com.shounak.localmeshai.ui.components.AppIcons
 
 import android.net.Uri
@@ -136,13 +138,13 @@ fun RagKnowledgeBaseDialog(
                 ) {
                     Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
                         Text(
-                            text = "📚 RAG Knowledge Base",
+                            localizedUiText("📚 RAG Knowledge Base"),
                             style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.Bold,
                             color = colors.onSurface
                         )
                         Text(
-                            text = "Semantically indexed documents available to chat models",
+                            localizedUiText("Semantically indexed documents available to chat models"),
                             style = MaterialTheme.typography.bodySmall,
                             color = colors.onSurfaceVariant
                         )
@@ -177,7 +179,7 @@ fun RagKnowledgeBaseDialog(
                             contentColor = colors.primary
                         ) else ButtonDefaults.outlinedButtonColors()
                     ) {
-                        Text("Workspaces", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold)
+                        Text(localizedUiText("Workspaces"), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold)
                     }
                     OutlinedButton(
                         onClick = { selectedKbTab = 1 },
@@ -187,7 +189,7 @@ fun RagKnowledgeBaseDialog(
                             contentColor = colors.primary
                         ) else ButtonDefaults.outlinedButtonColors()
                     ) {
-                        Text("Library Docs", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold)
+                        Text(localizedUiText("Library Docs"), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold)
                     }
                 }
 
@@ -209,7 +211,7 @@ fun RagKnowledgeBaseDialog(
                     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         SuggestionChip(
                             onClick = {},
-                            label = { Text("${documents.size} docs", maxLines = 1, softWrap = false, style = MaterialTheme.typography.labelSmall) },
+                            label = { Text(localizedUiText("${documents.size} docs"), maxLines = 1, softWrap = false, style = MaterialTheme.typography.labelSmall) },
                             shape = RoundedCornerShape(10.dp),
                             colors = SuggestionChipDefaults.suggestionChipColors(
                                 containerColor = colors.primaryContainer.copy(alpha = 0.40f),
@@ -223,7 +225,7 @@ fun RagKnowledgeBaseDialog(
                         )
                         SuggestionChip(
                             onClick = {},
-                            label = { Text("$totalChunks chunks", maxLines = 1, softWrap = false, style = MaterialTheme.typography.labelSmall) },
+                            label = { Text(localizedUiText("$totalChunks chunks"), maxLines = 1, softWrap = false, style = MaterialTheme.typography.labelSmall) },
                             shape = RoundedCornerShape(10.dp),
                             colors = SuggestionChipDefaults.suggestionChipColors(
                                 containerColor = colors.surfaceContainerHighest,
@@ -266,7 +268,7 @@ fun RagKnowledgeBaseDialog(
                             verticalArrangement = Arrangement.spacedBy(10.dp)
                         ) {
                             Text(
-                                text = "Retrieval Parameters",
+                                localizedUiText("Retrieval Parameters"),
                                 style = MaterialTheme.typography.titleSmall,
                                 fontWeight = FontWeight.Bold,
                                 color = colors.onSurface
@@ -277,8 +279,8 @@ fun RagKnowledgeBaseDialog(
                                     modifier = Modifier.fillMaxWidth(),
                                     horizontalArrangement = Arrangement.SpaceBetween
                                 ) {
-                                    Text("Top Chunks (Top-K):", style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
-                                    Text("${settingsData.ragTopK} chunks", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = colors.primary)
+                                    Text(localizedUiText("Top Chunks (Top-K):"), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+                                    Text(localizedUiText("${settingsData.ragTopK} chunks"), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = colors.primary)
                                 }
                                 Slider(
                                     value = settingsData.ragTopK.toFloat(),
@@ -294,8 +296,8 @@ fun RagKnowledgeBaseDialog(
                                     modifier = Modifier.fillMaxWidth(),
                                     horizontalArrangement = Arrangement.SpaceBetween
                                 ) {
-                                    Text("Min Relevance Threshold:", style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
-                                    Text("${(settingsData.ragMinSimilarity * 100).toInt()}%", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = colors.primary)
+                                    Text(localizedUiText("Min Relevance Threshold:"), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+                                    Text(localizedUiText("${(settingsData.ragMinSimilarity * 100).toInt()}%"), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = colors.primary)
                                 }
                                 Slider(
                                     value = settingsData.ragMinSimilarity.coerceIn(0.25f, 0.65f),
@@ -335,7 +337,7 @@ fun RagKnowledgeBaseDialog(
                                 else -> "Indexing \"$ingestingDocName\" into vector store..."
                             }
                             Text(
-                                text = statusDescription,
+                                localizedUiText(statusDescription),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = colors.onPrimaryContainer
                             )
@@ -366,7 +368,7 @@ fun RagKnowledgeBaseDialog(
                     ) {
                         Icon(AppIcons.Add, contentDescription = null, modifier = Modifier.size(16.dp), tint = colors.primary)
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text("Index File", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold, color = colors.primary)
+                        Text(localizedUiText("Index File"), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold, color = colors.primary)
                     }
                     LiquidGlassButton(
                         onClick = { showAddTextDialog = true },
@@ -386,7 +388,7 @@ fun RagKnowledgeBaseDialog(
                     ) {
                         Icon(AppIcons.Description, contentDescription = null, modifier = Modifier.size(16.dp), tint = colors.onSurfaceVariant)
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text("Add Text / Note", style = MaterialTheme.typography.labelMedium, color = colors.onSurfaceVariant)
+                        Text(localizedUiText("Add Text / Note"), style = MaterialTheme.typography.labelMedium, color = colors.onSurfaceVariant)
                     }
                 }
 
@@ -411,14 +413,14 @@ fun RagKnowledgeBaseDialog(
                                 tint = colors.onSurfaceVariant.copy(alpha = 0.40f)
                             )
                             Text(
-                                text = if (indexNeedsRecovery) "Document index needs recovery" else "No documents indexed",
+                                localizedUiText(if (indexNeedsRecovery) "Document index needs recovery" else "No documents indexed"),
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.SemiBold,
                                 color = if (indexNeedsRecovery) colors.error else colors.onSurfaceVariant
                             )
                             Text(
-                                text = if (indexNeedsRecovery) RagManager.INDEX_RECOVERY_MESSAGE
-                                    else "Index PDFs, DOCX, TXT, or notes to give chat models\naccurate context grounded in your files.",
+                                localizedUiText(if (indexNeedsRecovery) RagManager.INDEX_RECOVERY_MESSAGE
+                                    else "Index PDFs, DOCX, TXT, or notes to give chat models\naccurate context grounded in your files."),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = colors.onSurfaceVariant.copy(alpha = 0.75f),
                                 textAlign = androidx.compose.ui.text.style.TextAlign.Center
@@ -461,7 +463,7 @@ fun RagKnowledgeBaseDialog(
                         Icon(AppIcons.Delete, contentDescription = null, modifier = Modifier.size(16.dp), tint = colors.error)
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(
-                            "Clear All Documents",
+                            localizedUiText("Clear All Documents"),
                             style = MaterialTheme.typography.labelMedium,
                             fontWeight = FontWeight.SemiBold,
                             color = colors.error
@@ -480,22 +482,22 @@ fun RagKnowledgeBaseDialog(
         GlassContentDialog(
             onDismissRequest = { showAddTextDialog = false },
             hazeState = hazeState,
-            title = { Text("Add Document / Note to RAG") },
+            title = { Text(localizedUiText("Add Document / Note to RAG")) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     OutlinedTextField(
                         value = textTitle,
                         onValueChange = { textTitle = it },
-                        label = { Text("Title / Name") },
-                        placeholder = { Text("e.g. Project Specifications.txt") },
+                        label = { Text(localizedUiText("Title / Name")) },
+                        placeholder = { Text(localizedUiText("e.g. Project Specifications.txt")) },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth()
                     )
                     OutlinedTextField(
                         value = textContent,
                         onValueChange = { textContent = it },
-                        label = { Text("Document Content") },
-                        placeholder = { Text("Paste document text, notes, guidelines, or code...") },
+                        label = { Text(localizedUiText("Document Content")) },
+                        placeholder = { Text(localizedUiText("Paste document text, notes, guidelines, or code...")) },
                         modifier = Modifier.fillMaxWidth().height(160.dp)
                     )
                 }
@@ -536,7 +538,7 @@ fun RagKnowledgeBaseDialog(
                     contentPadding = PaddingValues(horizontal = 16.dp, vertical = 0.dp)
                 ) {
                     Text(
-                        "Index Text",
+                        localizedUiText("Index Text"),
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.SemiBold,
                         color = if (textContent.isNotBlank()) colors.primary else colors.onSurfaceVariant
@@ -558,7 +560,7 @@ fun RagKnowledgeBaseDialog(
                     tintColor = colors.surfaceContainerHighest.copy(alpha = 0.35f),
                     contentPadding = PaddingValues(horizontal = 14.dp, vertical = 0.dp)
                 ) {
-                    Text("Cancel", style = MaterialTheme.typography.labelMedium, color = colors.onSurfaceVariant)
+                    Text(localizedUiText("Cancel"), style = MaterialTheme.typography.labelMedium, color = colors.onSurfaceVariant)
                 }
             }
         )
@@ -569,8 +571,8 @@ fun RagKnowledgeBaseDialog(
         GlassContentDialog(
             onDismissRequest = { docToDelete = null },
             hazeState = hazeState,
-            title = { Text("Delete Document?") },
-            text = { Text("Remove \"${doc.documentName}\" and its ${doc.chunkCount} indexed vector chunks from the knowledge base?") },
+            title = { Text(localizedUiText("Delete Document?")) },
+            text = { Text(localizedUiText("Remove \"${doc.documentName}\" and its ${doc.chunkCount} indexed vector chunks from the knowledge base?")) },
             confirmButton = {
                 LiquidGlassButton(
                     onClick = {
@@ -603,7 +605,7 @@ fun RagKnowledgeBaseDialog(
                     tintColor = colors.error.copy(alpha = 0.25f),
                     contentPadding = PaddingValues(horizontal = 16.dp, vertical = 0.dp)
                 ) {
-                    Text("Delete", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold, color = colors.error)
+                    Text(localizedUiText("Delete"), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold, color = colors.error)
                 }
             },
             dismissButton = {
@@ -621,7 +623,7 @@ fun RagKnowledgeBaseDialog(
                     tintColor = colors.surfaceContainerHighest.copy(alpha = 0.35f),
                     contentPadding = PaddingValues(horizontal = 14.dp, vertical = 0.dp)
                 ) {
-                    Text("Cancel", style = MaterialTheme.typography.labelMedium, color = colors.onSurfaceVariant)
+                    Text(localizedUiText("Cancel"), style = MaterialTheme.typography.labelMedium, color = colors.onSurfaceVariant)
                 }
             }
         )
@@ -632,8 +634,8 @@ fun RagKnowledgeBaseDialog(
         GlassContentDialog(
             onDismissRequest = { showClearConfirmation = false },
             hazeState = hazeState,
-            title = { Text("Clear RAG Knowledge Base?") },
-            text = { Text("This will permanently remove all ${documents.size} documents and $totalChunks vector chunks from the on-device knowledge base.") },
+            title = { Text(localizedUiText("Clear RAG Knowledge Base?")) },
+            text = { Text(localizedUiText("This will permanently remove all ${documents.size} documents and $totalChunks vector chunks from the on-device knowledge base.")) },
             confirmButton = {
                 LiquidGlassButton(
                     onClick = {
@@ -666,7 +668,7 @@ fun RagKnowledgeBaseDialog(
                     tintColor = colors.error.copy(alpha = 0.25f),
                     contentPadding = PaddingValues(horizontal = 16.dp, vertical = 0.dp)
                 ) {
-                    Text("Clear All", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold, color = colors.error)
+                    Text(localizedUiText("Clear All"), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold, color = colors.error)
                 }
             },
             dismissButton = {
@@ -684,7 +686,7 @@ fun RagKnowledgeBaseDialog(
                     tintColor = colors.surfaceContainerHighest.copy(alpha = 0.35f),
                     contentPadding = PaddingValues(horizontal = 14.dp, vertical = 0.dp)
                 ) {
-                    Text("Cancel", style = MaterialTheme.typography.labelMedium, color = colors.onSurfaceVariant)
+                    Text(localizedUiText("Cancel"), style = MaterialTheme.typography.labelMedium, color = colors.onSurfaceVariant)
                 }
             }
         )
@@ -739,14 +741,14 @@ private fun RagDocumentRow(
                 }
                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     Text(
-                        text = document.documentName,
+                        localizedUiText(document.documentName),
                         style = MaterialTheme.typography.bodyMedium,
                         fontWeight = FontWeight.SemiBold,
                         color = colors.onSurface,
                         maxLines = 2
                     )
                     Text(
-                        text = "${document.chunkCount} chunks • ${document.totalChars} chars" + if (dateStr.isNotBlank()) " • $dateStr" else "",
+                        localizedUiText("${document.chunkCount} chunks • ${document.totalChars} chars" + if (dateStr.isNotBlank()) " • $dateStr" else ""),
                         style = MaterialTheme.typography.bodySmall,
                         color = colors.onSurfaceVariant.copy(alpha = 0.80f),
                         maxLines = 2
@@ -756,7 +758,7 @@ private fun RagDocumentRow(
             if (onUse != null) {
                 LiquidGlassButton(onClick = onUse, hazeState = hazeState,
                     contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp)) {
-                    Text("Use in chat", style = MaterialTheme.typography.labelMedium)
+                    Text(localizedUiText("Use in chat"), style = MaterialTheme.typography.labelMedium)
                 }
             }
             IconButton(

@@ -1,5 +1,7 @@
 @file:OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 
+import com.shounak.localmeshai.ui.localization.localizedUiText
+
 package com.shounak.localmeshai.ui.screens
 
 import android.Manifest
@@ -69,35 +71,35 @@ internal fun ToolSkillsDialog(hazeState: HazeState, onDismiss: () -> Unit) {
             .glassEffect(hazeState, RoundedCornerShape(24.dp), tintColor = MaterialTheme.colorScheme.surfaceContainer, borderAlpha = 0.4f)) {
             Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Text("Manage skills", Modifier.weight(1f), style = MaterialTheme.typography.titleLarge)
-                    GlassActionButton(hazeState = hazeState, onClick = onDismiss) { Text("Done") }
+                    Text(localizedUiText("Manage skills"), Modifier.weight(1f), style = MaterialTheme.typography.titleLarge)
+                    GlassActionButton(hazeState = hazeState, onClick = onDismiss) { Text(localizedUiText("Done")) }
                 }
                 LazyColumn(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     item {
                         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
-                                Text("Tool calling", Modifier.weight(1f), fontWeight = FontWeight.Bold)
+                                Text(localizedUiText("Tool calling"), Modifier.weight(1f), fontWeight = FontWeight.Bold)
                                 SettingsSwitch(settings.enableToolCalling, onCheckedChange = { enabled -> app.updateSettings { it.copy(enableToolCalling = enabled) } })
                             }
-                            Text("Changes apply to the next message in your current chat. Enable only the skills you need; each uses model context.", style = MaterialTheme.typography.bodySmall)
-                            OutlinedTextField(query, onValueChange = { query = it }, label = { Text("Search skills") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
+                            Text(localizedUiText("Changes apply to the next message in your current chat. Enable only the skills you need; each uses model context."), style = MaterialTheme.typography.bodySmall)
+                            OutlinedTextField(query, onValueChange = { query = it }, label = { Text(localizedUiText("Search skills")) }, modifier = Modifier.fillMaxWidth(), singleLine = true)
                         }
                     }
                     item {
                         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            GlassActionButton(hazeState = hazeState, onClick = { creating = true; editing = null }) { Text("+ New skill") }
+                            GlassActionButton(hazeState = hazeState, onClick = { creating = true; editing = null }) { Text(localizedUiText("+ New skill")) }
                             GlassActionButton(hazeState = hazeState, onClick = {
                                 if (ContextCompat.checkSelfPermission(context, Manifest.permission.READ_CALENDAR) != PackageManager.PERMISSION_GRANTED) {
                                     permissionForAll = true; calendarPermission.launch(Manifest.permission.READ_CALENDAR)
                                 } else updateEnabled(entries.map { it.id }.toSet(), true)
-                            }) { Text("Turn on all") }
-                            GlassActionButton(hazeState = hazeState, onClick = { updateEnabled(emptySet()) }) { Text("Turn off all") }
+                            }) { Text(localizedUiText("Turn on all")) }
+                            GlassActionButton(hazeState = hazeState, onClick = { updateEnabled(emptySet()) }) { Text(localizedUiText("Turn off all")) }
                         }
                     }
                     item {
                         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                            Text("${entries.size} skills • Wikipedia uses internet; calendar and email actions open a review screen.", style = MaterialTheme.typography.labelSmall)
-                            Text("Gemma 4 models support tool calling with a compatible chat backend. Custom skills also work with other models and backends that support tool calling.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(localizedUiText("${entries.size} skills • Wikipedia uses internet; calendar and email actions open a review screen."), style = MaterialTheme.typography.labelSmall)
+                            Text(localizedUiText("Gemma 4 models support tool calling with a compatible chat backend. Custom skills also work with other models and backends that support tool calling."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
                     items(entries.filter { it.title.contains(query, true) || it.description.contains(query, true) }, key = { it.id }) { entry ->
@@ -105,16 +107,16 @@ internal fun ToolSkillsDialog(hazeState: HazeState, onDismiss: () -> Unit) {
                             tintColor = MaterialTheme.colorScheme.surfaceContainerHigh, borderAlpha = 0.25f)) {
                             Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                                 Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Text(entry.title, Modifier.weight(1f), fontWeight = FontWeight.Bold)
+                                    Text(localizedUiText(entry.title), Modifier.weight(1f), fontWeight = FontWeight.Bold)
                                     SettingsSwitch(entry.id in settings.enabledToolSkills, onCheckedChange = { enabled ->
                                         if (enabled && entry.id == "read_calendar_events" && ContextCompat.checkSelfPermission(context, Manifest.permission.READ_CALENDAR) != PackageManager.PERMISSION_GRANTED) {
                                             permissionForAll = false; calendarPermission.launch(Manifest.permission.READ_CALENDAR)
                                         } else updateEnabled(if (enabled) settings.enabledToolSkills + entry.id else settings.enabledToolSkills - entry.id)
                                     })
                                 }
-                                Text(entry.description, style = MaterialTheme.typography.bodySmall)
-                                Text(entry.access, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
-                                GlassActionButton(hazeState = hazeState, onClick = { viewed = entry }) { Text("View") }
+                                Text(localizedUiText(entry.description), style = MaterialTheme.typography.bodySmall)
+                                Text(localizedUiText(entry.access), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
+                                GlassActionButton(hazeState = hazeState, onClick = { viewed = entry }) { Text(localizedUiText("View")) }
                             }
                         }
                     }
@@ -136,74 +138,74 @@ internal fun ToolSkillsDialog(hazeState: HazeState, onDismiss: () -> Unit) {
         val reminders by produceState(org.json.JSONArray(), entry.id, refresh) {
             if (entry.id == "schedule_notification") value = withContext(Dispatchers.IO) { runCatching { ToolReminders.records(context) }.getOrDefault(org.json.JSONArray()) }
         }
-        GlassContentDialog(hazeState = hazeState, onDismissRequest = { viewed = null }, title = { Text(entry.title) },
+        GlassContentDialog(hazeState = hazeState, onDismissRequest = { viewed = null }, title = { Text(localizedUiText(entry.title)) },
             text = {
                 Column(Modifier.heightIn(max = 500.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(entry.description); Text(entry.access, color = MaterialTheme.colorScheme.primary)
+                    Text(localizedUiText(entry.description)); Text(localizedUiText(entry.access), color = MaterialTheme.colorScheme.primary)
                     val schema = when (entry.id) {
                         "calculator" -> CalculatorTool().getToolDescriptionJsonString()
                         "get_current_datetime" -> CurrentDateTimeTool().getToolDescriptionJsonString()
                         "search_documents" -> DocumentSearchTool { "" }.getToolDescriptionJsonString()
                         else -> entry.schema()
                     }
-                    Text(JSONObject(schema).toString(2), style = MaterialTheme.typography.labelSmall)
-                    custom.firstOrNull { it.id == entry.id }?.let { Text(it.instructions) }
+                    Text(localizedUiText(JSONObject(schema).toString(2)), style = MaterialTheme.typography.labelSmall)
+                    custom.firstOrNull { it.id == entry.id }?.let { Text(localizedUiText(it.instructions)) }
                     if (entry.id == "mood_tracker") {
-                        Text("Recent mood logs (up to 30, from the last 90 days)"); Text(privateData, style = MaterialTheme.typography.bodySmall)
-                        GlassActionButton(hazeState = hazeState, onClick = { deleteMoods = true }) { Text("Delete all mood logs") }
+                        Text(localizedUiText("Recent mood logs (up to 30, from the last 90 days)")); Text(localizedUiText(privateData), style = MaterialTheme.typography.bodySmall)
+                        GlassActionButton(hazeState = hazeState, onClick = { deleteMoods = true }) { Text(localizedUiText("Delete all mood logs")) }
                     }
                     if (entry.id == "schedule_notification") {
-                        Text("Saved reminders (restored reminders are paused)")
+                        Text(localizedUiText("Saved reminders (restored reminders are paused)"))
                         for (i in 0 until reminders.length()) {
                             val record = reminders.getJSONObject(i)
                             key(record.getString("id")) {
-                            Text("${record.getString("title")} • ${record.getString("datetime")} • ${if (record.optBoolean("active")) "Active" else "Paused"}")
+                            Text(localizedUiText("${record.getString("title")} • ${record.getString("datetime")} • ${if (record.optBoolean("active")) "Active" else "Paused"}"))
                             if (!record.optBoolean("active")) SkillActionButton("reminder", record) { refresh++ }
                             GlassActionButton(hazeState = hazeState, onClick = { scope.launch {
                                 val failure = withContext(Dispatchers.IO) { runCatching { ToolReminders.cancel(context, record.getString("id")) }.exceptionOrNull() }
                                 if (failure != null) Toast.makeText(context, failure.message ?: "Could not delete reminder", Toast.LENGTH_SHORT).show()
                                 refresh++
-                            } }) { Text("Delete reminder") }
+                            } }) { Text(localizedUiText("Delete reminder")) }
                             }
                         }
                     }
                 }
-            }, confirmButton = { GlassActionButton(hazeState = hazeState, onClick = { viewed = null }) { Text("Close") } },
+            }, confirmButton = { GlassActionButton(hazeState = hazeState, onClick = { viewed = null }) { Text(localizedUiText("Close")) } },
             dismissButton = {
                 custom.firstOrNull { it.id == entry.id }?.let { skill ->
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        GlassActionButton(hazeState = hazeState, onClick = { viewed = null; editing = skill; creating = true }) { Text("Edit") }
+                        GlassActionButton(hazeState = hazeState, onClick = { viewed = null; editing = skill; creating = true }) { Text(localizedUiText("Edit")) }
                         GlassActionButton(hazeState = hazeState, onClick = {
                             app.updateSettings { it.copy(customToolSkills = CustomSkillCodec.encode(custom.filter { value -> value.id != skill.id }), enabledToolSkills = it.enabledToolSkills - skill.id) }
                             viewed = null
-                        }) { Text("Delete") }
+                        }) { Text(localizedUiText("Delete")) }
                     }
                 }
             })
     }
     if (deleteMoods) {
         val scope = rememberCoroutineScope()
-        GlassContentDialog(hazeState = hazeState, onDismissRequest = { deleteMoods = false }, title = { Text("Delete all mood logs?") },
-            text = { Text("This removes the mood logs stored in Solus. Existing chat messages are kept.") },
+        GlassContentDialog(hazeState = hazeState, onDismissRequest = { deleteMoods = false }, title = { Text(localizedUiText("Delete all mood logs?")) },
+            text = { Text(localizedUiText("This removes the mood logs stored in HooshMan. Existing chat messages are kept.")) },
             confirmButton = { GlassActionButton(hazeState = hazeState, onClick = { scope.launch {
                 val failure = withContext(Dispatchers.IO) { runCatching { ToolSkillStore.get(context).clearMoods() }.exceptionOrNull() }
                 if (failure != null) Toast.makeText(context, failure.message ?: "Could not delete mood data", Toast.LENGTH_SHORT).show()
                 dataRevision++; deleteMoods = false
-            } }) { Text("Delete") } }, dismissButton = { GlassActionButton(hazeState = hazeState, onClick = { deleteMoods = false }) { Text("Cancel") } })
+            } }) { Text(localizedUiText("Delete")) } }, dismissButton = { GlassActionButton(hazeState = hazeState, onClick = { deleteMoods = false }) { Text(localizedUiText("Cancel")) } })
     }
     if (creating) {
         var title by remember(editing) { mutableStateOf(editing?.title.orEmpty()) }
         var description by remember(editing) { mutableStateOf(editing?.description.orEmpty()) }
         var instructions by remember(editing) { mutableStateOf(editing?.instructions.orEmpty()) }
         var error by remember { mutableStateOf<String?>(null) }
-        GlassContentDialog(hazeState = hazeState, onDismissRequest = { creating = false }, title = { Text("Custom prompt skill") },
+        GlassContentDialog(hazeState = hazeState, onDismissRequest = { creating = false }, title = { Text(localizedUiText("Custom prompt skill")) },
             text = { Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("Describe when the model should call this skill and the instructions it should follow. Custom skills cannot execute scripts or add device permissions.", style = MaterialTheme.typography.bodySmall)
-                Text("Saving enables tool calling and this skill for the next message. Your model must support tool calling.", style = MaterialTheme.typography.bodySmall)
-                OutlinedTextField(title, { title = it }, label = { Text("Name") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
-                OutlinedTextField(description, { description = it }, label = { Text("When to use") }, modifier = Modifier.fillMaxWidth())
-                OutlinedTextField(instructions, { instructions = it }, label = { Text("Instructions") }, modifier = Modifier.fillMaxWidth(), minLines = 4, maxLines = 8)
-                error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+                Text(localizedUiText("Describe when the model should call this skill and the instructions it should follow. Custom skills cannot execute scripts or add device permissions."), style = MaterialTheme.typography.bodySmall)
+                Text(localizedUiText("Saving enables tool calling and this skill for the next message. Your model must support tool calling."), style = MaterialTheme.typography.bodySmall)
+                OutlinedTextField(title, { title = it }, label = { Text(localizedUiText("Name")) }, modifier = Modifier.fillMaxWidth(), singleLine = true)
+                OutlinedTextField(description, { description = it }, label = { Text(localizedUiText("When to use")) }, modifier = Modifier.fillMaxWidth())
+                OutlinedTextField(instructions, { instructions = it }, label = { Text(localizedUiText("Instructions")) }, modifier = Modifier.fillMaxWidth(), minLines = 4, maxLines = 8)
+                error?.let { Text(localizedUiText(it), color = MaterialTheme.colorScheme.error) }
             } }, confirmButton = { GlassActionButton(hazeState = hazeState, onClick = {
                 try {
                     val id = editing?.id ?: "custom_" + java.util.UUID.randomUUID().toString().replace("-", "").take(20)
@@ -211,6 +213,6 @@ internal fun ToolSkillsDialog(hazeState: HazeState, onDismiss: () -> Unit) {
                     app.updateSettings { it.copy(customToolSkills = CustomSkillCodec.encode(custom.filter { old -> old.id != id } + skill), enabledToolSkills = it.enabledToolSkills + id, enableToolCalling = true) }
                     creating = false
                 } catch (failure: Exception) { error = failure.message ?: "Invalid skill" }
-            }) { Text("Save & enable") } }, dismissButton = { GlassActionButton(hazeState = hazeState, onClick = { creating = false }) { Text("Cancel") } })
+            }) { Text(localizedUiText("Save & enable")) } }, dismissButton = { GlassActionButton(hazeState = hazeState, onClick = { creating = false }) { Text(localizedUiText("Cancel")) } })
     }
 }
