@@ -5,6 +5,8 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  schedule:
+    - cron: '15 2 * * *' # Daily full verification and APK build (UTC)
   workflow_dispatch:
 
 permissions:
