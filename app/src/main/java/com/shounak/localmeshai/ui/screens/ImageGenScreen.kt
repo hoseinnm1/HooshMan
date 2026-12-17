@@ -918,7 +918,7 @@ fun VisionFullscreenAnswerPanel(
                                     horizontalArrangement = Arrangement.spacedBy(4.dp)
                                 ) {
                                     Text(
-                                        localizedUiText("📚 Sourced from ${message.ragSources.joinToString(", ")} (${message.ragChunkCount} chunks, ${message.ragTopMatchPct}% match)",
+                                        localizedUiText("📚 Sourced from ${message.ragSources.joinToString(", ")} (${message.ragChunkCount} chunks, ${message.ragTopMatchPct}% match)"),
                                         style = MaterialTheme.typography.labelSmall,
                                         color = MaterialTheme.colorScheme.onPrimaryContainer
                                     )
@@ -2606,7 +2606,7 @@ fun VisionChatBubble(
                                 horizontalArrangement = Arrangement.spacedBy(4.dp)
                             ) {
                                 Text(
-                                    localizedUiText("📚 Sourced from ${ragSources.joinToString(", ")} ($ragChunkCount chunks, $ragTopMatchPct% match)",
+                                    localizedUiText("📚 Sourced from ${ragSources.joinToString(", ")} ($ragChunkCount chunks, $ragTopMatchPct% match)"),
                                     style = MaterialTheme.typography.labelSmall,
                                     color = MaterialTheme.colorScheme.onPrimaryContainer
                                 )
