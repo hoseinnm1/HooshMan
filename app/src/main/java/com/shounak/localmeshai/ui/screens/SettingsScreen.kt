@@ -657,7 +657,7 @@ fun SettingsDialog(
                                         verticalArrangement = Arrangement.spacedBy(3.dp)
                                     ) {
                                         Text(
-                                            "Solus · 100% On-Device AI",
+                                            "HooshMan · 100% On-Device AI",
                                             style = MaterialTheme.typography.titleMedium,
                                             fontWeight = FontWeight.Bold,
                                             color = colors.onSurface
