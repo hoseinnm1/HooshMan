@@ -200,7 +200,7 @@ class SettingsSearchIndexTest {
             "text statistics" to SettingsSubMenu.AGENT_TOOLS,
             "code auditor" to SettingsSubMenu.PERSONAS,
             "include attachments" to SettingsSubMenu.BACKUP,
-            "other works" to SettingsSubMenu.ABOUT
+            "upstream credits" to SettingsSubMenu.ABOUT
         )
         for ((query, subMenu) in expected) {
             val hits = SettingsSearchIndex.search(query)
@@ -241,4 +241,14 @@ class SettingsSearchIndexTest {
         assertFalse(ids.contains("voice_auto_speak_responses"))
         assertFalse(ids.contains("access_high_contrast"))
     }
+    @Test
+    fun testPersianSearchQueriesFindLocalizedSettings() {
+        val memoryHits = SettingsSearchIndex.search("حافظه")
+        assertTrue("Persian memory query should return settings", memoryHits.isNotEmpty())
+        assertTrue(memoryHits.any { it.id == "memory_persistent_toggle" })
+
+        val voiceHits = SettingsSearchIndex.search("صدا")
+        assertTrue("Persian voice query should return settings", voiceHits.any { it.targetSubMenu == SettingsSubMenu.VOICE })
+    }
+
 }
