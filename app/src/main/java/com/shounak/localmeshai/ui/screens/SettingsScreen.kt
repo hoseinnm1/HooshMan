@@ -615,7 +615,7 @@ fun SettingsDialog(
                                         .verticalScroll(mainSettingsScrollState),
                                     verticalArrangement = Arrangement.spacedBy(16.dp)
                                 ) {
-                            // Solus 100% On-Device AI Banner Card (matching Image 1)
+                            // HooshMan 100% On-Device AI Banner Card (matching Image 1)
                             Card(
                                 modifier = Modifier
                                     .fillMaxWidth()
@@ -1244,7 +1244,7 @@ fun SettingsDialog(
                                                         CrashReportManager.openNewIssue(
                                                             context,
                                                             title = "[Feature Request] Workflows Pipeline Proposal",
-                                                            body = "### Proposed Workflow Use-Case\n(Describe the multi-step workflow or automation you would love to see in Solus)\n\n### Pipeline Steps\n1. \n2. \n3. "
+                                                            body = "### Proposed Workflow Use-Case\n(Describe the multi-step workflow or automation you would love to see in HooshMan)\n\n### Pipeline Steps\n1. \n2. \n3. "
                                                         )
                                                     },
                                                     hazeState = hazeState,
@@ -1923,7 +1923,7 @@ fun SettingsDialog(
                                                     Text("True Offline Freedom", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = colors.onSurface)
                                                 }
                                                 Text(
-                                                    "Solus functions completely without an internet connection or phone signal once models are downloaded. Airplane mode is fully supported.",
+                                                    "HooshMan can run local models without an internet connection after the required models are downloaded. Optional network features still require connectivity.",
                                                     style = MaterialTheme.typography.bodySmall,
                                                     color = colors.onSurfaceVariant.copy(alpha = 0.85f)
                                                 )
@@ -2045,7 +2045,7 @@ fun SettingsDialog(
                                                         onClick = {
                                                             CrashReportManager.openNewIssue(
                                                                 context,
-                                                                title = "[Report / Feedback] Solus Issue",
+                                                                title = "[Report / Feedback] HooshMan Issue",
                                                                 body = "### Description\n(Describe your issue or feedback here)\n\n### Complete Device Specifications\n${DeviceUtils.formatFullDeviceDiagnostics(context)}"
                                                             )
                                                         },
@@ -2109,7 +2109,7 @@ fun SettingsDialog(
                                             ) {
                                                 Image(
                                                     painter = painterResource(id = R.drawable.splash_logo),
-                                                    contentDescription = "Solus Logo",
+                                                    contentDescription = "HooshMan Logo",
                                                     modifier = Modifier
                                                         .size(54.dp)
                                                         .clip(CircleShape)
@@ -2201,7 +2201,7 @@ fun SettingsDialog(
                                                     title = "What is new",
                                                     onClick = {
                                                         activeAboutDialog = Triple(
-                                                            "What is New in Solus v7.0.8",
+                                                            "What's new in HooshMan",
                                                             "• Smarter Pre-Flight RAM Protection & Runtime Cleanup: Enforced available-RAM headrooms across Bonsai Image 4B (unloading competing LLM/ONNX runtimes first), GGUF, MediaPipe, and LiteRT models—blocking unsafe loads with clear low-RAM guidance instead of crashing.\n\n" +
                                                             "• Noise-Free Crash Reporting & Better Tombstones: Suppressed bogus crash popups for normal background Android memory reclaims (importance ≥ 300), hid 'Send to Repo' on LMK and expected system/storage stops, ignored SELinux labels in tombstone abort parsing, and stopped reporting cancelled image runs as crashes.\n\n" +
                                                             "• Background Idle Unload & Correct Helio NPU Detection: Added an idle background auto-unload policy wired to your Auto-Unload timer (without touching active inference), fixed onTrimMemory scale checks, and fixed MediaTek MT6769V/CZ (Helio G8x) chipset NPU detection.\n\n" +
@@ -2218,7 +2218,7 @@ fun SettingsDialog(
                                                     onClick = {
                                                         activeAboutDialog = Triple(
                                                             "Open Source Licenses",
-                                                            "Solus is free open-source software licensed under the Apache License, Version 2.0.\n\n" +
+                                                            "HooshMan is distributed under the Apache License, Version 2.0, while retaining applicable upstream and third-party notices.\n\n" +
                                                             "Key Open Source Components:\n" +
                                                             "• llama.cpp — MIT License (Georgi Gerganov)\n" +
                                                             "• LiteRT-LM & MediaPipe — Apache 2.0 (Google LLC)\n" +
@@ -2234,7 +2234,7 @@ fun SettingsDialog(
                                                 AboutRowAction(
                                                     icon = AppIcons.Language,
                                                     title = "Website",
-                                                    subtitle = "Opens github.com/ShounakPatra/Solus in your browser",
+                                                    subtitle = "Open the official HooshMan GitHub repository",
                                                     onClick = {
                                                         val intent = Intent(Intent.ACTION_VIEW, Uri.parse(AppUpdateManager.GITHUB_REPO_URL))
                                                         context.startActivity(intent)
@@ -2244,64 +2244,9 @@ fun SettingsDialog(
                                                 AboutRowAction(
                                                     icon = AppIcons.Code,
                                                     title = "Source code",
-                                                    subtitle = "Opens github.com in your browser",
+                                                    subtitle = "Browse the HooshMan source code on GitHub",
                                                     onClick = {
                                                         val intent = Intent(Intent.ACTION_VIEW, Uri.parse(AppUpdateManager.GITHUB_REPO_URL))
-                                                        context.startActivity(intent)
-                                                    }
-                                                )
-                                            }
-                                        }
-
-                                        // Section: OTHER WORKS
-                                        Text(
-                                            text = "OTHER WORKS BY SHOUNAK",
-                                            style = MaterialTheme.typography.labelMedium.copy(
-                                                fontWeight = FontWeight.Bold,
-                                                fontSize = 12.sp,
-                                                letterSpacing = 1.2.sp
-                                            ),
-                                            color = colors.onSurfaceVariant.copy(alpha = 0.75f),
-                                            modifier = Modifier.padding(start = 14.dp, top = 4.dp, bottom = 0.dp)
-                                        )
-
-                                        // Card: Other Works (Hugging Face)
-                                        Card(
-                                            modifier = Modifier
-                                                .fillMaxWidth()
-                                                .glassEffect(
-                                                    hazeState = hazeState,
-                                                    shape = RoundedCornerShape(20.dp),
-                                                    blurRadius = 20.dp,
-                                                    tintColor = colors.surfaceContainer.copy(alpha = 0.52f),
-                                                    borderAlpha = 0.35f
-                                                ),
-                                            shape = RoundedCornerShape(20.dp),
-                                            colors = CardDefaults.cardColors(containerColor = Color.Transparent)
-                                        ) {
-                                            Column(modifier = Modifier.fillMaxWidth()) {
-                                                AboutRowAction(
-                                                    icon = AppIcons.Psychology,
-                                                    title = "Llama-3.1-8B-Refined-Codex-5.5",
-                                                    subtitle = "Fine-tuned coding & reasoning LLM on Hugging Face",
-                                                    onClick = {
-                                                        val intent = Intent(
-                                                            Intent.ACTION_VIEW,
-                                                            Uri.parse("https://huggingface.co/shounakpatra/Llama-3.1-8B-Refined-Codex-5.5")
-                                                        )
-                                                        context.startActivity(intent)
-                                                    }
-                                                )
-                                                HorizontalDivider(color = colors.outlineVariant.copy(alpha = 0.20f), thickness = 0.6.dp)
-                                                AboutRowAction(
-                                                    icon = AppIcons.SmartToy,
-                                                    title = "Hugging Face Profile",
-                                                    subtitle = "Explore models & datasets at huggingface.co/shounakpatra",
-                                                    onClick = {
-                                                        val intent = Intent(
-                                                            Intent.ACTION_VIEW,
-                                                            Uri.parse("https://huggingface.co/shounakpatra")
-                                                        )
                                                         context.startActivity(intent)
                                                     }
                                                 )
@@ -2338,31 +2283,31 @@ fun SettingsDialog(
                                                 AboutRowAction(
                                                     icon = AppIcons.Email,
                                                     title = "Contact support",
-                                                    subtitle = "shounakpatra68@gmail.com",
+                                                    subtitle = "Open the HooshMan issue tracker",
                                                     showChevron = true,
                                                     onClick = {
                                                         try {
                                                             val intent = Intent(Intent.ACTION_SENDTO).apply {
-                                                                data = Uri.parse("mailto:shounakpatra68@gmail.com")
-                                                                putExtra(Intent.EXTRA_SUBJECT, "[Solus App Support] v${BuildConfig.VERSION_NAME}")
+                                                                data = Uri.parse(AppUpdateManager.GITHUB_REPO_URL + "/issues")
+                                                                putExtra(Intent.EXTRA_SUBJECT, "[HooshMan Support] v${BuildConfig.VERSION_NAME}")
                                                             }
                                                             context.startActivity(intent)
                                                         } catch (e: Exception) {
-                                                            Toast.makeText(context, "No email app found: shounakpatra68@gmail.com", Toast.LENGTH_LONG).show()
+                                                            Toast.makeText(context, "Could not open the HooshMan issue tracker.", Toast.LENGTH_LONG).show()
                                                         }
                                                     }
                                                 )
                                                 HorizontalDivider(color = colors.outlineVariant.copy(alpha = 0.20f), thickness = 0.6.dp)
                                                 AboutRowAction(
                                                     icon = AppIcons.Copy,
-                                                    title = "Copy address",
-                                                    subtitle = "For any mail app or messenger",
+                                                    title = "Copy support link",
+                                                    subtitle = "Copy the repository issue-tracker address",
                                                     showChevron = false,
                                                     onClick = {
                                                         val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
-                                                        val clip = ClipData.newPlainText("Support Email", "shounakpatra68@gmail.com")
+                                                        val clip = ClipData.newPlainText("HooshMan support", AppUpdateManager.GITHUB_REPO_URL + "/issues")
                                                         clipboard?.setPrimaryClip(clip)
-                                                        Toast.makeText(context, "Support email copied to clipboard!", Toast.LENGTH_SHORT).show()
+                                                        Toast.makeText(context, "Support link copied to clipboard!", Toast.LENGTH_SHORT).show()
                                                     }
                                                 )
                                                 HorizontalDivider(color = colors.outlineVariant.copy(alpha = 0.20f), thickness = 0.6.dp)
@@ -2373,12 +2318,12 @@ fun SettingsDialog(
                                                     onClick = {
                                                         activeAboutDialog = Triple(
                                                             "Privacy Policy",
-                                                            "Solus is built with a zero-telemetry, 100% offline-first architecture:\n\n" +
-                                                            "• Local Processing: All AI inference, neural embeddings, document indexing, and speech synthesis occur strictly on your physical device hardware.\n\n" +
-                                                            "• Zero Data Collection: We do not collect, transmit, or monetize your chats, prompts, documents, or personal data.\n\n" +
-                                                            "• No External Trackers: Solus contains zero third-party telemetry, ad frameworks, or tracking SDKs.\n\n" +
-                                                            "• Diagnostic Reports: Crash logs are created only upon application errors and are never sent automatically — they are only submitted when you explicitly tap 'Send to Repo'.",
-                                                            "https://shounakpatra.github.io/Solus/privacy-policy.html"
+                                                            "HooshMan is designed as an offline-first app. Local model processing stays on the device; network access is used only for user-requested features:\n\n" +
+                                                            "• Local Processing: Local model inference, document indexing and speech synthesis run on the device when a local model is selected.\n\n" +
+                                                            "• No Automatic Uploads: HooshMan does not automatically send chats, documents, images or voice recordings to a developer server.\n\n" +
+                                                            "• No Tracking: The app is designed without ads or automatic analytics/telemetry.\n\n" +
+                                                            "• Optional Network Use: Model downloads, update checks, web search, and configured remote MCP/API connections may contact their respective services. Only share information with endpoints you trust.\n\n• Diagnostic Reports: Crash reports stay local unless you explicitly choose to submit one to the HooshMan repository.",
+                                                            "https://github.com/hoseinnm1/HooshMan/blob/main/PRIVACY_POLICY.md"
                                                         )
                                                     }
                                                 )
@@ -2533,7 +2478,7 @@ fun SettingsDialog(
                                                         }
                                                     }
                                                     is AppUpdateManager.UpdateCheckResult.UpToDate -> {
-                                                        Text("✓ Solus is up to date (${result.currentVersion})", style = MaterialTheme.typography.bodySmall, color = colors.primary)
+                                                        Text("✓ HooshMan is up to date (${result.currentVersion})", style = MaterialTheme.typography.bodySmall, color = colors.primary)
                                                     }
                                                     is AppUpdateManager.UpdateCheckResult.Error -> {
                                                         Text("Update check failed: ${result.message}", style = MaterialTheme.typography.bodySmall, color = colors.error)
