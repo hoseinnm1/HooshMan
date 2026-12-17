@@ -287,7 +287,7 @@ object PersianUiText {
         "Name" to "نام",
         "When to use" to "زمان استفاده",
         "Instructions" to "دستورالعمل‌ها",
-        "Save & enable" to "ذخیره و فعال‌سازی"
+        "Save & enable" to "ذخیره و فعال‌سازی",
         "Enable dark visual appearance throughout the app (default)" to "فعال‌کردن ظاهر تاریک در سراسر برنامه (پیش‌فرض)",
         "Adapt UI accents for DeepSeek (Cyan), Gemma (Amber), Qwen (Violet), Llama (Green)" to "رنگ تأکیدی رابط را متناسب با مدل انتخابی تغییر می‌دهد: DeepSeek، Gemma، Qwen یا Llama.",
         "True pitch black background for AMOLED/OLED displays to conserve battery" to "پس‌زمینهٔ کاملاً سیاه برای نمایشگرهای AMOLED/OLED جهت کاهش مصرف باتری.",

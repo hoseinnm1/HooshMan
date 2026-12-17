@@ -448,7 +448,7 @@ private fun PhoneImportSection(
                     if (bundle.capabilities.supportsText) caps.add("Text generation")
                     if (bundle.capabilities.supportsVision) caps.add("Vision / Image")
                     if (bundle.capabilities.supportsAudio) caps.add("Audio")
-                    Text(localizedUiText("Capabilities: ${caps.joinToString("), ")}", style = MaterialTheme.typography.bodySmall)
+                    Text(localizedUiText("Capabilities: ${caps.joinToString(", ")}", style = MaterialTheme.typography.bodySmall)
 
                     val sizeMb = bundle.totalSizeBytes / (1024 * 1024)
                     val sizeStr = if (sizeMb > 1024) String.format(Locale.US, "%.1f GiB", sizeMb / 1024f) else "$sizeMb MiB"

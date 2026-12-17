@@ -1,8 +1,9 @@
 @file:OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 
-import com.shounak.localmeshai.ui.localization.localizedUiText
 
 package com.shounak.localmeshai.ui.screens
+
+import com.shounak.localmeshai.ui.localization.localizedUiText
 
 import android.Manifest
 import android.content.pm.PackageManager
