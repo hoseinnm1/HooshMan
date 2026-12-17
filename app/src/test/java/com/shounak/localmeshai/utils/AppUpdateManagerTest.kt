@@ -10,16 +10,16 @@ import java.nio.file.Files
 class AppUpdateManagerTest {
     @Test fun updateAssetSelectionPrefersSignedReleaseRegardlessOfAssetOrder() {
         val assets = org.json.JSONArray()
-        for (name in listOf("Solus-v6-debug-123.apk", "app-release-unsigned.apk", "Solus.apk", "Solus-v6-signed-release-123.apk")) {
+        for (name in listOf("HooshMan-v6-debug-123.apk", "app-release-unsigned.apk", "HooshMan.apk", "HooshMan-v6-signed-release-123.apk")) {
             assets.put(org.json.JSONObject().put("name", name).put("browser_download_url", "https://example.com/$name"))
         }
-        assertEquals("https://example.com/Solus-v6-signed-release-123.apk", AppUpdateManager.selectUpdateApk(assets))
+        assertEquals("https://example.com/HooshMan-v6-signed-release-123.apk", AppUpdateManager.selectUpdateApk(assets))
         val bad = org.json.JSONArray()
             .put(org.json.JSONObject().put("name", "app-debug.apk").put("browser_download_url", "https://example.com/debug.apk"))
             .put(org.json.JSONObject().put("name", "app-release-unsigned.apk").put("browser_download_url", "https://example.com/unsigned.apk"))
         org.junit.Assert.assertNull(AppUpdateManager.selectUpdateApk(bad))
-        assertEquals("https://example.com/Solus.apk", AppUpdateManager.selectUpdateApk(org.json.JSONArray()
-            .put(org.json.JSONObject().put("name", "Solus.apk").put("browser_download_url", "https://example.com/Solus.apk"))))
+        assertEquals("https://example.com/HooshMan.apk", AppUpdateManager.selectUpdateApk(org.json.JSONArray()
+            .put(org.json.JSONObject().put("name", "HooshMan.apk").put("browser_download_url", "https://example.com/HooshMan.apk"))))
     }
 
     @Test
@@ -42,10 +42,10 @@ class AppUpdateManagerTest {
 
     @Test
     fun deleteApksInDirectoryRemovesOnlyApkAndTmpFiles() {
-        val tempDir = Files.createTempDirectory("solus_test_updates").toFile()
+        val tempDir = Files.createTempDirectory("hooshman_test_updates").toFile()
         try {
-            val apkFile = File(tempDir, "Solus-v2.0.1.apk").apply { writeText("dummy apk content") }
-            val tmpFile = File(tempDir, "Solus-v2.0.1.apk.tmp").apply { writeText("dummy tmp content") }
+            val apkFile = File(tempDir, "HooshMan-v2.0.1.apk").apply { writeText("dummy apk content") }
+            val tmpFile = File(tempDir, "HooshMan-v2.0.1.apk.tmp").apply { writeText("dummy tmp content") }
             val otherFile = File(tempDir, "release_notes.txt").apply { writeText("keep me") }
 
             assertTrue(apkFile.exists())
@@ -63,9 +63,9 @@ class AppUpdateManagerTest {
     }
 
     @Test
-    fun repositoryConstantsPointToSolus() {
-        assertEquals("https://github.com/ShounakPatra/Solus", AppUpdateManager.GITHUB_REPO_URL)
-        assertEquals("https://github.com/ShounakPatra/Solus/releases", AppUpdateManager.GITHUB_RELEASES_URL)
+    fun repositoryConstantsPointToHooshMan() {
+        assertEquals("https://github.com/hoseinnm1/HooshMan", AppUpdateManager.GITHUB_REPO_URL)
+        assertEquals("https://github.com/hoseinnm1/HooshMan/releases", AppUpdateManager.GITHUB_RELEASES_URL)
         assertEquals("app_updates_high", AppUpdateManager.UPDATE_CHANNEL_ID)
         assertEquals(9001, AppUpdateManager.UPDATE_NOTIFICATION_ID)
         assertEquals("extra_open_settings_about", AppUpdateManager.EXTRA_OPEN_SETTINGS_ABOUT)
