@@ -177,7 +177,7 @@ enum class ModelCategoryFilter(val display: String) {
     All("All"),
     Downloaded("Downloaded"),
     Recommended("Recommended"),
-    Text(localizedUiText("Text models")),
+    TextModels("مدل‌های متنی"),
     ImageGeneration("Image gen"),
     Multimodal("Image & audio"),
     Gated("Licensed / HF")
@@ -505,7 +505,7 @@ fun ModelManagerScreen(
                 model.status != ModelStatus.ComingSoon &&
                 model.status != ModelStatus.Blocked &&
                 !model.requiresHuggingFaceToken
-            ModelCategoryFilter.Text -> !isImageGenCatalogEntry(model) &&
+            ModelCategoryFilter.TextModels -> !isImageGenCatalogEntry(model) &&
                 model.type == ModelType.Text &&
                 model.status != ModelStatus.NeedsConversion &&
                 model.status != ModelStatus.ComingSoon &&
@@ -540,7 +540,7 @@ fun ModelManagerScreen(
 
     val showDownloadedSection = selectedCategoryFilter == ModelCategoryFilter.All || selectedCategoryFilter == ModelCategoryFilter.Downloaded
     val showRecommendedSection = selectedCategoryFilter == ModelCategoryFilter.All || selectedCategoryFilter == ModelCategoryFilter.Recommended
-    val showTextSection = selectedCategoryFilter == ModelCategoryFilter.All || selectedCategoryFilter == ModelCategoryFilter.Text
+    val showTextSection = selectedCategoryFilter == ModelCategoryFilter.All || selectedCategoryFilter == ModelCategoryFilter.TextModels
     val showImageGenSection = selectedCategoryFilter == ModelCategoryFilter.All || selectedCategoryFilter == ModelCategoryFilter.ImageGeneration
     val showMultimodalSection = selectedCategoryFilter == ModelCategoryFilter.All || selectedCategoryFilter == ModelCategoryFilter.Multimodal
     val showGatedSection = selectedCategoryFilter == ModelCategoryFilter.All || selectedCategoryFilter == ModelCategoryFilter.Gated
@@ -554,7 +554,7 @@ fun ModelManagerScreen(
             ModelCategoryFilter.All -> filteredModels.isNotEmpty()
             ModelCategoryFilter.Downloaded -> downloadedModels.isNotEmpty()
             ModelCategoryFilter.Recommended -> recommendedModels.isNotEmpty()
-            ModelCategoryFilter.Text -> standardTextModels.isNotEmpty()
+            ModelCategoryFilter.TextModels -> standardTextModels.isNotEmpty()
             ModelCategoryFilter.ImageGeneration -> imageGenerationModels.isNotEmpty()
             ModelCategoryFilter.Multimodal -> standardVisionModels.isNotEmpty()
             ModelCategoryFilter.Gated -> gatedTextModels.isNotEmpty() || gatedVisionModels.isNotEmpty()
