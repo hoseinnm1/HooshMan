@@ -13,8 +13,8 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 
 /**
- * Android JobService that periodically queries GitHub releases for Solus updates in the background.
- * Operates when network connectivity is available, even when Solus is completely closed.
+ * Android JobService that periodically queries GitHub releases for HooshMan updates in the background.
+ * Operates when network connectivity is available, even when HooshMan is completely closed.
  * Sends high-priority heads-up update notifications when newer releases are discovered.
  */
 class UpdateCheckJobService : JobService() {
