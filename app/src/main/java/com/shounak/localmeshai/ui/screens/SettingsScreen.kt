@@ -93,7 +93,7 @@ enum class SettingsSubMenu(val title: String, val subtitle: String) {
     MODEL_PROFILES("Model Profiles", "Per-model custom system instructions and context limits"),
     STORAGE("Storage & Downloads", "Storage usage inspection and cache cleanup"),
     BACKUP("Backup & Import", "Export and restore chat history and settings"),
-    PRIVACY("Privacy & Architecture", "100% on-device AI security and data isolation"),
+    PRIVACY("Privacy & Architecture", "Offline-first local processing and optional network access"),
     TROUBLESHOOTING("Troubleshooting & Diagnostics", "Crash reports, logs and repo feedback"),
     ABOUT("About HooshMan", "App version, developer and update checks")
 }
@@ -615,7 +615,7 @@ fun SettingsDialog(
                                         .verticalScroll(mainSettingsScrollState),
                                     verticalArrangement = Arrangement.spacedBy(16.dp)
                                 ) {
-                            // HooshMan 100% On-Device AI Banner Card (matching Image 1)
+                            // HooshMan Offline-First AI Banner Card (matching Image 1)
                             Card(
                                 modifier = Modifier
                                     .fillMaxWidth()
@@ -657,7 +657,7 @@ fun SettingsDialog(
                                         verticalArrangement = Arrangement.spacedBy(3.dp)
                                     ) {
                                         Text(
-                                            "HooshMan · 100% On-Device AI",
+                                            "HooshMan · Offline-First AI",
                                             style = MaterialTheme.typography.titleMedium,
                                             fontWeight = FontWeight.Bold,
                                             color = colors.onSurface
@@ -1854,7 +1854,7 @@ fun SettingsDialog(
                                 }
 
                                 SettingsSubMenu.PRIVACY -> {
-                                    SettingsCategory(title = "100% On-Device AI Architecture", hazeState = hazeState) {
+                                    SettingsCategory(title = "Offline-First AI Architecture", hazeState = hazeState) {
                                         Surface(
                                             shape = RoundedCornerShape(14.dp),
                                             color = colors.surfaceContainerLow,
@@ -1870,10 +1870,10 @@ fun SettingsDialog(
                                                     horizontalArrangement = Arrangement.spacedBy(10.dp)
                                                 ) {
                                                     Icon(AppIcons.Shield, contentDescription = null, tint = colors.primary, modifier = Modifier.size(24.dp))
-                                                    Text("Zero Cloud Processing", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = colors.onSurface)
+                                                    Text("Local-First Model Processing", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = colors.onSurface)
                                                 }
                                                 Text(
-                                                    "All text generation, vision analysis, memory queries, and RAG document embeddings execute 100% locally on your phone hardware. No model inputs or outputs are ever transmitted to any remote cloud server.",
+                                                    "When a local model is selected, text generation, vision inference, memory queries, and document embeddings run on your phone. Web search, periodic update checks, model downloads, and configured remote MCP/API services may use the network.",
                                                     style = MaterialTheme.typography.bodySmall,
                                                     color = colors.onSurfaceVariant.copy(alpha = 0.85f)
                                                 )
@@ -1895,10 +1895,10 @@ fun SettingsDialog(
                                                     horizontalArrangement = Arrangement.spacedBy(10.dp)
                                                 ) {
                                                     Icon(AppIcons.Lock, contentDescription = null, tint = colors.primary, modifier = Modifier.size(24.dp))
-                                                    Text("Isolated Local Sandboxing", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = colors.onSurface)
+                                                    Text("Private App Storage", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = colors.onSurface)
                                                 }
                                                 Text(
-                                                    "All conversations, attachments, long-term memories, and API keys are stored in encrypted private application sandbox storage and never shared with other applications.",
+                                                    "Conversations, attachments, memories, and settings are stored in the app’s private Android storage. Exported backups or data sent to configured remote services are outside that private storage.",
                                                     style = MaterialTheme.typography.bodySmall,
                                                     color = colors.onSurfaceVariant.copy(alpha = 0.85f)
                                                 )
@@ -1920,7 +1920,7 @@ fun SettingsDialog(
                                                     horizontalArrangement = Arrangement.spacedBy(10.dp)
                                                 ) {
                                                     Icon(AppIcons.WifiOff, contentDescription = null, tint = colors.primary, modifier = Modifier.size(24.dp))
-                                                    Text("True Offline Freedom", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = colors.onSurface)
+                                                    Text("Offline-First Operation", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = colors.onSurface)
                                                 }
                                                 Text(
                                                     "HooshMan can run local models without an internet connection after the required models are downloaded. Optional network features still require connectivity.",
@@ -2202,11 +2202,7 @@ fun SettingsDialog(
                                                     onClick = {
                                                         activeAboutDialog = Triple(
                                                             "What's new in HooshMan",
-                                                            "• Smarter Pre-Flight RAM Protection & Runtime Cleanup: Enforced available-RAM headrooms across Bonsai Image 4B (unloading competing LLM/ONNX runtimes first), GGUF, MediaPipe, and LiteRT models—blocking unsafe loads with clear low-RAM guidance instead of crashing.\n\n" +
-                                                            "• Noise-Free Crash Reporting & Better Tombstones: Suppressed bogus crash popups for normal background Android memory reclaims (importance ≥ 300), hid 'Send to Repo' on LMK and expected system/storage stops, ignored SELinux labels in tombstone abort parsing, and stopped reporting cancelled image runs as crashes.\n\n" +
-                                                            "• Background Idle Unload & Correct Helio NPU Detection: Added an idle background auto-unload policy wired to your Auto-Unload timer (without touching active inference), fixed onTrimMemory scale checks, and fixed MediaTek MT6769V/CZ (Helio G8x) chipset NPU detection.\n\n" +
-                                                            "• Hands-Free Voice Mute Independence: Muting in Hands-Free Voice now pauses only microphone capture, Silero VAD, Whisper listening, and barge-in—keeping active LLM generation, TinyVoca speech playback, and live captions running uninterrupted.\n\n" +
-                                                            "• Aurora Glass Rename Dialog & Build Pipeline Upgrades: Converted the Rename Model dialog to frosted Aurora Glass UI, externalized large unpatched native C++ trees into pinned Git submodules, and added ARM64 emulator instrumentation CI plus weekly native drift audits.",
+                                                            "This HooshMan 7.0.10 build is still under development. Release notes will be finalized only after the requested features, device checks, APK signing compatibility, and automated tests are verified. Do not install this build yet.",
                                                             null
                                                         )
                                                     }
@@ -2311,15 +2307,15 @@ fun SettingsDialog(
                                                 AboutRowAction(
                                                     icon = AppIcons.Shield,
                                                     title = "Privacy policy",
-                                                    subtitle = "100% on-device & private: no data leaves device",
+                                                    subtitle = "Offline-first; local processing by default; optional network features",
                                                     onClick = {
                                                         activeAboutDialog = Triple(
                                                             "Privacy Policy",
-                                                            "HooshMan is designed as an offline-first app. Local model processing stays on the device; network access is used only for user-requested features:\n\n" +
+                                                            "HooshMan is designed as an offline-first app. Local model processing stays on the device. Network access is used for optional app features, and update checks may run periodically in the background when enabled:\n\n" +
                                                             "• Local Processing: Local model inference, document indexing and speech synthesis run on the device when a local model is selected.\n\n" +
                                                             "• No Automatic Uploads: HooshMan does not automatically send chats, documents, images or voice recordings to a developer server.\n\n" +
                                                             "• No Tracking: The app is designed without ads or automatic analytics/telemetry.\n\n" +
-                                                            "• Optional Network Use: Model downloads, update checks, web search, and configured remote MCP/API connections may contact their respective services. Only share information with endpoints you trust.\n\n• Diagnostic Reports: Crash reports stay local unless you explicitly choose to submit one to the HooshMan repository.",
+                                                            "• Optional Network Use: Model downloads, web search, and configured remote MCP/API connections may contact their respective services. Update checks may contact GitHub periodically when enabled. Only share information with endpoints you trust.\n\n• Diagnostic Reports: Crash reports stay local unless you explicitly choose to submit one to the HooshMan repository.",
                                                             "https://github.com/hoseinnm1/HooshMan/blob/main/PRIVACY_POLICY.md"
                                                         )
                                                     }

@@ -43,6 +43,8 @@ class ModelCatalogTest {
     fun ggufModelsHaveVerifiedUrlsAndCorrectBackend() {
         val ggufIds = listOf(
             "qwen25_05b_gguf",
+            "qwen35_persian_agent_q4_gguf",
+            "qwen35_persian_agent_q8_gguf",
             "qwen25_15b_gguf",
             "qwen25_3b_gguf",
             "qwen25_7b_gguf",
@@ -53,6 +55,8 @@ class ModelCatalogTest {
             "mistral_7b_gguf",
             "phi35_mini_gguf",
             "deepseek_r1_qwen7b_gguf",
+            "qwen35_persian_agent_q4_gguf",
+            "qwen35_persian_agent_q8_gguf",
             "smollm2_135m_gguf",
             "smollm2_360m_gguf",
             "smollm2_17b_gguf",
@@ -115,4 +119,21 @@ class ModelCatalogTest {
         assertEquals(ModelFormat.GGUF, model.downloadSpec?.effectiveFormat)
         assertTrue(com.shounak.localmeshai.ai.image.StableDiffusionCatalog.isSdGgufEntry(model))
     }
+    @Test
+    fun qwen35PersianVariantsArePinnedAndChecksumVerified() {
+        val q4 = ModelCatalog.defaultModels.single { it.id == "qwen35_persian_agent_q4_gguf" }
+        val q8 = ModelCatalog.defaultModels.single { it.id == "qwen35_persian_agent_q8_gguf" }
+
+        assertEquals("Qwen3.5-0.8B-Persian-Agent-Q4_K_M.gguf", q4.fileName)
+        assertEquals("Qwen3.5-0.8B-Persian-Agent-Q8_0.gguf", q8.fileName)
+        assertEquals("da5b39e0e2dc50306f71dcefebaac3a80fe4b731891de963018a9fef888a11a8", q4.sha256)
+        assertEquals("c890c462eba491ffc6121086f1ed05b97fe967351ce6e6eed46dc767c2f8ecf0", q8.sha256)
+        assertEquals(533_000_000L, q4.expectedFileSizeBytes)
+        assertEquals(812_000_000L, q8.expectedFileSizeBytes)
+        assertTrue(q4.url.orEmpty().contains("/resolve/ba16093dcc2fda1f9e47dd23b5bca0787b646e3f/"))
+        assertTrue(q8.url.orEmpty().contains("/resolve/ba16093dcc2fda1f9e47dd23b5bca0787b646e3f/"))
+        assertTrue(q4.backend.contains("llama.cpp", ignoreCase = true))
+        assertTrue(q8.backend.contains("llama.cpp", ignoreCase = true))
+    }
+
 }

@@ -3,6 +3,41 @@ package com.shounak.localmeshai.models
 object ModelCatalog {
     val defaultModels = listOf(
         // ── ⭐ Recommended / Featured Local Models ────────────────────
+        // Persian-first Qwen3.5 Agent GGUF variants. Both artifacts are pinned and SHA-256 verified.
+        ModelInfo(
+            id = "qwen35_persian_agent_q8_gguf",
+            name = "Qwen3.5 0.8B Persian Agent (GGUF Q8_0)",
+            size = "812 MB",
+            status = ModelStatus.NotDownloaded,
+            type = ModelType.Text,
+            fileName = "Qwen3.5-0.8B-Persian-Agent-Q8_0.gguf",
+            description = "Persian-first 0.8B chat and tool-calling model. Q8_0 is the near-lossless variant; model card estimates 1.5 GB minimum RAM. Real-device benchmark is still required.",
+            backend = "llama.cpp GGUF (Qwen3.5 qwen35)",
+            deviceTarget = "8 GB+ RAM; 2.4 GB free RAM recommended",
+            url = hf("MohammadBeigi/Qwen3.5-0.8B-Persian-Agent-GGUF", "Qwen3.5-0.8B-Persian-Agent-Q8_0.gguf", revision = "ba16093dcc2fda1f9e47dd23b5bca0787b646e3f"),
+            modelPageUrl = "https://huggingface.co/MohammadBeigi/Qwen3.5-0.8B-Persian-Agent-GGUF",
+            isRecommended = true,
+            contextWindowTokens = 4096,
+            sha256 = "c890c462eba491ffc6121086f1ed05b97fe967351ce6e6eed46dc767c2f8ecf0",
+            expectedFileSizeBytes = 812_000_000L // Rounded Hugging Face size; downloader applies a bounded tolerance.
+        ),
+        ModelInfo(
+            id = "qwen35_persian_agent_q4_gguf",
+            name = "Qwen3.5 0.8B Persian Agent (GGUF Q4_K_M)",
+            size = "533 MB",
+            status = ModelStatus.NotDownloaded,
+            type = ModelType.Text,
+            fileName = "Qwen3.5-0.8B-Persian-Agent-Q4_K_M.gguf",
+            description = "Smaller Persian-first 0.8B chat and tool-calling variant. Q4_K_M uses the Persian imatrix; model card estimates 1 GB minimum RAM. Real-device benchmark is still required.",
+            backend = "llama.cpp GGUF (Qwen3.5 qwen35)",
+            deviceTarget = "6 GB+ RAM; 1.8 GB free RAM recommended",
+            url = hf("MohammadBeigi/Qwen3.5-0.8B-Persian-Agent-GGUF", "Qwen3.5-0.8B-Persian-Agent-Q4_K_M.gguf", revision = "ba16093dcc2fda1f9e47dd23b5bca0787b646e3f"),
+            modelPageUrl = "https://huggingface.co/MohammadBeigi/Qwen3.5-0.8B-Persian-Agent-GGUF",
+            isRecommended = true,
+            contextWindowTokens = 4096,
+            sha256 = "da5b39e0e2dc50306f71dcefebaac3a80fe4b731891de963018a9fef888a11a8",
+            expectedFileSizeBytes = 533_000_000L // Rounded Hugging Face size; downloader applies a bounded tolerance.
+        ),
         ModelInfo(
             id = "gemma4_e2b_litertlm",
             name = "Gemma 4 E2B IT",

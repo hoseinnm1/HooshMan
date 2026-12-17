@@ -75,7 +75,7 @@ object LocalApiTokenGenerator {
         val bytes = ByteArray(24)
         random.nextBytes(bytes)
         val encoded = Base64.getUrlEncoder().withoutPadding().encodeToString(bytes)
-        return "solus-$encoded"
+        return "hooshman-$encoded"
     }
 }
 
