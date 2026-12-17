@@ -26,8 +26,8 @@ import java.io.IOException
 import java.util.concurrent.TimeUnit
 
 object AppUpdateManager {
-    private const val GITHUB_REPO_OWNER = "ShounakPatra"
-    private const val GITHUB_REPO_NAME = "Solus"
+    private const val GITHUB_REPO_OWNER = "hoseinnm1"
+    private const val GITHUB_REPO_NAME = "HooshMan"
     private const val RELEASES_API_URL =
         "https://api.github.com/repos/$GITHUB_REPO_OWNER/$GITHUB_REPO_NAME/releases/latest"
     const val GITHUB_REPO_URL = "https://github.com/$GITHUB_REPO_OWNER/$GITHUB_REPO_NAME"
@@ -67,7 +67,7 @@ object AppUpdateManager {
 
     /**
      * Converts GitHub release bodies containing HTML layout blocks, badges, entities, and Markdown
-     * into clean plain text suitable for display inside the About Solus Update card.
+     * into clean plain text suitable for display inside the About HooshMan Update card.
      */
     fun formatReleaseNotes(raw: String): String {
         if (raw.isBlank()) return ""
@@ -168,7 +168,7 @@ object AppUpdateManager {
             val request = Request.Builder()
                 .url(RELEASES_API_URL)
                 .header("Accept", "application/vnd.github.v3+json")
-                .header("User-Agent", "Solus-Android-App")
+                .header("User-Agent", "HooshMan-Android-App")
                 .build()
 
             httpClient.newCall(request).execute().use { response ->
@@ -241,7 +241,7 @@ object AppUpdateManager {
     }
 
     /**
-     * Downloads an APK from the given URL into cacheDir/updates/Solus-v[version].apk.
+     * Downloads an APK from the given URL into cacheDir/updates/HooshMan-v[version].apk.
      * Validates the downloaded APK file integrity using PackageManager before completing.
      */
     suspend fun downloadApk(
@@ -265,8 +265,8 @@ object AppUpdateManager {
             return@withContext Result.failure(IllegalArgumentException("Invalid update version: $version"))
         }
 
-        val targetApk = File(updatesDir, "Solus-v$sanitizedVersion.apk")
-        val tempApk = File(updatesDir, "Solus-v$sanitizedVersion.apk.tmp")
+        val targetApk = File(updatesDir, "HooshMan-v$sanitizedVersion.apk")
+        val tempApk = File(updatesDir, "HooshMan-v$sanitizedVersion.apk.tmp")
         val canonicalUpdatesDir = updatesDir.canonicalFile
         if (!targetApk.canonicalFile.startsWith(canonicalUpdatesDir) || !tempApk.canonicalFile.startsWith(canonicalUpdatesDir)) {
             return@withContext Result.failure(SecurityException("Target APK path escapes updates directory"))
@@ -291,7 +291,7 @@ object AppUpdateManager {
 
         val request = Request.Builder()
             .url(downloadUrl)
-            .header("User-Agent", "Solus-Android-App")
+            .header("User-Agent", "HooshMan-Android-App")
             .build()
 
         val call = httpClient.newCall(request)
@@ -496,7 +496,7 @@ object AppUpdateManager {
                 "App Updates",
                 NotificationManager.IMPORTANCE_HIGH
             ).apply {
-                description = "High priority notifications when new Solus releases are available."
+                description = "High priority notifications when new HooshMan releases are available."
                 enableLights(true)
                 enableVibration(true)
             }
@@ -506,7 +506,7 @@ object AppUpdateManager {
 
     /**
      * Schedules periodic background update checks using Android JobScheduler.
-     * Checks will run even when Solus is completely closed, provided network is connected.
+     * Checks will run even when HooshMan is completely closed, provided network is connected.
      * Persisted across device reboots when RECEIVE_BOOT_COMPLETED is available.
      *
      * @param context Application context
@@ -567,7 +567,7 @@ object AppUpdateManager {
 
     /**
      * Sends a high-priority heads-up notification alerting the user that a new release is available.
-     * Tapping the notification brings the user directly to the About Solus & App Updates section in Settings.
+     * Tapping the notification brings the user directly to the About HooshMan & App Updates section in Settings.
      */
     fun sendUpdateAvailableNotification(context: Context, updateInfo: UpdateInfo) {
         val notificationManager = context.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager ?: return
@@ -600,7 +600,7 @@ object AppUpdateManager {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
 
-        val title = "Update Available: Solus v${updateInfo.latestVersion}"
+        val title = "HooshMan: به‌روزرسانی نسخه ${updateInfo.latestVersion}"
         val content = "A new release is available. Tap to view and install in Settings."
         val notificationSummary = UpdateNotesFormatter.formatForNotification(updateInfo.releaseNotes)
         val bigText = "A new release (v${updateInfo.latestVersion}) is available.\n\n$notificationSummary"
