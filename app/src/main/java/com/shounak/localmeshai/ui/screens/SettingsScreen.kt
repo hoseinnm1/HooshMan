@@ -95,7 +95,7 @@ enum class SettingsSubMenu(val title: String, val subtitle: String) {
     BACKUP("Backup & Import", "Export and restore chat history and settings"),
     PRIVACY("Privacy & Architecture", "100% on-device AI security and data isolation"),
     TROUBLESHOOTING("Troubleshooting & Diagnostics", "Crash reports, logs and repo feedback"),
-    ABOUT("About Solus", "App version, developer and update checks")
+    ABOUT("About HooshMan", "App version, developer and update checks")
 }
 
 @Composable
@@ -843,7 +843,7 @@ fun SettingsDialog(
                                 )
                                 HorizontalDivider(color = colors.outlineVariant.copy(alpha = 0.20f), thickness = 0.6.dp)
                                 SettingsNavRow(
-                                    title = "About Solus",
+                                    title = "About HooshMan",
                                     trailingValue = BuildConfig.VERSION_NAME,
                                     icon = AppIcons.Info,
                                     iconTint = colors.primary,
@@ -1601,7 +1601,7 @@ fun SettingsDialog(
                                         )
                                         HorizontalDivider(color = colors.outlineVariant.copy(alpha = 0.35f))
                                         SettingsSwitchRow(
-                                            title = "Solus Bench Rating Button",
+                                            title = "HooshMan Bench Rating Button",
                                             subtitle = "Show device performance benchmark button on model cards",
                                             checked = settingsData.enableSolusBench,
                                             onCheckedChange = { enabled -> appSettings.updateSettings { it.copy(enableSolusBench = enabled) } }
