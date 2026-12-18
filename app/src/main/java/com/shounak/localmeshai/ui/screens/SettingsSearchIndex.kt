@@ -1179,6 +1179,8 @@ object SettingsSearchIndex {
         val tokens = trimmed.split(querySeparatorRegex).filter { it.isNotBlank() }.distinct()
         if (tokens.isEmpty()) return emptyList()
         val normalizedQueryPhrase = tokens.joinToString(" ")
+        // Keep the established English ranking unchanged; use translated labels only for Persian queries.
+        val isPersianQuery = Regex("[\\u0600-\\u06FF]").containsMatchIn(trimmed)
 
         val allItems = getAllSettings()
         val scoredResults = mutableListOf<Pair<SearchableSetting, Int>>()
@@ -1187,10 +1189,10 @@ object SettingsSearchIndex {
             val titlePersian = PersianUiText.translate(item.title, "fa")
             val subtitlePersian = PersianUiText.translate(item.subtitle, "fa")
             val categoryPersian = PersianUiText.translate(item.category, "fa")
-            val titleLower = (item.title + " " + titlePersian).lowercase()
-            val subtitleLower = (item.subtitle + " " + subtitlePersian).lowercase()
-            val keywordsLower = (item.keywords + " " + titlePersian + " " + subtitlePersian).lowercase()
-            val categoryLower = (item.category + " " + categoryPersian).lowercase()
+            val titleLower = (if (isPersianQuery) titlePersian else item.title).lowercase()
+            val subtitleLower = (if (isPersianQuery) subtitlePersian else item.subtitle).lowercase()
+            val keywordsLower = (if (isPersianQuery) item.keywords + " " + titlePersian + " " + subtitlePersian else item.keywords).lowercase()
+            val categoryLower = (if (isPersianQuery) categoryPersian else item.category).lowercase()
 
             val titleWords = titleLower.split(wordBoundaryRegex).filter { it.isNotBlank() }
             val subtitleWords = subtitleLower.split(wordBoundaryRegex).filter { it.isNotBlank() }

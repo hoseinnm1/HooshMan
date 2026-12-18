@@ -287,6 +287,8 @@ object PersianUiText {
         "Name" to "نام",
         "When to use" to "زمان استفاده",
         "Instructions" to "دستورالعمل‌ها",
+        "Persistent Long-Term Memory" to "حافظهٔ بلندمدت پایدار",
+        "Voice Switcher" to "کلید تغییر صدا",
         "Save & enable" to "ذخیره و فعال‌سازی",
         "Enable dark visual appearance throughout the app (default)" to "فعال‌کردن ظاهر تاریک در سراسر برنامه (پیش‌فرض)",
         "Adapt UI accents for DeepSeek (Cyan), Gemma (Amber), Qwen (Violet), Llama (Green)" to "رنگ تأکیدی رابط را متناسب با مدل انتخابی تغییر می‌دهد: DeepSeek، Gemma، Qwen یا Llama.",
