@@ -95,7 +95,7 @@ class SettingsSearchIndexTest {
             assertFalse("Search for '$query' should return results", results.isEmpty())
             val topResult = results.first()
             if (topResult.targetSubMenu != expectedSubMenu) {
-                println("SEARCH_REGRESSION query='$query' expected=$expectedSubMenu actual=\${topResult.targetSubMenu} id=\${topResult.id} title='\${topResult.title}'")
+                println("SEARCH_REGRESSION query='$query' expected=$expectedSubMenu actual=${topResult.targetSubMenu} id=${topResult.id} title='${topResult.title}'")
             }
             assertEquals(
                 "Top result for '$query' ('${topResult.title}') should route to $expectedSubMenu",
