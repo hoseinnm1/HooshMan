@@ -1167,7 +1167,7 @@ object SettingsSearchIndex {
      * - Keywords contain partial token (+40 per token)
      * - Subtitle contains query (+50)
      * - Subtitle contains token (+20 per token)
-     * - Category contains token (+15 per token)
+     * - Exact category token match (+120 per token)
      *
      * @param query The raw user search string.
      * @return List of matching [SearchableSetting]s sorted by relevance (highest score first).
@@ -1248,7 +1248,7 @@ object SettingsSearchIndex {
 
                 // Category relevance (word > substring)
                 when {
-                    categoryWords.any { it == token } -> score += 30
+                    categoryWords.any { it == token } -> score += 120
                     categoryLower.contains(token) || categoryNorm.contains(token) -> score += 10
                 }
             }
