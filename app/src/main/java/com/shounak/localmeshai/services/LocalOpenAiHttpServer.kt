@@ -628,7 +628,7 @@ class LocalOpenAiHttpServer(
         private const val MAX_REQUEST_BYTES = 1024 * 1024
 
         fun isAuthorized(authorizationHeader: String?, expectedToken: String): Boolean {
-            if (expectedToken.isBlank()) return true
+            if (expectedToken.isBlank()) return false
             val header = authorizationHeader?.trim().orEmpty()
             if (!header.startsWith("Bearer ", ignoreCase = true)) return false
             val supplied = header.substring(7).trim()
