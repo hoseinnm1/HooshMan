@@ -94,7 +94,13 @@ object McpConfigCodec {
         require(scheme == "http" || scheme == "https") {
             "MCP server URL must use http:// or https://"
         }
-        require(!uri.host.isNullOrBlank()) { "MCP server URL must include a host" }
+        val host = uri.host?.lowercase().orEmpty()
+        require(host.isNotBlank()) { "MCP server URL must include a host" }
+        // Bearer tokens must never be sent over cleartext to LAN or remote hosts.
+        // Android network security also permits cleartext only for these loopback hosts.
+        require(scheme != "http" || host == "127.0.0.1" || host == "localhost") {
+            "Remote MCP servers must use HTTPS; HTTP is allowed only for localhost."
+        }
         return trimmed
     }
 
