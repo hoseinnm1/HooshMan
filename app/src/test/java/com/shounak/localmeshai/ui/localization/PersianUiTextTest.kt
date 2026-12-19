@@ -19,6 +19,15 @@ class PersianUiTextTest {
     }
 
     @Test
+    fun translatesAdditionalSettingsAndAttachmentLabels() {
+        assertEquals("مدل‌ها و ارتباطات", PersianUiText.translate("MODELS AND CONNECTIONS", "fa"))
+        assertEquals("دوربین", PersianUiText.translate("Camera", "fa"))
+        assertEquals("فایل صوتی", PersianUiText.translate("Audio file", "fa"))
+        assertEquals("گفت‌وگو حذف شود؟", PersianUiText.translate("Delete chat?", "fa"))
+        assertEquals("HTTPS", PersianUiText.translate("HTTPS", "fa"))
+    }
+
+    @Test
     fun leavesEnglishAndUnknownTechnicalIdentifiersUnchanged() {
         assertEquals("Settings", PersianUiText.translate("Settings", "en"))
         assertEquals("Qwen3.5-0.8B-Persian-Agent-Q8_0.gguf", PersianUiText.translate("Qwen3.5-0.8B-Persian-Agent-Q8_0.gguf", "fa"))
