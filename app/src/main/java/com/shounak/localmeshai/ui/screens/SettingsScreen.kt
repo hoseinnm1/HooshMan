@@ -1,5 +1,7 @@
 package com.shounak.localmeshai.ui.screens
 
+import com.shounak.localmeshai.ui.localization.localizedUiText
+
 import com.shounak.localmeshai.ui.components.AppIcons
 
 import android.content.ClipData
@@ -93,9 +95,9 @@ enum class SettingsSubMenu(val title: String, val subtitle: String) {
     MODEL_PROFILES("Model Profiles", "Per-model custom system instructions and context limits"),
     STORAGE("Storage & Downloads", "Storage usage inspection and cache cleanup"),
     BACKUP("Backup & Import", "Export and restore chat history and settings"),
-    PRIVACY("Privacy & Architecture", "100% on-device AI security and data isolation"),
+    PRIVACY("Privacy & Architecture", "Offline-first local processing and optional network access"),
     TROUBLESHOOTING("Troubleshooting & Diagnostics", "Crash reports, logs and repo feedback"),
-    ABOUT("About Solus", "App version, developer and update checks")
+    ABOUT("About HooshMan", "App version, developer and update checks")
 }
 
 @Composable
@@ -336,7 +338,7 @@ fun SettingsDialog(
                         OutlinedTextField(
                             value = searchQuery,
                             onValueChange = { searchQuery = it },
-                            placeholder = { Text("Search settings, models, memory...", style = MaterialTheme.typography.bodyMedium) },
+                            placeholder = { Text(localizedUiText("Search settings, models, memory..."), style = MaterialTheme.typography.bodyMedium) },
                             leadingIcon = {
                                 Icon(AppIcons.Search, contentDescription = null, tint = colors.primary, modifier = Modifier.size(20.dp))
                             },
@@ -388,7 +390,7 @@ fun SettingsDialog(
 
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = currentSubMenu?.title ?: "Settings",
+                                localizedUiText(currentSubMenu?.title ?: "Settings"),
                                 style = MaterialTheme.typography.headlineMedium.copy(
                                     fontWeight = FontWeight.Bold,
                                     fontSize = 22.sp
@@ -397,7 +399,7 @@ fun SettingsDialog(
                             )
                             currentSubMenu?.subtitle?.let {
                                 Text(
-                                    text = it,
+                                    localizedUiText(it),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = colors.onSurfaceVariant.copy(alpha = 0.75f),
                                     maxLines = 3,
@@ -451,7 +453,7 @@ fun SettingsDialog(
                                 )
                             }
                             Text(
-                                "Settings",
+                                localizedUiText("Settings"),
                                 style = MaterialTheme.typography.headlineMedium.copy(
                                     fontWeight = FontWeight.Bold,
                                     fontSize = 26.sp
@@ -507,7 +509,7 @@ fun SettingsDialog(
                                             modifier = Modifier.size(40.dp)
                                         )
                                         Text(
-                                            "No settings matching \"$searchQuery\"",
+                                            localizedUiText("No settings matching \"$searchQuery\""),
                                             style = MaterialTheme.typography.bodyMedium,
                                             color = colors.onSurfaceVariant
                                         )
@@ -515,7 +517,7 @@ fun SettingsDialog(
                                 }
                             } else {
                                 Text(
-                                    text = "${searchResults.size} result(s) found",
+                                    localizedUiText("${searchResults.size} result(s) found"),
                                     style = MaterialTheme.typography.labelMedium,
                                     color = colors.onSurfaceVariant,
                                     modifier = Modifier.padding(start = 4.dp, bottom = 4.dp)
@@ -549,13 +551,13 @@ fun SettingsDialog(
                                             ) {
                                                 Column(modifier = Modifier.weight(1f)) {
                                                     Text(
-                                                        text = item.category,
+                                                        localizedUiText(item.category),
                                                         style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
                                                         color = colors.primary,
                                                         fontWeight = FontWeight.SemiBold
                                                     )
                                                     Text(
-                                                        text = item.title,
+                                                        localizedUiText(item.title),
                                                         style = MaterialTheme.typography.bodyLarge.copy(
                                                             fontWeight = FontWeight.Bold,
                                                             fontSize = 15.sp
@@ -563,7 +565,7 @@ fun SettingsDialog(
                                                         color = colors.onSurface
                                                     )
                                                     Text(
-                                                        text = item.subtitle,
+                                                        localizedUiText(item.subtitle),
                                                         style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp),
                                                         color = colors.onSurfaceVariant.copy(alpha = 0.75f),
                                                         maxLines = 3,
@@ -615,7 +617,7 @@ fun SettingsDialog(
                                         .verticalScroll(mainSettingsScrollState),
                                     verticalArrangement = Arrangement.spacedBy(16.dp)
                                 ) {
-                            // Solus 100% On-Device AI Banner Card (matching Image 1)
+                            // HooshMan Offline-First AI Banner Card (matching Image 1)
                             Card(
                                 modifier = Modifier
                                     .fillMaxWidth()
@@ -657,13 +659,13 @@ fun SettingsDialog(
                                         verticalArrangement = Arrangement.spacedBy(3.dp)
                                     ) {
                                         Text(
-                                            "Solus · 100% On-Device AI",
+                                            localizedUiText("HooshMan · Offline-First AI"),
                                             style = MaterialTheme.typography.titleMedium,
                                             fontWeight = FontWeight.Bold,
                                             color = colors.onSurface
                                         )
                                         Text(
-                                            "Private, local intelligence running directly on your phone hardware. Everything on this device works without an account.",
+                                            localizedUiText("Private, local intelligence running directly on your phone hardware. Everything on this device works without an account."),
                                             style = MaterialTheme.typography.bodySmall,
                                             color = colors.onSurfaceVariant
                                         )
@@ -843,7 +845,7 @@ fun SettingsDialog(
                                 )
                                 HorizontalDivider(color = colors.outlineVariant.copy(alpha = 0.20f), thickness = 0.6.dp)
                                 SettingsNavRow(
-                                    title = "About Solus",
+                                    title = "About HooshMan",
                                     trailingValue = BuildConfig.VERSION_NAME,
                                     icon = AppIcons.Info,
                                     iconTint = colors.primary,
@@ -912,7 +914,7 @@ fun SettingsDialog(
                                     // Separate Dedicated Persona Menu
                                     SettingsCategory(title = "Active Persona", hazeState = hazeState) {
                                         Text(
-                                            "Select the active persona to guide model responses, tone, and system instructions across all chats.",
+                                            localizedUiText("Select the active persona to guide model responses, tone, and system instructions across all chats."),
                                             style = MaterialTheme.typography.bodySmall,
                                             color = colors.onSurfaceVariant.copy(alpha = 0.85f)
                                         )
@@ -950,7 +952,7 @@ fun SettingsDialog(
                                                                 onClick = { appSettings.updateSettings { it.copy(selectedPersonaId = persona.id) } }
                                                             )
                                                             Text(
-                                                                text = persona.title,
+                                                                localizedUiText(persona.title),
                                                                 style = MaterialTheme.typography.titleSmall,
                                                                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.SemiBold,
                                                                 color = if (isSelected) colors.primary else colors.onSurface
@@ -972,12 +974,12 @@ fun SettingsDialog(
                                                             ) {
                                                                 Icon(AppIcons.Copy, contentDescription = null, modifier = Modifier.size(12.dp))
                                                                 Spacer(modifier = Modifier.width(4.dp))
-                                                                Text("Copy", style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp))
+                                                                Text(localizedUiText("Copy"), style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp))
                                                             }
                                                         }
                                                     }
                                                     Text(
-                                                        text = if (persona.systemPrompt.isNotBlank()) persona.systemPrompt else "Default conversational model persona without custom system instructions.",
+                                                        localizedUiText(if (persona.systemPrompt.isNotBlank()) persona.systemPrompt else "Default conversational model persona without custom system instructions."),
                                                         style = MaterialTheme.typography.bodySmall.copy(
                                                             fontFamily = if (persona.systemPrompt.isNotBlank()) FontFamily.Monospace else FontFamily.Default,
                                                             fontSize = 12.sp
@@ -992,7 +994,7 @@ fun SettingsDialog(
 
                                     SettingsCategory(title = "Custom Model Instructions", hazeState = hazeState) {
                                         Text(
-                                            "You can also define custom persistent instructions and context limits for each individual model in Model Profiles.",
+                                            localizedUiText("You can also define custom persistent instructions and context limits for each individual model in Model Profiles."),
                                             style = MaterialTheme.typography.bodySmall,
                                             color = colors.onSurfaceVariant.copy(alpha = 0.82f)
                                         )
@@ -1005,7 +1007,7 @@ fun SettingsDialog(
                                         ) {
                                             Icon(AppIcons.Tune, contentDescription = null, modifier = Modifier.size(16.dp), tint = colors.primary)
                                             Spacer(modifier = Modifier.width(6.dp))
-                                            Text("Configure Model Profiles", style = MaterialTheme.typography.labelMedium, color = colors.primary, fontWeight = FontWeight.SemiBold)
+                                            Text(localizedUiText("Configure Model Profiles"), style = MaterialTheme.typography.labelMedium, color = colors.primary, fontWeight = FontWeight.SemiBold)
                                         }
                                     }
                                 }
@@ -1047,14 +1049,14 @@ fun SettingsDialog(
                                                         verticalAlignment = Alignment.CenterVertically
                                                     ) {
                                                         Text(
-                                                            text = "Saved Memories ($memoryCount)",
+                                                            localizedUiText("Saved Memories ($memoryCount)"),
                                                             style = MaterialTheme.typography.titleSmall,
                                                             fontWeight = FontWeight.Bold,
                                                             color = colors.onSurface
                                                         )
                                                         SuggestionChip(
                                                             onClick = { showMemoryDialog = true },
-                                                            label = { Text("$activeMemoryCount active", maxLines = 1, softWrap = false, style = MaterialTheme.typography.labelSmall) },
+                                                            label = { Text(localizedUiText("$activeMemoryCount active"), maxLines = 1, softWrap = false, style = MaterialTheme.typography.labelSmall) },
                                                             shape = RoundedCornerShape(10.dp),
                                                             colors = SuggestionChipDefaults.suggestionChipColors(
                                                                 containerColor = colors.surfaceContainer,
@@ -1063,7 +1065,7 @@ fun SettingsDialog(
                                                         )
                                                     }
                                                     Text(
-                                                        text = "Memories are automatically included in system prompt context across all models without altering documents or RAG.",
+                                                        localizedUiText("Memories are automatically included in system prompt context across all models without altering documents or RAG."),
                                                         style = MaterialTheme.typography.bodySmall,
                                                         color = colors.onSurfaceVariant.copy(alpha = 0.82f)
                                                     )
@@ -1079,7 +1081,7 @@ fun SettingsDialog(
                                                     ) {
                                                         Icon(AppIcons.Edit, contentDescription = null, modifier = Modifier.size(16.dp), tint = colors.primary)
                                                         Spacer(modifier = Modifier.width(8.dp))
-                                                        Text("Manage Saved Memories", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold, color = colors.primary)
+                                                        Text(localizedUiText("Manage Saved Memories"), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold, color = colors.primary)
                                                     }
                                                 }
                                             }
@@ -1100,7 +1102,7 @@ fun SettingsDialog(
                                             onCheckedChange = { enabled -> appSettings.updateSettings { it.copy(enableToolCalling = enabled) } }
                                         )
                                         OutlinedButton(onClick = { showToolSkills = true }, modifier = Modifier.fillMaxWidth()) {
-                                            Text("Manage tool skills")
+                                            Text(localizedUiText("Manage tool skills"))
                                         }
                                     }
                                     WorkspaceMcpClientSection(hazeState = hazeState)
@@ -1158,7 +1160,7 @@ fun SettingsDialog(
                                                             horizontalArrangement = Arrangement.SpaceBetween
                                                         ) {
                                                             Text(
-                                                                text = "Workflows",
+                                                                localizedUiText("Workflows"),
                                                                 style = MaterialTheme.typography.titleMedium,
                                                                 fontWeight = FontWeight.Bold,
                                                                 color = colors.onSurface,
@@ -1173,7 +1175,7 @@ fun SettingsDialog(
                                                                 border = BorderStroke(0.8.dp, workflowPurple.copy(alpha = 0.50f))
                                                             ) {
                                                                 Text(
-                                                                    text = "UPCOMING",
+                                                                    localizedUiText("UPCOMING"),
                                                                     modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp),
                                                                     style = MaterialTheme.typography.labelSmall.copy(
                                                                         fontSize = 10.sp,
@@ -1187,7 +1189,7 @@ fun SettingsDialog(
                                                             }
                                                         }
                                                         Text(
-                                                            text = "Chain models, prompts, documents, and tools into automated multi-step pipelines.",
+                                                            localizedUiText("Chain models, prompts, documents, and tools into automated multi-step pipelines."),
                                                             style = MaterialTheme.typography.bodySmall,
                                                             color = colors.onSurfaceVariant
                                                         )
@@ -1200,7 +1202,7 @@ fun SettingsDialog(
                                                 )
 
                                                 Text(
-                                                    text = "What's in Development:",
+                                                    localizedUiText("What's in Development:"),
                                                     style = MaterialTheme.typography.labelMedium,
                                                     fontWeight = FontWeight.SemiBold,
                                                     color = colors.onSurface
@@ -1244,7 +1246,7 @@ fun SettingsDialog(
                                                         CrashReportManager.openNewIssue(
                                                             context,
                                                             title = "[Feature Request] Workflows Pipeline Proposal",
-                                                            body = "### Proposed Workflow Use-Case\n(Describe the multi-step workflow or automation you would love to see in Solus)\n\n### Pipeline Steps\n1. \n2. \n3. "
+                                                            body = "### Proposed Workflow Use-Case\n(Describe the multi-step workflow or automation you would love to see in HooshMan)\n\n### Pipeline Steps\n1. \n2. \n3. "
                                                         )
                                                     },
                                                     hazeState = hazeState,
@@ -1263,7 +1265,7 @@ fun SettingsDialog(
                                                     )
                                                     Spacer(modifier = Modifier.width(8.dp))
                                                     Text(
-                                                        "Suggest a Workflow / Automation",
+                                                        localizedUiText("Suggest a Workflow / Automation"),
                                                         style = MaterialTheme.typography.labelMedium,
                                                         fontWeight = FontWeight.SemiBold,
                                                         color = lightPurple
@@ -1310,7 +1312,7 @@ fun SettingsDialog(
                                             }
                                         ) {
                                             Text(
-                                                "This removes the downloaded search model ($sizeLabel). Your documents stay in the knowledge base and use built-in keyword search. You can download the model again anytime.",
+                                                localizedUiText("This removes the downloaded search model ($sizeLabel). Your documents stay in the knowledge base and use built-in keyword search. You can download the model again anytime."),
                                                 style = MaterialTheme.typography.bodyMedium,
                                                 color = colors.onSurfaceVariant
                                             )
@@ -1359,7 +1361,7 @@ fun SettingsDialog(
                                                 verticalAlignment = Alignment.CenterVertically
                                             ) {
                                                 Text(
-                                                    text = "Knowledge Base Status",
+                                                    localizedUiText("Knowledge Base Status"),
                                                     style = MaterialTheme.typography.titleSmall,
                                                     fontWeight = FontWeight.Bold,
                                                     color = colors.onSurface,
@@ -1381,7 +1383,7 @@ fun SettingsDialog(
                                                     border = BorderStroke(0.8.dp, (if (ragIndexNeedsRecovery) colors.error else colors.primary).copy(alpha = 0.35f))
                                                 ) {
                                                     Text(
-                                                        text = ragBadgeText,
+                                                        localizedUiText(ragBadgeText),
                                                         style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
                                                         color = if (ragIndexNeedsRecovery) colors.error else colors.primary,
                                                         fontWeight = FontWeight.Medium,
@@ -1392,7 +1394,7 @@ fun SettingsDialog(
                                                 }
                                             }
                                             Text(
-                                                text = "Top-K Chunks: ${settingsData.ragTopK} | Min Relevance: ${(settingsData.ragMinSimilarity * 100).toInt()}%",
+                                                localizedUiText("Top-K Chunks: ${settingsData.ragTopK} | Min Relevance: ${(settingsData.ragMinSimilarity * 100).toInt()}%"),
                                                 style = MaterialTheme.typography.bodySmall,
                                                 color = colors.onSurfaceVariant.copy(alpha = 0.82f)
                                             )
@@ -1406,7 +1408,7 @@ fun SettingsDialog(
                                                 Icon(AppIcons.Tune, contentDescription = null, modifier = Modifier.size(16.dp), tint = colors.primary)
                                                 Spacer(modifier = Modifier.width(8.dp))
                                                 Text(
-                                                    text = "Manage Knowledge Base",
+                                                    localizedUiText("Manage Knowledge Base"),
                                                     style = MaterialTheme.typography.labelMedium,
                                                     fontWeight = FontWeight.SemiBold,
                                                     color = colors.primary,
@@ -1435,7 +1437,7 @@ fun SettingsDialog(
                                                 ) {
                                                     Icon(AppIcons.Close, contentDescription = null, modifier = Modifier.size(16.dp), tint = colors.error)
                                                     Spacer(modifier = Modifier.width(6.dp))
-                                                    Text("Clear RAG Knowledge Base", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold, color = colors.error)
+                                                    Text(localizedUiText("Clear RAG Knowledge Base"), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold, color = colors.error)
                                                 }
                                             }
                                         }
@@ -1486,7 +1488,7 @@ fun SettingsDialog(
                                                         color = colors.primary
                                                     )
                                                     Text(
-                                                        "Downloading ${neuralSpec.displayName}… ${(fraction * 100).toInt()}% of $sizeLabel",
+                                                        localizedUiText("Downloading ${neuralSpec.displayName}… ${(fraction * 100).toInt()}% of $sizeLabel"),
                                                         style = MaterialTheme.typography.labelSmall,
                                                         color = colors.primary
                                                     )
@@ -1499,7 +1501,7 @@ fun SettingsDialog(
                                                         color = colors.primary
                                                     )
                                                     Text(
-                                                        "Re-indexing documents… ${s.chunksDone}/${s.chunksTotal} chunks",
+                                                        localizedUiText("Re-indexing documents… ${s.chunksDone}/${s.chunksTotal} chunks"),
                                                         style = MaterialTheme.typography.labelSmall,
                                                         color = colors.primary
                                                     )
@@ -1528,13 +1530,13 @@ fun SettingsDialog(
                                                 )
                                                 Column {
                                                     Text(
-                                                        text = "${neuralSpec.displayName} (Static 64-D)",
+                                                        localizedUiText("${neuralSpec.displayName} (Static 64-D)"),
                                                         style = MaterialTheme.typography.labelLarge,
                                                         fontWeight = FontWeight.SemiBold,
                                                         color = colors.onSurface
                                                     )
                                                     Text(
-                                                        text = if (isModelInstalled) "Installed · Runs offline · Auto-unloads" else "Not downloaded · $sizeLabel",
+                                                        localizedUiText(if (isModelInstalled) "Installed · Runs offline · Auto-unloads" else "Not downloaded · $sizeLabel"),
                                                         style = MaterialTheme.typography.bodySmall,
                                                         color = colors.onSurfaceVariant.copy(alpha = 0.8f)
                                                     )
@@ -1557,7 +1559,7 @@ fun SettingsDialog(
                                                 ) {
                                                     Icon(AppIcons.Download, contentDescription = null, modifier = Modifier.size(14.dp), tint = colors.primary)
                                                     Spacer(modifier = Modifier.width(4.dp))
-                                                    Text("Download", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold, color = colors.primary)
+                                                    Text(localizedUiText("Download"), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold, color = colors.primary)
                                                 }
                                             } else if (isModelInstalled && !switching) {
                                                 LiquidGlassButton(
@@ -1570,7 +1572,7 @@ fun SettingsDialog(
                                                 ) {
                                                     Icon(AppIcons.Delete, contentDescription = null, modifier = Modifier.size(14.dp), tint = colors.error)
                                                     Spacer(modifier = Modifier.width(4.dp))
-                                                    Text("Delete", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold, color = colors.error)
+                                                    Text(localizedUiText("Delete"), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold, color = colors.error)
                                                 }
                                             }
                                         }
@@ -1601,7 +1603,7 @@ fun SettingsDialog(
                                         )
                                         HorizontalDivider(color = colors.outlineVariant.copy(alpha = 0.35f))
                                         SettingsSwitchRow(
-                                            title = "Solus Bench Rating Button",
+                                            title = "HooshMan Bench Rating Button",
                                             subtitle = "Show device performance benchmark button on model cards",
                                             checked = settingsData.enableSolusBench,
                                             onCheckedChange = { enabled -> appSettings.updateSettings { it.copy(enableSolusBench = enabled) } }
@@ -1642,12 +1644,12 @@ fun SettingsDialog(
                                         }
                                         val isNpuOptionEnabled = npuSnapshot?.anyNpuSupported == true
                                         Text(
-                                            text = "Detected Hardware: $gpuName" + (npuSnapshot?.let { " • ${it.chipsetName}" } ?: ""),
+                                            localizedUiText("Detected Hardware: $gpuName" + (npuSnapshot?.let { " • ${it.chipsetName}" } ?: "")),
                                             style = MaterialTheme.typography.bodySmall,
                                             color = colors.onSurfaceVariant.copy(alpha = 0.85f)
                                         )
                                         Text(
-                                            text = "Auto selects the fastest crash-safe accelerator (NPU → Vulkan GPU → ARM CPU). Changing this automatically re-initializes the active model.",
+                                            localizedUiText("Auto selects the fastest crash-safe accelerator (NPU → Vulkan GPU → ARM CPU). Changing this automatically re-initializes the active model."),
                                             style = MaterialTheme.typography.bodySmall,
                                             color = colors.onSurfaceVariant.copy(alpha = 0.72f)
                                         )
@@ -1673,7 +1675,7 @@ fun SettingsDialog(
                                                             appSettings.updateSettings { it.copy(llamaBackendPreference = backendPref) }
                                                         }
                                                     },
-                                                    label = { Text(label, maxLines = 2, softWrap = true, style = MaterialTheme.typography.labelSmall) },
+                                                    label = { Text(localizedUiText(label), maxLines = 2, softWrap = true, style = MaterialTheme.typography.labelSmall) },
                                                     shape = RoundedCornerShape(12.dp),
                                                     colors = FilterChipDefaults.filterChipColors(
                                                         selectedContainerColor = colors.primary.copy(alpha = 0.28f),
@@ -1696,19 +1698,19 @@ fun SettingsDialog(
                                         }
                                         if (!isNpuOptionEnabled && formatNpuCap != null) {
                                             Text(
-                                                text = "NPU unavailable: ${formatNpuCap.reason}",
+                                                localizedUiText("NPU unavailable: ${formatNpuCap.reason}"),
                                                 style = MaterialTheme.typography.labelSmall,
                                                 color = colors.onSurfaceVariant.copy(alpha = 0.72f)
                                             )
                                         } else if (isNpuOptionEnabled && !npuSnapshot?.npuWarningMessage.isNullOrBlank()) {
                                             Text(
-                                                text = npuSnapshot!!.npuWarningMessage!!,
+                                                localizedUiText(npuSnapshot!!.npuWarningMessage!!),
                                                 style = MaterialTheme.typography.labelSmall,
                                                 color = Color(0xFFF59E0B)
                                             )
                                         } else if (isNpuOptionEnabled && formatNpuCap != null && !formatNpuCap.supported) {
                                             Text(
-                                                text = "Note for selected model: ${formatNpuCap.reason}",
+                                                localizedUiText("Note for selected model: ${formatNpuCap.reason}"),
                                                 style = MaterialTheme.typography.labelSmall,
                                                 color = colors.onSurfaceVariant.copy(alpha = 0.72f)
                                             )
@@ -1740,20 +1742,20 @@ fun SettingsDialog(
                                                     finally { tuningSpeed = false }
                                                 }
                                             }
-                                        ) { Text(if (tuningSpeed) "Tuning…" else "Tune speed") }
+                                        ) { Text(localizedUiText(if (tuningSpeed) "Tuning…" else "Tune speed")) }
                                         Text(
-                                            "Temporarily releases active runtime. Tests 2, 4 and 6 CPU threads when memory allows. LiteRT GPU must pass matching-output probes before Auto uses it.",
+                                            localizedUiText("Temporarily releases active runtime. Tests 2, 4 and 6 CPU threads when memory allows. LiteRT GPU must pass matching-output probes before Auto uses it."),
                                             style = MaterialTheme.typography.bodySmall,
                                             color = colors.onSurfaceVariant
                                         )
                                         if (!canTuneSpeed) {
                                             Text(
-                                                tuningModel?.loadRestriction?.reason ?: "Select a downloaded GGUF or LiteRT-LM model to tune speed.",
+                                                localizedUiText(tuningModel?.loadRestriction?.reason ?: "Select a downloaded GGUF or LiteRT-LM model to tune speed."),
                                                 style = MaterialTheme.typography.bodySmall,
                                                 color = colors.onSurfaceVariant
                                             )
                                         }
-                                        speedStatus?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = colors.primary) }
+                                        speedStatus?.let { Text(localizedUiText(it), style = MaterialTheme.typography.bodySmall, color = colors.primary) }
                                     }
                                 }
 
@@ -1764,7 +1766,7 @@ fun SettingsDialog(
                                             onValueChange = { hfTokenDraft = it },
                                             modifier = Modifier.fillMaxWidth(),
                                             singleLine = true,
-                                            label = { Text("Hugging Face Read Token") },
+                                            label = { Text(localizedUiText("Hugging Face Read Token")) },
                                             leadingIcon = { Icon(AppIcons.Lock, contentDescription = null) },
                                             trailingIcon = {
                                                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -1809,7 +1811,7 @@ fun SettingsDialog(
                                             ) {
                                                 Icon(AppIcons.PlayCircle, contentDescription = null, modifier = Modifier.size(16.dp), tint = colors.onSurfaceVariant)
                                                 Spacer(modifier = Modifier.width(4.dp))
-                                                Text("How to create token", maxLines = 1, style = MaterialTheme.typography.labelMedium, color = colors.onSurfaceVariant)
+                                                Text(localizedUiText("How to create token"), maxLines = 1, style = MaterialTheme.typography.labelMedium, color = colors.onSurfaceVariant)
                                             }
 
                                             val saveEnabled = hfTokenDraft.trim() != settingsData.huggingFaceToken
@@ -1826,7 +1828,7 @@ fun SettingsDialog(
                                             ) {
                                                 Icon(AppIcons.Save, contentDescription = null, modifier = Modifier.size(16.dp), tint = if (saveEnabled) colors.primary else colors.onSurfaceVariant.copy(alpha = 0.5f))
                                                 Spacer(modifier = Modifier.width(4.dp))
-                                                Text("Save Token", maxLines = 1, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold, color = if (saveEnabled) colors.primary else colors.onSurfaceVariant.copy(alpha = 0.5f))
+                                                Text(localizedUiText("Save Token"), maxLines = 1, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold, color = if (saveEnabled) colors.primary else colors.onSurfaceVariant.copy(alpha = 0.5f))
                                             }
                                         }
                                     }
@@ -1854,7 +1856,7 @@ fun SettingsDialog(
                                 }
 
                                 SettingsSubMenu.PRIVACY -> {
-                                    SettingsCategory(title = "100% On-Device AI Architecture", hazeState = hazeState) {
+                                    SettingsCategory(title = "Offline-First AI Architecture", hazeState = hazeState) {
                                         Surface(
                                             shape = RoundedCornerShape(14.dp),
                                             color = colors.surfaceContainerLow,
@@ -1870,10 +1872,10 @@ fun SettingsDialog(
                                                     horizontalArrangement = Arrangement.spacedBy(10.dp)
                                                 ) {
                                                     Icon(AppIcons.Shield, contentDescription = null, tint = colors.primary, modifier = Modifier.size(24.dp))
-                                                    Text("Zero Cloud Processing", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = colors.onSurface)
+                                                    Text(localizedUiText("Local-First Model Processing"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = colors.onSurface)
                                                 }
                                                 Text(
-                                                    "All text generation, vision analysis, memory queries, and RAG document embeddings execute 100% locally on your phone hardware. No model inputs or outputs are ever transmitted to any remote cloud server.",
+                                                    localizedUiText("When a local model is selected, text generation, vision inference, memory queries, and document embeddings run on your phone. Web search, periodic update checks, model downloads, and configured remote MCP/API services may use the network."),
                                                     style = MaterialTheme.typography.bodySmall,
                                                     color = colors.onSurfaceVariant.copy(alpha = 0.85f)
                                                 )
@@ -1895,10 +1897,10 @@ fun SettingsDialog(
                                                     horizontalArrangement = Arrangement.spacedBy(10.dp)
                                                 ) {
                                                     Icon(AppIcons.Lock, contentDescription = null, tint = colors.primary, modifier = Modifier.size(24.dp))
-                                                    Text("Isolated Local Sandboxing", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = colors.onSurface)
+                                                    Text(localizedUiText("Private App Storage"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = colors.onSurface)
                                                 }
                                                 Text(
-                                                    "All conversations, attachments, long-term memories, and API keys are stored in encrypted private application sandbox storage and never shared with other applications.",
+                                                    localizedUiText("Conversations, attachments, memories, and settings are stored in the app’s private Android storage. Exported backups or data sent to configured remote services are outside that private storage."),
                                                     style = MaterialTheme.typography.bodySmall,
                                                     color = colors.onSurfaceVariant.copy(alpha = 0.85f)
                                                 )
@@ -1920,10 +1922,10 @@ fun SettingsDialog(
                                                     horizontalArrangement = Arrangement.spacedBy(10.dp)
                                                 ) {
                                                     Icon(AppIcons.WifiOff, contentDescription = null, tint = colors.primary, modifier = Modifier.size(24.dp))
-                                                    Text("True Offline Freedom", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = colors.onSurface)
+                                                    Text(localizedUiText("Offline-First Operation"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = colors.onSurface)
                                                 }
                                                 Text(
-                                                    "Solus functions completely without an internet connection or phone signal once models are downloaded. Airplane mode is fully supported.",
+                                                    localizedUiText("HooshMan can run local models without an internet connection after the required models are downloaded. Optional network features still require connectivity."),
                                                     style = MaterialTheme.typography.bodySmall,
                                                     color = colors.onSurfaceVariant.copy(alpha = 0.85f)
                                                 )
@@ -1979,13 +1981,13 @@ fun SettingsDialog(
                                                         verticalArrangement = Arrangement.spacedBy(2.dp)
                                                     ) {
                                                         Text(
-                                                            text = if (crashReports.isEmpty()) "All systems operational ✓" else "${crashReports.size} crash report(s) saved",
+                                                            localizedUiText(if (crashReports.isEmpty()) "All systems operational ✓" else "${crashReports.size} crash report(s) saved"),
                                                             style = MaterialTheme.typography.titleMedium,
                                                             fontWeight = FontWeight.Bold,
                                                             color = colors.onSurface
                                                         )
                                                         Text(
-                                                            text = if (crashReports.isEmpty()) "No crashes recorded. Engine runtimes are stable." else "Latest crash: ${crashReports.first().formattedDate}",
+                                                            localizedUiText(if (crashReports.isEmpty()) "No crashes recorded. Engine runtimes are stable." else "Latest crash: ${crashReports.first().formattedDate}"),
                                                             style = MaterialTheme.typography.bodySmall,
                                                             color = colors.onSurfaceVariant
                                                         )
@@ -2014,7 +2016,7 @@ fun SettingsDialog(
                                                         Icon(AppIcons.Bug, contentDescription = null, modifier = Modifier.size(18.dp), tint = colors.error)
                                                         Spacer(modifier = Modifier.width(8.dp))
                                                         Text(
-                                                            "Send Latest Crash to Repo",
+                                                            localizedUiText("Send Latest Crash to Repo"),
                                                             style = MaterialTheme.typography.labelMedium,
                                                             fontWeight = FontWeight.SemiBold,
                                                             color = colors.error
@@ -2034,7 +2036,7 @@ fun SettingsDialog(
                                                         Icon(AppIcons.Visibility, contentDescription = null, modifier = Modifier.size(18.dp), tint = colors.onSurfaceVariant)
                                                         Spacer(modifier = Modifier.width(8.dp))
                                                         Text(
-                                                            "View Saved Crash Reports (${crashReports.size})",
+                                                            localizedUiText("View Saved Crash Reports (${crashReports.size})"),
                                                             style = MaterialTheme.typography.labelMedium,
                                                             fontWeight = FontWeight.Medium,
                                                             color = colors.onSurfaceVariant
@@ -2045,7 +2047,7 @@ fun SettingsDialog(
                                                         onClick = {
                                                             CrashReportManager.openNewIssue(
                                                                 context,
-                                                                title = "[Report / Feedback] Solus Issue",
+                                                                title = "[Report / Feedback] HooshMan Issue",
                                                                 body = "### Description\n(Describe your issue or feedback here)\n\n### Complete Device Specifications\n${DeviceUtils.formatFullDeviceDiagnostics(context)}"
                                                             )
                                                         },
@@ -2060,7 +2062,7 @@ fun SettingsDialog(
                                                         Icon(com.shounak.localmeshai.ui.components.AppIcons.OpenExternal, contentDescription = null, modifier = Modifier.size(18.dp), tint = colors.onSurfaceVariant)
                                                         Spacer(modifier = Modifier.width(8.dp))
                                                         Text(
-                                                            "Report Bug / Issue to Repo",
+                                                            localizedUiText("Report Bug / Issue to Repo"),
                                                             style = MaterialTheme.typography.labelMedium,
                                                             fontWeight = FontWeight.Medium,
                                                             color = colors.onSurfaceVariant
@@ -2109,7 +2111,7 @@ fun SettingsDialog(
                                             ) {
                                                 Image(
                                                     painter = painterResource(id = R.drawable.splash_logo),
-                                                    contentDescription = "Solus Logo",
+                                                    contentDescription = "HooshMan Logo",
                                                     modifier = Modifier
                                                         .size(54.dp)
                                                         .clip(CircleShape)
@@ -2117,7 +2119,7 @@ fun SettingsDialog(
                                             }
 
                                             Text(
-                                                text = "Private AI on your phone.",
+                                                localizedUiText("Private AI on your phone."),
                                                 style = MaterialTheme.typography.bodyMedium,
                                                 color = colors.onSurfaceVariant.copy(alpha = 0.85f)
                                             )
@@ -2146,13 +2148,13 @@ fun SettingsDialog(
                                                     verticalAlignment = Alignment.CenterVertically
                                                 ) {
                                                     Text(
-                                                        text = "Version",
+                                                        localizedUiText("Version"),
                                                         style = MaterialTheme.typography.bodyLarge,
                                                         fontWeight = FontWeight.SemiBold,
                                                         color = colors.onSurface
                                                     )
                                                     Text(
-                                                        text = "${BuildConfig.VERSION_NAME} (Android)",
+                                                        localizedUiText("${BuildConfig.VERSION_NAME} (Android)"),
                                                         style = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Monospace),
                                                         fontWeight = FontWeight.Medium,
                                                         color = colors.onSurfaceVariant
@@ -2167,13 +2169,13 @@ fun SettingsDialog(
                                                     verticalAlignment = Alignment.CenterVertically
                                                 ) {
                                                     Text(
-                                                        text = "Build",
+                                                        localizedUiText("Build"),
                                                         style = MaterialTheme.typography.bodyLarge,
                                                         fontWeight = FontWeight.SemiBold,
                                                         color = colors.onSurface
                                                     )
                                                     Text(
-                                                        text = if (BuildConfig.DEBUG) "Debug build" else "Release build",
+                                                        localizedUiText(if (BuildConfig.DEBUG) "Debug build" else "Release build"),
                                                         style = MaterialTheme.typography.bodyMedium,
                                                         color = colors.onSurfaceVariant
                                                     )
@@ -2201,12 +2203,8 @@ fun SettingsDialog(
                                                     title = "What is new",
                                                     onClick = {
                                                         activeAboutDialog = Triple(
-                                                            "What is New in Solus v7.0.8",
-                                                            "• Smarter Pre-Flight RAM Protection & Runtime Cleanup: Enforced available-RAM headrooms across Bonsai Image 4B (unloading competing LLM/ONNX runtimes first), GGUF, MediaPipe, and LiteRT models—blocking unsafe loads with clear low-RAM guidance instead of crashing.\n\n" +
-                                                            "• Noise-Free Crash Reporting & Better Tombstones: Suppressed bogus crash popups for normal background Android memory reclaims (importance ≥ 300), hid 'Send to Repo' on LMK and expected system/storage stops, ignored SELinux labels in tombstone abort parsing, and stopped reporting cancelled image runs as crashes.\n\n" +
-                                                            "• Background Idle Unload & Correct Helio NPU Detection: Added an idle background auto-unload policy wired to your Auto-Unload timer (without touching active inference), fixed onTrimMemory scale checks, and fixed MediaTek MT6769V/CZ (Helio G8x) chipset NPU detection.\n\n" +
-                                                            "• Hands-Free Voice Mute Independence: Muting in Hands-Free Voice now pauses only microphone capture, Silero VAD, Whisper listening, and barge-in—keeping active LLM generation, TinyVoca speech playback, and live captions running uninterrupted.\n\n" +
-                                                            "• Aurora Glass Rename Dialog & Build Pipeline Upgrades: Converted the Rename Model dialog to frosted Aurora Glass UI, externalized large unpatched native C++ trees into pinned Git submodules, and added ARM64 emulator instrumentation CI plus weekly native drift audits.",
+                                                            "What's new in HooshMan",
+                                                            "This HooshMan 7.0.10 build is still under development. Release notes will be finalized only after the requested features, device checks, APK signing compatibility, and automated tests are verified. Do not install this build yet.",
                                                             null
                                                         )
                                                     }
@@ -2218,7 +2216,7 @@ fun SettingsDialog(
                                                     onClick = {
                                                         activeAboutDialog = Triple(
                                                             "Open Source Licenses",
-                                                            "Solus is free open-source software licensed under the Apache License, Version 2.0.\n\n" +
+                                                            "HooshMan is distributed under the Apache License, Version 2.0, while retaining applicable upstream and third-party notices.\n\n" +
                                                             "Key Open Source Components:\n" +
                                                             "• llama.cpp — MIT License (Georgi Gerganov)\n" +
                                                             "• LiteRT-LM & MediaPipe — Apache 2.0 (Google LLC)\n" +
@@ -2234,7 +2232,7 @@ fun SettingsDialog(
                                                 AboutRowAction(
                                                     icon = AppIcons.Language,
                                                     title = "Website",
-                                                    subtitle = "Opens github.com/ShounakPatra/Solus in your browser",
+                                                    subtitle = "Open the official HooshMan GitHub repository",
                                                     onClick = {
                                                         val intent = Intent(Intent.ACTION_VIEW, Uri.parse(AppUpdateManager.GITHUB_REPO_URL))
                                                         context.startActivity(intent)
@@ -2244,7 +2242,7 @@ fun SettingsDialog(
                                                 AboutRowAction(
                                                     icon = AppIcons.Code,
                                                     title = "Source code",
-                                                    subtitle = "Opens github.com in your browser",
+                                                    subtitle = "Browse the HooshMan source code on GitHub",
                                                     onClick = {
                                                         val intent = Intent(Intent.ACTION_VIEW, Uri.parse(AppUpdateManager.GITHUB_REPO_URL))
                                                         context.startActivity(intent)
@@ -2253,64 +2251,9 @@ fun SettingsDialog(
                                             }
                                         }
 
-                                        // Section: OTHER WORKS
-                                        Text(
-                                            text = "OTHER WORKS BY SHOUNAK",
-                                            style = MaterialTheme.typography.labelMedium.copy(
-                                                fontWeight = FontWeight.Bold,
-                                                fontSize = 12.sp,
-                                                letterSpacing = 1.2.sp
-                                            ),
-                                            color = colors.onSurfaceVariant.copy(alpha = 0.75f),
-                                            modifier = Modifier.padding(start = 14.dp, top = 4.dp, bottom = 0.dp)
-                                        )
-
-                                        // Card: Other Works (Hugging Face)
-                                        Card(
-                                            modifier = Modifier
-                                                .fillMaxWidth()
-                                                .glassEffect(
-                                                    hazeState = hazeState,
-                                                    shape = RoundedCornerShape(20.dp),
-                                                    blurRadius = 20.dp,
-                                                    tintColor = colors.surfaceContainer.copy(alpha = 0.52f),
-                                                    borderAlpha = 0.35f
-                                                ),
-                                            shape = RoundedCornerShape(20.dp),
-                                            colors = CardDefaults.cardColors(containerColor = Color.Transparent)
-                                        ) {
-                                            Column(modifier = Modifier.fillMaxWidth()) {
-                                                AboutRowAction(
-                                                    icon = AppIcons.Psychology,
-                                                    title = "Llama-3.1-8B-Refined-Codex-5.5",
-                                                    subtitle = "Fine-tuned coding & reasoning LLM on Hugging Face",
-                                                    onClick = {
-                                                        val intent = Intent(
-                                                            Intent.ACTION_VIEW,
-                                                            Uri.parse("https://huggingface.co/shounakpatra/Llama-3.1-8B-Refined-Codex-5.5")
-                                                        )
-                                                        context.startActivity(intent)
-                                                    }
-                                                )
-                                                HorizontalDivider(color = colors.outlineVariant.copy(alpha = 0.20f), thickness = 0.6.dp)
-                                                AboutRowAction(
-                                                    icon = AppIcons.SmartToy,
-                                                    title = "Hugging Face Profile",
-                                                    subtitle = "Explore models & datasets at huggingface.co/shounakpatra",
-                                                    onClick = {
-                                                        val intent = Intent(
-                                                            Intent.ACTION_VIEW,
-                                                            Uri.parse("https://huggingface.co/shounakpatra")
-                                                        )
-                                                        context.startActivity(intent)
-                                                    }
-                                                )
-                                            }
-                                        }
-
                                         // Section: CONTACT
                                         Text(
-                                            text = "CONTACT",
+                                            localizedUiText("CONTACT"),
                                             style = MaterialTheme.typography.labelMedium.copy(
                                                 fontWeight = FontWeight.Bold,
                                                 fontSize = 12.sp,
@@ -2336,49 +2279,46 @@ fun SettingsDialog(
                                         ) {
                                             Column(modifier = Modifier.fillMaxWidth()) {
                                                 AboutRowAction(
-                                                    icon = AppIcons.Email,
+                                                    icon = AppIcons.Bug,
                                                     title = "Contact support",
-                                                    subtitle = "shounakpatra68@gmail.com",
+                                                    subtitle = "Open the HooshMan issue tracker",
                                                     showChevron = true,
                                                     onClick = {
                                                         try {
-                                                            val intent = Intent(Intent.ACTION_SENDTO).apply {
-                                                                data = Uri.parse("mailto:shounakpatra68@gmail.com")
-                                                                putExtra(Intent.EXTRA_SUBJECT, "[Solus App Support] v${BuildConfig.VERSION_NAME}")
-                                                            }
+                                                            val intent = Intent(Intent.ACTION_VIEW, Uri.parse(AppUpdateManager.GITHUB_REPO_URL + "/issues"))
                                                             context.startActivity(intent)
                                                         } catch (e: Exception) {
-                                                            Toast.makeText(context, "No email app found: shounakpatra68@gmail.com", Toast.LENGTH_LONG).show()
+                                                            Toast.makeText(context, "Could not open the HooshMan issue tracker.", Toast.LENGTH_LONG).show()
                                                         }
                                                     }
                                                 )
                                                 HorizontalDivider(color = colors.outlineVariant.copy(alpha = 0.20f), thickness = 0.6.dp)
                                                 AboutRowAction(
                                                     icon = AppIcons.Copy,
-                                                    title = "Copy address",
-                                                    subtitle = "For any mail app or messenger",
+                                                    title = "Copy support link",
+                                                    subtitle = "Copy the repository issue-tracker address",
                                                     showChevron = false,
                                                     onClick = {
                                                         val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
-                                                        val clip = ClipData.newPlainText("Support Email", "shounakpatra68@gmail.com")
+                                                        val clip = ClipData.newPlainText("HooshMan support", AppUpdateManager.GITHUB_REPO_URL + "/issues")
                                                         clipboard?.setPrimaryClip(clip)
-                                                        Toast.makeText(context, "Support email copied to clipboard!", Toast.LENGTH_SHORT).show()
+                                                        Toast.makeText(context, "Support link copied to clipboard!", Toast.LENGTH_SHORT).show()
                                                     }
                                                 )
                                                 HorizontalDivider(color = colors.outlineVariant.copy(alpha = 0.20f), thickness = 0.6.dp)
                                                 AboutRowAction(
                                                     icon = AppIcons.Shield,
                                                     title = "Privacy policy",
-                                                    subtitle = "100% on-device & private: no data leaves device",
+                                                    subtitle = "Offline-first; local processing by default; optional network features",
                                                     onClick = {
                                                         activeAboutDialog = Triple(
                                                             "Privacy Policy",
-                                                            "Solus is built with a zero-telemetry, 100% offline-first architecture:\n\n" +
-                                                            "• Local Processing: All AI inference, neural embeddings, document indexing, and speech synthesis occur strictly on your physical device hardware.\n\n" +
-                                                            "• Zero Data Collection: We do not collect, transmit, or monetize your chats, prompts, documents, or personal data.\n\n" +
-                                                            "• No External Trackers: Solus contains zero third-party telemetry, ad frameworks, or tracking SDKs.\n\n" +
-                                                            "• Diagnostic Reports: Crash logs are created only upon application errors and are never sent automatically — they are only submitted when you explicitly tap 'Send to Repo'.",
-                                                            "https://shounakpatra.github.io/Solus/privacy-policy.html"
+                                                            "HooshMan is designed as an offline-first app. Local model processing stays on the device. Network access is used for optional app features, and update checks may run periodically in the background when enabled:\n\n" +
+                                                            "• Local Processing: Local model inference, document indexing and speech synthesis run on the device when a local model is selected.\n\n" +
+                                                            "• No Automatic Uploads: HooshMan does not automatically send chats, documents, images or voice recordings to a developer server.\n\n" +
+                                                            "• No Tracking: The app is designed without ads or automatic analytics/telemetry.\n\n" +
+                                                            "• Optional Network Use: Model downloads, web search, and configured remote MCP/API connections may contact their respective services. Update checks may contact GitHub periodically when enabled. Only share information with endpoints you trust.\n\n• Diagnostic Reports: Crash reports stay local unless you explicitly choose to submit one to the HooshMan repository.",
+                                                            "https://github.com/hoseinnm1/HooshMan/blob/main/PRIVACY_POLICY.md"
                                                         )
                                                     }
                                                 )
@@ -2402,7 +2342,7 @@ fun SettingsDialog(
 
                                         // Section: UPDATES
                                         Text(
-                                            text = "UPDATES",
+                                            localizedUiText("UPDATES"),
                                             style = MaterialTheme.typography.labelMedium.copy(
                                                 fontWeight = FontWeight.Bold,
                                                 fontSize = 12.sp,
@@ -2462,11 +2402,11 @@ fun SettingsDialog(
                                                     if (isCheckingForUpdates) {
                                                         CircularProgressIndicator(modifier = Modifier.size(16.dp), strokeWidth = 2.dp, color = colors.primary)
                                                         Spacer(modifier = Modifier.width(8.dp))
-                                                        Text("Checking for updates…", style = MaterialTheme.typography.labelMedium, color = colors.primary)
+                                                        Text(localizedUiText("Checking for updates…"), style = MaterialTheme.typography.labelMedium, color = colors.primary)
                                                     } else {
                                                         Icon(AppIcons.Refresh, contentDescription = null, modifier = Modifier.size(16.dp), tint = colors.primary)
                                                         Spacer(modifier = Modifier.width(8.dp))
-                                                        Text("Check for Updates Now", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold, color = colors.primary)
+                                                        Text(localizedUiText("Check for Updates Now"), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold, color = colors.primary)
                                                     }
                                                 }
 
@@ -2483,7 +2423,7 @@ fun SettingsDialog(
                                                                 val formattedNotes = remember(result.updateInfo.releaseNotes) {
                                                                     AppUpdateManager.formatReleaseNotes(result.updateInfo.releaseNotes)
                                                                 }
-                                                                Text("Update Available: v${result.updateInfo.latestVersion}", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = colors.primary)
+                                                                Text(localizedUiText("Update Available: v${result.updateInfo.latestVersion}"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = colors.primary)
                                                                 if (formattedNotes.isNotBlank()) {
                                                                     Box(
                                                                         modifier = Modifier
@@ -2492,7 +2432,7 @@ fun SettingsDialog(
                                                                             .verticalScroll(rememberScrollState())
                                                                     ) {
                                                                         Text(
-                                                                            text = formattedNotes,
+                                                                            localizedUiText(formattedNotes),
                                                                             style = MaterialTheme.typography.bodySmall,
                                                                             color = colors.onSurfaceVariant
                                                                         )
@@ -2516,7 +2456,7 @@ fun SettingsDialog(
                                                                     ) {
                                                                         Icon(AppIcons.Download, contentDescription = null, modifier = Modifier.size(16.dp))
                                                                         Spacer(modifier = Modifier.width(6.dp))
-                                                                        Text("Download", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                                                        Text(localizedUiText("Download"), maxLines = 1, overflow = TextOverflow.Ellipsis)
                                                                     }
                                                                     LiquidGlassButton(
                                                                         onClick = { mainViewModel.dismissUpdateState() },
@@ -2526,17 +2466,17 @@ fun SettingsDialog(
                                                                         tintColor = colors.surfaceContainerHighest.copy(alpha = 0.35f),
                                                                         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp)
                                                                     ) {
-                                                                        Text("Dismiss", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                                                        Text(localizedUiText("Dismiss"), maxLines = 1, overflow = TextOverflow.Ellipsis)
                                                                     }
                                                                 }
                                                             }
                                                         }
                                                     }
                                                     is AppUpdateManager.UpdateCheckResult.UpToDate -> {
-                                                        Text("✓ Solus is up to date (${result.currentVersion})", style = MaterialTheme.typography.bodySmall, color = colors.primary)
+                                                        Text(localizedUiText("✓ HooshMan is up to date (${result.currentVersion})"), style = MaterialTheme.typography.bodySmall, color = colors.primary)
                                                     }
                                                     is AppUpdateManager.UpdateCheckResult.Error -> {
-                                                        Text("Update check failed: ${result.message}", style = MaterialTheme.typography.bodySmall, color = colors.error)
+                                                        Text(localizedUiText("Update check failed: ${result.message}"), style = MaterialTheme.typography.bodySmall, color = colors.error)
                                                     }
                                                     null -> {}
                                                 }
@@ -2573,7 +2513,7 @@ fun SettingsGroupCard(
         verticalArrangement = Arrangement.spacedBy(6.dp)
     ) {
         Text(
-            text = title.uppercase(),
+            localizedUiText(title.uppercase()),
             style = MaterialTheme.typography.labelMedium.copy(
                 fontWeight = FontWeight.Bold,
                 fontSize = 12.sp,
@@ -2643,7 +2583,7 @@ fun SettingsNavRow(
             verticalArrangement = Arrangement.Center
         ) {
             Text(
-                text = title,
+                localizedUiText(title),
                 style = MaterialTheme.typography.bodyLarge.copy(
                     fontWeight = FontWeight.SemiBold,
                     fontSize = 15.sp
@@ -2652,7 +2592,7 @@ fun SettingsNavRow(
             )
             if (!subtitle.isNullOrBlank()) {
                 Text(
-                    text = subtitle,
+                    localizedUiText(subtitle),
                     style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp),
                     color = colors.onSurfaceVariant.copy(alpha = 0.72f),
                     maxLines = 3,
@@ -2664,7 +2604,7 @@ fun SettingsNavRow(
         if (!trailingValue.isNullOrBlank()) {
             Spacer(modifier = Modifier.width(8.dp))
             Text(
-                text = trailingValue,
+                localizedUiText(trailingValue),
                 style = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp),
                 color = colors.onSurfaceVariant.copy(alpha = 0.75f)
             )
@@ -2701,7 +2641,7 @@ internal fun SettingsCategory(
     ) {
         if (cleanTitle.isNotBlank()) {
             Text(
-                text = cleanTitle,
+                localizedUiText(cleanTitle),
                 style = MaterialTheme.typography.labelMedium.copy(
                     fontWeight = FontWeight.Bold,
                     fontSize = 12.sp,
@@ -2752,8 +2692,8 @@ internal fun SettingsSwitchRow(
         verticalAlignment = Alignment.CenterVertically
     ) {
         Column(modifier = Modifier.weight(1f).padding(end = 12.dp)) {
-            Text(title, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, color = colors.onSurface)
-            Text(subtitle, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant.copy(alpha = 0.82f))
+            Text(localizedUiText(title), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, color = colors.onSurface)
+            Text(localizedUiText(subtitle), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant.copy(alpha = 0.82f))
         }
         SettingsSwitch(checked, onCheckedChange, enabled)
     }
@@ -2852,7 +2792,7 @@ private fun CrashReportsDialog(
                     ) {
                         Icon(AppIcons.Bug, contentDescription = null, tint = colors.error)
                         Text(
-                            "Crash Reports (${reports.size})",
+                            localizedUiText("Crash Reports (${reports.size})"),
                             style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.Bold
                         )
@@ -2881,11 +2821,11 @@ private fun CrashReportsDialog(
                             .weight(1f),
                         contentAlignment = Alignment.Center
                     ) {
-                        Text("No crash reports available.", style = MaterialTheme.typography.bodyMedium)
+                        Text(localizedUiText("No crash reports available."), style = MaterialTheme.typography.bodyMedium)
                     }
                 } else {
                     if (reports.size > 1) {
-                        Text("Select report:", style = MaterialTheme.typography.labelMedium)
+                        Text(localizedUiText("Select report:"), style = MaterialTheme.typography.labelMedium)
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -2897,7 +2837,7 @@ private fun CrashReportsDialog(
                                 FilterChip(
                                     selected = isSel,
                                     onClick = { selectedReport = report },
-                                    label = { Text("#${index + 1} • ${report.formattedDate.takeLast(8)}") },
+                                    label = { Text(localizedUiText("#${index + 1} • ${report.formattedDate.takeLast(8)}")) },
                                     leadingIcon = if (report.isNativeCrash) {
                                         { Icon(AppIcons.Memory, contentDescription = null, modifier = Modifier.size(16.dp)) }
                                     } else null
@@ -2931,7 +2871,7 @@ private fun CrashReportsDialog(
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
                                     Text(
-                                        text = report.title,
+                                        localizedUiText(report.title),
                                         style = MaterialTheme.typography.titleSmall,
                                         fontWeight = FontWeight.Bold,
                                         color = if (report.isNativeCrash) colors.error else colors.onSurface,
@@ -2942,7 +2882,7 @@ private fun CrashReportsDialog(
                                         color = if (report.isNativeCrash) colors.error.copy(alpha = 0.15f) else colors.primary.copy(alpha = 0.15f)
                                     ) {
                                         Text(
-                                            text = if (report.isNativeCrash) "NATIVE" else "JVM",
+                                            localizedUiText(if (report.isNativeCrash) "NATIVE" else "JVM"),
                                             modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
                                             style = MaterialTheme.typography.labelSmall,
                                             fontWeight = FontWeight.Bold,
@@ -2967,7 +2907,7 @@ private fun CrashReportsDialog(
                                             verticalAlignment = Alignment.CenterVertically
                                         ) {
                                             Text(
-                                                text = explanation.headline,
+                                                localizedUiText(explanation.headline),
                                                 style = MaterialTheme.typography.labelLarge,
                                                 fontWeight = FontWeight.SemiBold,
                                                 color = if (explanation.isMostReportedIssue) colors.primary else colors.onSurface,
@@ -2975,7 +2915,7 @@ private fun CrashReportsDialog(
                                             )
                                             explanation.categoryBadge?.let { badge ->
                                                 Text(
-                                                    text = badge,
+                                                    localizedUiText(badge),
                                                     style = MaterialTheme.typography.labelSmall,
                                                     fontWeight = FontWeight.SemiBold,
                                                     color = colors.primary
@@ -2983,12 +2923,12 @@ private fun CrashReportsDialog(
                                             }
                                         }
                                         Text(
-                                            text = explanation.summary,
+                                            localizedUiText(explanation.summary),
                                             style = MaterialTheme.typography.bodySmall,
                                             color = colors.onSurfaceVariant
                                         )
                                         Text(
-                                            text = "How to fix: ${explanation.recommendation}",
+                                            localizedUiText("How to fix: ${explanation.recommendation}"),
                                             style = MaterialTheme.typography.bodySmall,
                                             color = colors.onSurface
                                         )
@@ -2996,7 +2936,7 @@ private fun CrashReportsDialog(
                                 }
 
                                 Text(
-                                    text = report.details,
+                                    localizedUiText(report.details),
                                     style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace),
                                     color = colors.onSurfaceVariant
                                 )
@@ -3025,7 +2965,7 @@ private fun CrashReportsDialog(
                             ) {
                                 Icon(AppIcons.Copy, contentDescription = null, modifier = Modifier.size(16.dp), tint = colors.onSurfaceVariant)
                                 Spacer(modifier = Modifier.width(4.dp))
-                                Text("Copy", style = MaterialTheme.typography.labelMedium, color = colors.onSurfaceVariant)
+                                Text(localizedUiText("Copy"), style = MaterialTheme.typography.labelMedium, color = colors.onSurfaceVariant)
                             }
 
                             LiquidGlassButton(
@@ -3044,7 +2984,7 @@ private fun CrashReportsDialog(
                             ) {
                                 Icon(AppIcons.Delete, contentDescription = null, modifier = Modifier.size(16.dp), tint = colors.error)
                                 Spacer(modifier = Modifier.width(4.dp))
-                                Text("Delete", style = MaterialTheme.typography.labelMedium, color = colors.error)
+                                Text(localizedUiText("Delete"), style = MaterialTheme.typography.labelMedium, color = colors.error)
                             }
 
                             if (explanation.isReportableBug) {
@@ -3061,7 +3001,7 @@ private fun CrashReportsDialog(
                                 ) {
                                     Icon(AppIcons.Bug, contentDescription = null, modifier = Modifier.size(16.dp), tint = colors.primary)
                                     Spacer(modifier = Modifier.width(4.dp))
-                                    Text("Send to Repo", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold, color = colors.primary)
+                                    Text(localizedUiText("Send to Repo"), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold, color = colors.primary)
                                 }
                             }
                         }
@@ -3079,7 +3019,7 @@ private fun CrashReportsDialog(
                         ) {
                             Icon(AppIcons.Share, contentDescription = null, modifier = Modifier.size(16.dp), tint = colors.onSurfaceVariant)
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text("Save / Share Full Crash Log (.txt)", style = MaterialTheme.typography.labelMedium, color = colors.onSurfaceVariant)
+                            Text(localizedUiText("Save / Share Full Crash Log (.txt)"), style = MaterialTheme.typography.labelMedium, color = colors.onSurfaceVariant)
                         }
                     }
                 }
@@ -3101,7 +3041,7 @@ private fun CrashReportsDialog(
                     ) {
                         Icon(AppIcons.Close, contentDescription = null, modifier = Modifier.size(16.dp), tint = colors.error)
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text("Clear All Crash Reports", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold, color = colors.error)
+                        Text(localizedUiText("Clear All Crash Reports"), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold, color = colors.error)
                     }
                 }
             }
@@ -3148,14 +3088,14 @@ private fun AboutRowAction(
             verticalArrangement = Arrangement.spacedBy(2.dp)
         ) {
             Text(
-                text = title,
+                localizedUiText(title),
                 style = MaterialTheme.typography.bodyLarge.copy(fontSize = 15.sp),
                 fontWeight = FontWeight.SemiBold,
                 color = colors.onSurface
             )
             if (!subtitle.isNullOrBlank()) {
                 Text(
-                    text = subtitle,
+                    localizedUiText(subtitle),
                     style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp),
                     color = colors.onSurfaceVariant.copy(alpha = 0.75f)
                 )
@@ -3206,13 +3146,13 @@ private fun AboutFeatureItem(
             verticalArrangement = Arrangement.spacedBy(2.dp)
         ) {
             Text(
-                text = title,
+                localizedUiText(title),
                 style = MaterialTheme.typography.bodyMedium,
                 fontWeight = FontWeight.SemiBold,
                 color = colors.onSurface
             )
             Text(
-                text = description,
+                localizedUiText(description),
                 style = MaterialTheme.typography.bodySmall,
                 color = colors.onSurfaceVariant.copy(alpha = 0.85f),
                 lineHeight = 18.sp
@@ -3268,7 +3208,7 @@ private fun AboutInfoDialog(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = title,
+                            localizedUiText(title),
                             style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.Bold,
                             color = colors.onSurface,
@@ -3301,7 +3241,7 @@ private fun AboutInfoDialog(
                             .verticalScroll(contentScrollState)
                     ) {
                         Text(
-                            text = content,
+                            localizedUiText(content),
                             style = MaterialTheme.typography.bodyMedium,
                             color = colors.onSurfaceVariant,
                             lineHeight = 22.sp,
@@ -3334,7 +3274,7 @@ private fun AboutInfoDialog(
                                 tintColor = colors.surfaceContainerHighest.copy(alpha = 0.45f)
                             ) {
                                 Text(
-                                    "Open Online",
+                                    localizedUiText("Open Online"),
                                     style = MaterialTheme.typography.labelLarge,
                                     fontWeight = FontWeight.SemiBold,
                                     color = colors.onSurface
@@ -3352,7 +3292,7 @@ private fun AboutInfoDialog(
                             tintColor = colors.primary.copy(alpha = 0.25f)
                         ) {
                             Text(
-                                "Close",
+                                localizedUiText("Close"),
                                 style = MaterialTheme.typography.labelLarge,
                                 fontWeight = FontWeight.SemiBold,
                                 color = colors.primary

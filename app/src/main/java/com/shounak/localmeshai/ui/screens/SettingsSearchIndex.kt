@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.SharedPreferences
 import android.util.Log
 import com.shounak.localmeshai.BuildConfig
+import com.shounak.localmeshai.ui.localization.PersianUiText
 import java.util.concurrent.CopyOnWriteArrayList
 
 /**
@@ -177,7 +178,7 @@ object SettingsSearchIndex {
         SearchableSetting(
             id = "voice_tinyvoca_neural_tts",
             title = "TinyVoca Neural TTS",
-            subtitle = "On-device 8.1 MB bundled neural text-to-speech voice model",
+            subtitle = "Downloadable on-device neural text-to-speech voice model; not bundled in the APK.",
             keywords = "tinyvoca voca tts neural model download onnx speech voice local offline narrator synthesis",
             category = "APP > Voice & Speech",
             targetSubMenu = SettingsSubMenu.VOICE
@@ -504,7 +505,7 @@ object SettingsSearchIndex {
         ),
         SearchableSetting(
             id = "telemetry_solus_bench",
-            title = "Solus Bench Rating Button",
+            title = "HooshMan Bench Rating Button",
             subtitle = "Show device performance benchmark rating button on model cards",
             keywords = "solus bench rating device benchmark button test score rating performance speed score",
             category = "AGENT > Telemetry & Thermal Guard",
@@ -672,8 +673,8 @@ object SettingsSearchIndex {
         // ==========================================
         SearchableSetting(
             id = "privacy_zero_cloud",
-            title = "Privacy & 100% On-Device AI Architecture",
-            subtitle = "Zero cloud processing, zero analytics, zero external telemetry or tracking",
+            title = "Privacy & Offline-First AI Architecture",
+            subtitle = "Local-first model processing by default; no automatic analytics or telemetry. Optional network services may send data to configured endpoints.",
             keywords = "privacy architecture 100% offline local-only security safety zero cloud telemetry tracking private safe",
             category = "DATA > Privacy & Architecture",
             targetSubMenu = SettingsSubMenu.PRIVACY
@@ -681,7 +682,7 @@ object SettingsSearchIndex {
         SearchableSetting(
             id = "privacy_local_storage",
             title = "Local Data Isolation",
-            subtitle = "All chats, models, memories, and documents are stored 100% locally on device",
+            subtitle = "Local model data and conversations are stored on device; information sent to configured remote services is handled by those services.",
             keywords = "local data isolation encrypted storage device private confidential safe sandbox no cloud",
             category = "DATA > Privacy & Architecture",
             targetSubMenu = SettingsSubMenu.PRIVACY
@@ -728,7 +729,7 @@ object SettingsSearchIndex {
         // ==========================================
         SearchableSetting(
             id = "about_solus_updates",
-            title = "About Solus & Updates",
+            title = "About HooshMan & Updates",
             subtitle = "Version info, developer, GitHub repository and update checks",
             keywords = "about solus version build developer github author repo release notes information contact",
             category = "HELP > About Solus",
@@ -737,7 +738,7 @@ object SettingsSearchIndex {
         SearchableSetting(
             id = "about_check_updates",
             title = "Check for Updates",
-            subtitle = "Check for newer Solus releases on GitHub and view release highlights",
+            subtitle = "Check for newer HooshMan releases on GitHub and view release highlights",
             keywords = "check for updates release upgrade new version github releases download ota update",
             category = "HELP > About Solus",
             targetSubMenu = SettingsSubMenu.ABOUT
@@ -776,16 +777,16 @@ object SettingsSearchIndex {
         ),
         SearchableSetting(
             id = "about_other_works",
-            title = "Other Works by Shounak (Hugging Face)",
-            subtitle = "Explore Llama-3.1-8B-Refined-Codex-5.5 and other models on Hugging Face",
+            title = "Upstream Project Credits",
+            subtitle = "Attribution and license details for upstream open-source components and model creators.",
             keywords = "other works shounakpatra llama 3.1 8b refined codex hugging face profile",
             category = "HELP > About Solus",
             targetSubMenu = SettingsSubMenu.ABOUT
         ),
         SearchableSetting(
             id = "about_privacy_terms",
-            title = "Privacy Policy, Terms of Use & Support Email",
-            subtitle = "Zero-telemetry policy, Apache 2.0 terms, and developer contact (shounakpatra68@gmail.com)",
+            title = "Privacy Policy, Terms of Use & Support",
+            subtitle = "Offline-first privacy policy, Apache 2.0 terms, and support contact.",
             keywords = "privacy policy terms of use apache 2.0 license email support copy address mailto",
             category = "HELP > About Solus",
             targetSubMenu = SettingsSubMenu.ABOUT
@@ -1166,7 +1167,7 @@ object SettingsSearchIndex {
      * - Keywords contain partial token (+40 per token)
      * - Subtitle contains query (+50)
      * - Subtitle contains token (+20 per token)
-     * - Category contains token (+15 per token)
+     * - Exact category token match (+120 per token)
      *
      * @param query The raw user search string.
      * @return List of matching [SearchableSetting]s sorted by relevance (highest score first).
@@ -1178,15 +1179,20 @@ object SettingsSearchIndex {
         val tokens = trimmed.split(querySeparatorRegex).filter { it.isNotBlank() }.distinct()
         if (tokens.isEmpty()) return emptyList()
         val normalizedQueryPhrase = tokens.joinToString(" ")
+        // Keep the established English ranking unchanged; use translated labels only for Persian queries.
+        val isPersianQuery = Regex("[\\u0600-\\u06FF]").containsMatchIn(trimmed)
 
         val allItems = getAllSettings()
         val scoredResults = mutableListOf<Pair<SearchableSetting, Int>>()
 
         for (item in allItems) {
-            val titleLower = item.title.lowercase()
-            val subtitleLower = item.subtitle.lowercase()
-            val keywordsLower = item.keywords.lowercase()
-            val categoryLower = item.category.lowercase()
+            val titlePersian = PersianUiText.translate(item.title, "fa")
+            val subtitlePersian = PersianUiText.translate(item.subtitle, "fa")
+            val categoryPersian = PersianUiText.translate(item.category, "fa")
+            val titleLower = (if (isPersianQuery) titlePersian else item.title).lowercase()
+            val subtitleLower = (if (isPersianQuery) subtitlePersian else item.subtitle).lowercase()
+            val keywordsLower = (if (isPersianQuery) item.keywords + " " + titlePersian + " " + subtitlePersian else item.keywords).lowercase()
+            val categoryLower = (if (isPersianQuery) categoryPersian else item.category).lowercase()
 
             val titleWords = titleLower.split(wordBoundaryRegex).filter { it.isNotBlank() }
             val subtitleWords = subtitleLower.split(wordBoundaryRegex).filter { it.isNotBlank() }
@@ -1242,7 +1248,7 @@ object SettingsSearchIndex {
 
                 // Category relevance (word > substring)
                 when {
-                    categoryWords.any { it == token } -> score += 30
+                    categoryWords.any { it == token } -> score += 120
                     categoryLower.contains(token) || categoryNorm.contains(token) -> score += 10
                 }
             }
