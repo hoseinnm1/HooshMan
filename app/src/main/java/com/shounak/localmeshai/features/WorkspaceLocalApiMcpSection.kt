@@ -286,7 +286,7 @@ fun WorkspaceMcpClientSection(hazeState: HazeState) {
             },
             modifier = Modifier.fillMaxWidth(),
             singleLine = true,
-            label = { Text("Endpoint URL (http:// or https://)") }
+            label = { Text("Endpoint URL (HTTPS; HTTP only for localhost)") }
         )
         OutlinedTextField(
             value = bearerDraft,
