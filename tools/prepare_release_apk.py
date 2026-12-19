@@ -21,7 +21,7 @@ def prepare(artifact_dir, output_dir, kind, tag, run_id, build_tools=None):
         raise ValueError("Artifact must contain exactly one APK within its directory")
     source = apks[0]
     output_dir = Path(output_dir)
-    output = output_dir / f"Solus-{tag}-{kind}-{run_id}.apk"
+    output = output_dir / f"HooshMan-{tag}-{kind}-{run_id}.apk"
     checksum = output.with_suffix(".apk.sha256")
     if output.exists() or output.is_symlink() or checksum.exists() or checksum.is_symlink():
         raise ValueError("Output already exists; refusing to overwrite it")
@@ -31,7 +31,7 @@ def prepare(artifact_dir, output_dir, kind, tag, run_id, build_tools=None):
             shutil.copyfile(source, output)
         else:
             if not source.name.endswith("-unsigned.apk"):
-                raise ValueError("Expected the unsigned release APK from solus-release-apk")
+                raise ValueError("Expected the unsigned release APK from hooshman-release-apk")
             required = ("ANDROID_KEYSTORE_BASE64", "ANDROID_KEYSTORE_PASSWORD", "ANDROID_KEY_ALIAS", "ANDROID_KEY_PASSWORD", "ANDROID_SIGNING_CERT_SHA256")
             missing = [key for key in required if not os.environ.get(key)]
             if missing:
@@ -46,7 +46,7 @@ def prepare(artifact_dir, output_dir, kind, tag, run_id, build_tools=None):
             if build_tools is None or not all((tools / name).is_file() for name in ("zipalign", "apksigner")):
                 raise ValueError("Android build tools containing zipalign and apksigner are required")
             # Only temporary runner storage holds the private key; no Gradle properties or repository secrets files.
-            with tempfile.TemporaryDirectory(prefix="solus-sign-", dir=os.environ.get("RUNNER_TEMP")) as directory:
+            with tempfile.TemporaryDirectory(prefix="hooshman-sign-", dir=os.environ.get("RUNNER_TEMP")) as directory:
                 key = Path(directory) / "release.jks"
                 key.write_bytes(key_bytes)
                 key.chmod(0o600)
