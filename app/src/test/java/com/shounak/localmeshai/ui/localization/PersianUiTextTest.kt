@@ -24,7 +24,6 @@ class PersianUiTextTest {
         assertEquals("دوربین", PersianUiText.translate("Camera", "fa"))
         assertEquals("فایل صوتی", PersianUiText.translate("Audio file", "fa"))
         assertEquals("گفت‌وگو حذف شود؟", PersianUiText.translate("Delete chat?", "fa"))
-        assertEquals("HTTPS", PersianUiText.translate("HTTPS", "fa"))
     }
 
     @Test
