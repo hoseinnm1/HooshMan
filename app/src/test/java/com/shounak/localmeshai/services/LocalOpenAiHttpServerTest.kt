@@ -110,6 +110,12 @@ class LocalOpenAiHttpServerTest {
     }
 
     @Test
+    fun blankExpectedTokenNeverAuthorizesRequests() {
+        assertTrue(!LocalOpenAiHttpServer.isAuthorized(null, ""))
+        assertTrue(!LocalOpenAiHttpServer.isAuthorized("Bearer anything", ""))
+    }
+
+    @Test
     fun authAndModelsEndpointEnforcesBearerToken() {
         val (port, _) = startFakeServer("test-token-123")
 
