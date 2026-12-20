@@ -229,7 +229,7 @@ class LocalOpenAiServerService : Service() {
             "Local OpenAI API Server",
             NotificationManager.IMPORTANCE_LOW
         ).apply {
-            description = "Status and quick stop control for Solus local API endpoint"
+            description = "Status and quick stop control for HooshMan local API endpoint"
         }
         manager.createNotificationChannel(channel)
     }
@@ -256,7 +256,7 @@ class LocalOpenAiServerService : Service() {
         val scopeLabel = if (lanEnabled) "LAN 0.0.0.0:$port (Bearer Auth)" else "$bindHost:$port (Localhost)"
         return NotificationCompat.Builder(this, CHANNEL_ID)
             .setSmallIcon(R.mipmap.ic_launcher)
-            .setContentTitle("Solus Local API Active")
+            .setContentTitle("HooshMan Local API Active")
             .setContentText("Listening on http://$scopeLabel/v1")
             .setOngoing(true)
             .setOnlyAlertOnce(true)
