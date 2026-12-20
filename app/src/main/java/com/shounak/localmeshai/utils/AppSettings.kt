@@ -65,7 +65,8 @@ data class AppSettingsData(
 
 class AppSettings internal constructor(
     private val prefs: SharedPreferences,
-    private val tokenStore: HuggingFaceTokenStore = HuggingFaceTokenStore(prefs)
+    private val tokenStore: HuggingFaceTokenStore = HuggingFaceTokenStore(prefs),
+    private val secretStore: EncryptedSettingsSecretStore = EncryptedSettingsSecretStore(prefs)
 ) {
     constructor(context: Context) : this(context.applicationContext.getSharedPreferences("app_settings", Context.MODE_PRIVATE))
 
@@ -108,8 +109,8 @@ class AppSettings internal constructor(
             selectedPersonaId = prefs.getString(KEY_SELECTED_PERSONA, "default") ?: "default",
             enableWebSearch = prefs.getBoolean(KEY_ENABLE_WEB_SEARCH, false),
             webSearchProvider = prefs.getString(KEY_WEB_SEARCH_PROVIDER, "DuckDuckGo") ?: "DuckDuckGo",
-            braveApiKey = prefs.getString(KEY_BRAVE_API_KEY, "") ?: "",
-            tavilyApiKey = prefs.getString(KEY_TAVILY_API_KEY, "") ?: "",
+            braveApiKey = secretStore.read(KEY_BRAVE_API_KEY).orEmpty(),
+            tavilyApiKey = secretStore.read(KEY_TAVILY_API_KEY).orEmpty(),
             defaultTemperature = prefs.getFloat(KEY_DEFAULT_TEMPERATURE, 0.7f),
             defaultTopP = prefs.getFloat(KEY_DEFAULT_TOP_P, 0.90f),
             defaultTopK = prefs.getInt(KEY_DEFAULT_TOP_K, 40),
@@ -129,13 +130,15 @@ class AppSettings internal constructor(
                 com.shounak.localmeshai.models.state.MIN_LOCAL_API_PORT,
                 com.shounak.localmeshai.models.state.MAX_LOCAL_API_PORT
             ),
-            localApiBearerToken = (prefs.getString(KEY_LOCAL_API_BEARER_TOKEN, "") ?: "").ifBlank {
-                com.shounak.localmeshai.models.state.LocalApiTokenGenerator.generateBearerToken().also { generated ->
-                    prefs.edit().putString(KEY_LOCAL_API_BEARER_TOKEN, generated).apply()
+            localApiBearerToken = secretStore.read(KEY_LOCAL_API_BEARER_TOKEN)?.let { stored ->
+                stored.ifBlank {
+                    com.shounak.localmeshai.models.state.LocalApiTokenGenerator.generateBearerToken().also { generated ->
+                        secretStore.writeAll(mapOf(KEY_LOCAL_API_BEARER_TOKEN to generated))
+                    }
                 }
-            },
+            }.orEmpty(),
             mcpEnabled = prefs.getBoolean(KEY_MCP_ENABLED, false),
-            mcpEndpointsJson = prefs.getString(KEY_MCP_ENDPOINTS_JSON, "[]")?.takeIf {
+            mcpEndpointsJson = secretStore.read(KEY_MCP_ENDPOINTS_JSON)?.takeIf {
                 runCatching { com.shounak.localmeshai.models.state.McpConfigCodec.decode(it) }.isSuccess
             } ?: "[]",
             approvedMcpTools = prefs.getStringSet(KEY_APPROVED_MCP_TOOLS, emptySet())?.toSet().orEmpty()
@@ -151,16 +154,22 @@ class AppSettings internal constructor(
                     com.shounak.localmeshai.models.state.MIN_LOCAL_API_PORT,
                     com.shounak.localmeshai.models.state.MAX_LOCAL_API_PORT
                 ),
-                localApiBearerToken = it.localApiBearerToken.trim().ifBlank {
-                    com.shounak.localmeshai.models.state.LocalApiTokenGenerator.generateBearerToken()
-                },
+                localApiBearerToken = it.localApiBearerToken.trim(),
                 approvedMcpTools = it.approvedMcpTools.toSet()
             )
         }
         require(updated.enabledToolSkills.size <= 64 && updated.enabledToolSkills.all { it.matches(Regex("[a-z][a-z0-9_]{0,63}")) }) { "Invalid skill IDs" }
         com.shounak.localmeshai.ai.tools.CustomSkillCodec.decode(updated.customToolSkills)
         com.shounak.localmeshai.models.state.McpConfigCodec.decode(updated.mcpEndpointsJson)
-        if (updated.huggingFaceToken != _settings.value.huggingFaceToken) tokenStore.write(updated.huggingFaceToken)
+        val previous = _settings.value
+        if (updated.huggingFaceToken != previous.huggingFaceToken) tokenStore.write(updated.huggingFaceToken)
+        val changedSecrets = buildMap {
+            if (updated.braveApiKey != previous.braveApiKey) put(KEY_BRAVE_API_KEY, updated.braveApiKey)
+            if (updated.tavilyApiKey != previous.tavilyApiKey) put(KEY_TAVILY_API_KEY, updated.tavilyApiKey)
+            if (updated.localApiBearerToken != previous.localApiBearerToken) put(KEY_LOCAL_API_BEARER_TOKEN, updated.localApiBearerToken)
+            if (updated.mcpEndpointsJson != previous.mcpEndpointsJson) put(KEY_MCP_ENDPOINTS_JSON, updated.mcpEndpointsJson)
+        }
+        secretStore.writeAll(changedSecrets)
         prefs.edit()
             .putBoolean(KEY_DARK_MODE, updated.enableDarkMode)
             .putBoolean(KEY_DYNAMIC_THEMES, updated.enableDynamicThemes)
@@ -189,8 +198,6 @@ class AppSettings internal constructor(
             .putString(KEY_SELECTED_PERSONA, updated.selectedPersonaId)
             .putBoolean(KEY_ENABLE_WEB_SEARCH, updated.enableWebSearch)
             .putString(KEY_WEB_SEARCH_PROVIDER, updated.webSearchProvider)
-            .putString(KEY_BRAVE_API_KEY, updated.braveApiKey)
-            .putString(KEY_TAVILY_API_KEY, updated.tavilyApiKey)
             .putFloat(KEY_DEFAULT_TEMPERATURE, updated.defaultTemperature)
             .putFloat(KEY_DEFAULT_TOP_P, updated.defaultTopP)
             .putInt(KEY_DEFAULT_TOP_K, updated.defaultTopK)
@@ -204,9 +211,7 @@ class AppSettings internal constructor(
             .putBoolean(KEY_LOCAL_API_ENABLED, updated.localApiEnabled)
             .putBoolean(KEY_LOCAL_API_ALLOW_LAN, updated.localApiAllowLan)
             .putInt(KEY_LOCAL_API_PORT, updated.localApiPort)
-            .putString(KEY_LOCAL_API_BEARER_TOKEN, updated.localApiBearerToken)
             .putBoolean(KEY_MCP_ENABLED, updated.mcpEnabled)
-            .putString(KEY_MCP_ENDPOINTS_JSON, updated.mcpEndpointsJson)
             .putStringSet(KEY_APPROVED_MCP_TOOLS, updated.approvedMcpTools.toSet())
             .apply()
         _settings.value = updated
