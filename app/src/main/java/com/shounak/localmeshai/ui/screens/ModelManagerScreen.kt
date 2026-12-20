@@ -431,7 +431,6 @@ fun ModelManagerScreen(
     // Keep only the chosen one/two assistant catalog entries visible by default.
     // Previously downloaded/imported models remain visible so users can safely remove or export them.
     // Specialized vision/audio/image models are handled in their own sections.
-    // inside their respective type/catalog sections below.
     val downloadedModels = orderDownloadedModels(generalCatalogModels.filter { it.isPinnedDownloadCard() }, modelUsedAt)
 
     val imageGenerationModels = generalCatalogModels.filter {
@@ -463,7 +462,7 @@ fun ModelManagerScreen(
     }
 
     val recommendedModels = (readyTextModels.filter { it.id in assistantModelIds } + readyVisionModels)
-        .filter { it.isRecommended || it.type == ModelType.Vision && it.isRecommended }
+        .filter { it.isRecommended }
         .sortedWith(
             compareBy<ModelInfo> { model ->
                 if (model.id == "gemma4_e2b_litertlm" || model.name.contains("Gemma 4 E2B", ignoreCase = true)) 0 else 1
