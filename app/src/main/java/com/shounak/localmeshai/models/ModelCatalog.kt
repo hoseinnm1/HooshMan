@@ -664,7 +664,7 @@ object ModelCatalog {
             deviceTarget = "6 GB+ RAM; at least 1.8 GB free RAM recommended",
             url = hf("MohammadBeigi/Qwen3.5-0.8B-Persian-Agent-GGUF", "Qwen3.5-0.8B-Persian-Agent-Q4_K_M.gguf", revision = "ba16093dcc2fda1f9e47dd23b5bca0787b646e3f"),
             modelPageUrl = "https://huggingface.co/MohammadBeigi/Qwen3.5-0.8B-Persian-Agent-GGUF",
-            isRecommended = false,
+            isRecommended = true,
             contextWindowTokens = 4096,
             sha256 = "da5b39e0e2dc50306f71dcefebaac3a80fe4b731891de963018a9fef888a11a8",
             expectedFileSizeBytes = 533_000_000L
