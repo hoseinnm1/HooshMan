@@ -1096,6 +1096,10 @@ class LlamaCppEngine @VisibleForTesting internal constructor(
         }
 
         // Step 2: Native model load outside lifecycleLock so inference/UI is not blocked
+        val nativeLoadStarted = Qwen35PerformanceDiagnostics.begin(
+            context, "native_model_load",
+            "backend=${backend.displayName} threads=$threads prefillThreads=$prefillThreads context=$contextWindow"
+        )
         var handle = 0L
         var initError: Throwable? = null
         try {
@@ -1138,6 +1142,11 @@ class LlamaCppEngine @VisibleForTesting internal constructor(
         } catch (t: Throwable) {
             initError = t
         }
+
+        Qwen35PerformanceDiagnostics.end(
+            context, "native_model_load", nativeLoadStarted,
+            "backend=${backend.displayName} handleValid=${handle != 0L} error=${initError?.javaClass?.simpleName ?: "none"}"
+        )
 
         // Step 3: Read metadata and construct configuration before publishing
         var metadataError: Throwable? = null
@@ -1347,6 +1356,10 @@ class LlamaCppEngine @VisibleForTesting internal constructor(
                 check(nativeBridge === DefaultLlamaNativeBridge && nativeSupportsTools(leaseHandle)) { "Template does not support tools" }
                 nativeSetToolRequest(leaseHandle, toolRequestJson)
             }
+            val nativeGenerationStarted = Qwen35PerformanceDiagnostics.begin(
+                context, "native_generation",
+                "backend=${_activeBackend.displayName} maxTokens=${samplingParams.maxTokens} promptChars=${prompt.length} threadCountAtEntry"
+            )
             val res = NativeBreadcrumbStore.withBreadcrumb(
                 context = context,
                 lastAction = when {
@@ -1381,6 +1394,10 @@ class LlamaCppEngine @VisibleForTesting internal constructor(
                     callback = callback
                 )
             }
+            Qwen35PerformanceDiagnostics.end(
+                context, "native_generation", nativeGenerationStarted,
+                "result=$res error=${generationError?.javaClass?.simpleName ?: "none"}"
+            )
             if (res < 0 || generationError != null) {
                 val failureCatName = nativeBridge.getLastFailureCategory()
                 val category = LlamaFailureCategory.fromName(failureCatName)
