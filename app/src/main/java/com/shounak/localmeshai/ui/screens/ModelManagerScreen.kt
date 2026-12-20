@@ -423,8 +423,14 @@ fun ModelManagerScreen(
             com.shounak.localmeshai.ai.image.StableDiffusionCatalog.isSdGgufEntry(model)
     }
     val generalCatalogModels = filteredModels
+    val assistantModelIds = setOf(
+        "qwen35_multilingual_2b_q4_gguf",
+        "qwen35_persian_agent_q4_gguf"
+    )
 
-    // Active downloads and local files are pinned to the top, while still remaining listed
+    // Keep only the chosen one/two assistant catalog entries visible by default.
+    // Previously downloaded/imported models remain visible so users can safely remove or export them.
+    // Specialized vision/audio/image models are handled in their own sections.
     // inside their respective type/catalog sections below.
     val downloadedModels = orderDownloadedModels(generalCatalogModels.filter { it.isPinnedDownloadCard() }, modelUsedAt)
 
@@ -436,7 +442,8 @@ fun ModelManagerScreen(
             !it.requiresHuggingFaceToken
     }
     val textModels = generalCatalogModels.filter {
-        !isImageGenCatalogEntry(it) && it.type == ModelType.Text
+        !isImageGenCatalogEntry(it) && it.type == ModelType.Text &&
+            (it.id in assistantModelIds || it.isCustom || it.isPinnedDownloadCard())
     }
     val visionModels = generalCatalogModels.filter {
         !isImageGenCatalogEntry(it) && it.type == ModelType.Vision
@@ -455,10 +462,6 @@ fun ModelManagerScreen(
             !it.requiresHuggingFaceToken
     }
 
-    val assistantModelIds = setOf(
-        "qwen35_multilingual_2b_q4_gguf",
-        "qwen35_persian_agent_q4_gguf"
-    )
     val recommendedModels = (readyTextModels.filter { it.id in assistantModelIds } + readyVisionModels)
         .filter { it.isRecommended || it.type == ModelType.Vision && it.isRecommended }
         .sortedWith(
