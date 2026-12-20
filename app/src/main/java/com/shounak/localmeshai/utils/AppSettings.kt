@@ -132,9 +132,10 @@ class AppSettings internal constructor(
             ),
             localApiBearerToken = secretStore.read(KEY_LOCAL_API_BEARER_TOKEN)?.let { stored ->
                 stored.ifBlank {
-                    com.shounak.localmeshai.models.state.LocalApiTokenGenerator.generateBearerToken().also { generated ->
+                    val generated = com.shounak.localmeshai.models.state.LocalApiTokenGenerator.generateBearerToken()
+                    runCatching {
                         secretStore.writeAll(mapOf(KEY_LOCAL_API_BEARER_TOKEN to generated))
-                    }
+                    }.fold(onSuccess = { generated }, onFailure = { "" })
                 }
             }.orEmpty(),
             mcpEnabled = prefs.getBoolean(KEY_MCP_ENABLED, false),
