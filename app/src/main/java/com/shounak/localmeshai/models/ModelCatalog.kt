@@ -634,7 +634,24 @@ object ModelCatalog {
             supportsAudioInput = true,
             contextWindowTokens = 32768
         ),
-        // Persian-first Qwen3.5 variants. Keep legacy models available; recommend by device headroom.
+        // Primary multilingual assistant: official Qwen3.5-2B GGUF, pinned to an immutable HF revision.
+        ModelInfo(
+            id = "qwen35_multilingual_2b_q4_gguf",
+            name = "Qwen3.5 2B Multilingual (GGUF Q4_K_M)",
+            size = "1.31 GB",
+            status = ModelStatus.NotDownloaded,
+            type = ModelType.Text,
+            fileName = "Qwen3.5-2B-Q4_K_M.gguf",
+            description = "Primary multilingual offline assistant for Persian, Arabic, English and many other languages. Native Qwen3.5 chat template and tool calling; CPU-first on mobile.",
+            backend = "llama.cpp GGUF (Qwen3.5 qwen35)",
+            deviceTarget = "8 GB+ RAM; at least 2.5 GB free RAM and 1.6 GB free storage recommended",
+            url = hf("SoAIHQ/Qwen3.5-2B-GGUF", "Qwen3.5-2B-Q4_K_M.gguf", revision = "377fa65bb36aa83414de1ab3b40f6f15b0324cdc"),
+            modelPageUrl = "https://huggingface.co/SoAIHQ/Qwen3.5-2B-GGUF",
+            isRecommended = true,
+            contextWindowTokens = 8192,
+            sha256 = "a8b50de00b780c0f3c16f07cb041a1ecd678b6e22fd8cde91e57fe4b5031523b"
+        ),
+        // Persian fallback retained only for devices that cannot safely load the 2B primary.
         ModelInfo(
             id = "qwen35_persian_agent_q4_gguf",
             name = "Qwen3.5 0.8B Persian Agent (GGUF Q4_K_M)",
