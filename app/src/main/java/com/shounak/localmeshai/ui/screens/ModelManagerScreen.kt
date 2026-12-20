@@ -455,8 +455,12 @@ fun ModelManagerScreen(
             !it.requiresHuggingFaceToken
     }
 
-    val recommendedModels = (readyTextModels + readyVisionModels)
-        .filter { it.isRecommended }
+    val assistantModelIds = setOf(
+        "qwen35_multilingual_2b_q4_gguf",
+        "qwen35_persian_agent_q4_gguf"
+    )
+    val recommendedModels = (readyTextModels.filter { it.id in assistantModelIds } + readyVisionModels)
+        .filter { it.isRecommended || it.type == ModelType.Vision && it.isRecommended }
         .sortedWith(
             compareBy<ModelInfo> { model ->
                 if (model.id == "gemma4_e2b_litertlm" || model.name.contains("Gemma 4 E2B", ignoreCase = true)) 0 else 1
