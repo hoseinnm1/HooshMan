@@ -49,9 +49,9 @@ internal object Qwen35PerformanceDiagnostics {
             val t = Thread.currentThread()
             val duration = durationMs?.let { String.format(Locale.US, "%.3f", it) } ?: "-"
             val safeDetail = detail.replace(Regex("\\s+"), "_").take(240)
-            val line = "elapsedNs=${SystemClock.elapsedRealtimeNanos()} phase=$phase durationMs=$duration thread=${t.name} threadId=${t.id} isMain=${t.name == "main"} pid=${Process.myPid()} nativeThreads=$threads availRamMb=${mem.availMem / 1_048_576L} lowRam=${mem.lowMemory} javaHeapMb=${Runtime.getRuntime().totalMemory() / 1_048_576L} javaFreeMb=${Runtime.getRuntime().freeMemory() / 1_048_576L} nativePssMb=${pss.totalPss / 1024} cpuTicks=${cpu.replace(' ', '_')} detail=$safeDetail\n"
+            val line = "elapsedNs=${SystemClock.elapsedRealtimeNanos()} phase=$phase durationMs=$duration thread=${t.name} threadId=${t.id} isMain=${t.name == "main"} pid=${Process.myPid()} nativeThreads=$threads availRamMb=${mem.availMem / 1_048_576L} lowRam=${mem.lowMemory} javaHeapMb=${Runtime.getRuntime().totalMemory() / 1_048_576L} javaFreeMb=${Runtime.getRuntime().freeMemory() / 1_048_576L} totalPssMb=${pss.totalPss / 1024} cpuTicks=${cpu.replace(' ', '_')} detail=$safeDetail\n"
             synchronized(lock) {
-                val dir = File(app.filesDir, "diagnostics")
+                val dir = app.getExternalFilesDir("diagnostics") ?: File(app.filesDir, "diagnostics")
                 if (!dir.exists()) dir.mkdirs()
                 File(dir, FILE_NAME).appendText(line)
             }
