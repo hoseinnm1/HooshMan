@@ -1290,10 +1290,15 @@ class LlamaCppEngine @VisibleForTesting internal constructor(
 
         var generationError: String? = null
         var wasStopped = false
+        var firstTokenAtNanos = 0L
+        var lastNativeMetrics: LlamaGenerationMetrics? = null
 
         val callback = object : LlamaTokenCallback {
             override fun onFirstToken() {
-                if (!wasStopped && activeGenerationId == genId) onFirstToken?.invoke()
+                if (!wasStopped && activeGenerationId == genId) {
+                    if (firstTokenAtNanos == 0L) firstTokenAtNanos = android.os.SystemClock.elapsedRealtimeNanos()
+                    onFirstToken?.invoke()
+                }
             }
             override fun onToken(token: String) {
                 if (token.isNotEmpty() && !wasStopped && activeGenerationId == genId) onToken(token)
@@ -1316,7 +1321,9 @@ class LlamaCppEngine @VisibleForTesting internal constructor(
             }
             override fun onMetrics(prefillDurationMs: Long, decodeDurationMs: Long, tokenCount: Int) {
                 if (activeGenerationId == genId) {
-                    onMetrics?.invoke(LlamaGenerationMetrics(prefillDurationMs, decodeDurationMs, tokenCount))
+                    val metrics = LlamaGenerationMetrics(prefillDurationMs, decodeDurationMs, tokenCount)
+                    lastNativeMetrics = metrics
+                    onMetrics?.invoke(metrics)
                 }
             }
             override fun onMetrics(
@@ -1328,16 +1335,16 @@ class LlamaCppEngine @VisibleForTesting internal constructor(
                 evaluatedPromptTokens: Int
             ) {
                 if (activeGenerationId == genId) {
-                    onMetrics?.invoke(
-                        LlamaGenerationMetrics(
-                            prefillDurationMs = prefillDurationMs,
-                            decodeDurationMs = decodeDurationMs,
-                            tokenCount = tokenCount,
-                            promptTokens = promptTokens,
-                            reusedPromptTokens = reusedPromptTokens,
-                            evaluatedPromptTokens = evaluatedPromptTokens
-                        )
+                    val metrics = LlamaGenerationMetrics(
+                        prefillDurationMs = prefillDurationMs,
+                        decodeDurationMs = decodeDurationMs,
+                        tokenCount = tokenCount,
+                        promptTokens = promptTokens,
+                        reusedPromptTokens = reusedPromptTokens,
+                        evaluatedPromptTokens = evaluatedPromptTokens
                     )
+                    lastNativeMetrics = metrics
+                    onMetrics?.invoke(metrics)
                 }
             }
         }
@@ -1398,6 +1405,12 @@ class LlamaCppEngine @VisibleForTesting internal constructor(
                 context, "native_generation", nativeGenerationStarted,
                 "result=$res error=${generationError?.javaClass?.simpleName ?: "none"}"
             )
+            lastNativeMetrics?.let { metrics ->
+                Qwen35PerformanceDiagnostics.mark(
+                    context, "native_prefill_decode_metrics",
+                    "prefillMs=${metrics.prefillDurationMs} decodeMs=${metrics.decodeDurationMs} tokens=${metrics.tokenCount} promptTokens=${metrics.promptTokens} reusedPromptTokens=${metrics.reusedPromptTokens} evaluatedPromptTokens=${metrics.evaluatedPromptTokens} firstTokenAtNs=$firstTokenAtNanos"
+                )
+            }
             if (res < 0 || generationError != null) {
                 val failureCatName = nativeBridge.getLastFailureCategory()
                 val category = LlamaFailureCategory.fromName(failureCatName)
