@@ -91,7 +91,7 @@ jobs:
           name: hooshman-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 90
 
       - name: Build release APK
         run: ./gradlew assembleRelease
@@ -118,7 +118,7 @@ jobs:
           name: hooshman-play-release-apk
           path: app/build/outputs/apk/playRelease/*.apk
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 90
 
       - name: Verify release APK size and structure
         run: |
@@ -138,7 +138,7 @@ jobs:
           name: hooshman-release-apk
           path: ${{ env.RELEASE_APK }}
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 90
 
       - name: Upload APK size report
         if: ${{ !cancelled() }}
@@ -147,7 +147,7 @@ jobs:
           name: hooshman-apk-size-report
           path: build/reports/apk-size/release-size-report.json
           if-no-files-found: warn
-          retention-days: 14
+          retention-days: 90
 
       - name: Upload R8 mapping
         if: ${{ !cancelled() }}
@@ -156,7 +156,7 @@ jobs:
           name: hooshman-release-r8-mapping
           path: app/build/outputs/mapping/release/
           if-no-files-found: warn
-          retention-days: 14
+          retention-days: 90
 
       - name: Upload native debug symbols
         if: ${{ !cancelled() }}
@@ -165,4 +165,4 @@ jobs:
           name: hooshman-release-native-symbols
           path: app/build/outputs/native-debug-symbols/release/
           if-no-files-found: warn
-          retention-days: 14
+          retention-days: 90
