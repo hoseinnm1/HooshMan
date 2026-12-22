@@ -64,7 +64,7 @@ fun SpecializedModelsMenuCard(
     val voiceRevision by com.shounak.localmeshai.ai.voice.VoiceModelCatalog.revision.collectAsState()
     val isVoiceSttDownloaded = remember(voiceRevision) {
         com.shounak.localmeshai.ai.voice.VoiceModelCatalog.isInstalled(context, com.shounak.localmeshai.ai.voice.VoiceModelCatalog.SILERO_VAD) &&
-            com.shounak.localmeshai.ai.voice.VoiceModelCatalog.isInstalled(context, com.shounak.localmeshai.ai.voice.VoiceModelCatalog.WHISPER_TINY_EN)
+            com.shounak.localmeshai.ai.voice.VoiceModelCatalog.isInstalled(context, com.shounak.localmeshai.ai.voice.VoiceModelCatalog.WHISPER_TINY_MULTI)
     }
 
     val ragManager = remember { RagManager.getInstance(context) }
