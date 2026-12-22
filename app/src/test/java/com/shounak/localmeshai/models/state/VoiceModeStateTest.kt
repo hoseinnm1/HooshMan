@@ -36,7 +36,7 @@ class VoiceModeStateTest {
     @Test
     fun `voice catalog specs carry pinned SHA-256 hashes`() {
         assertTrue(VoiceModelCatalog.SILERO_VAD.artifacts.all { it.expectedSha256.length == 64 && it.expectedSizeBytes > 0 })
-        assertTrue(VoiceModelCatalog.WHISPER_TINY_EN.artifacts.all { it.expectedSha256.length == 64 && it.expectedSizeBytes > 0 })
+        assertTrue(VoiceModelCatalog.WHISPER_TINY_MULTI.artifacts.all { it.expectedSha256.length == 64 && it.expectedSizeBytes > 0 })
     }
 
     @Test
