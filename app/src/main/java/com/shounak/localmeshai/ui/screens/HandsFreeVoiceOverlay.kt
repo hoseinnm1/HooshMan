@@ -272,7 +272,7 @@ fun HandsFreeVoiceOverlay(
                             verticalArrangement = Arrangement.spacedBy(6.dp)
                         ) {
                             VoiceReadinessRow("Silero VAD ONNX (~2.3 MB)", state.readiness.hasSileroVad)
-                            VoiceReadinessRow("Whisper Tiny EN INT8 (~43 MB)", state.readiness.hasWhisperStt)
+                            VoiceReadinessRow("Whisper Tiny چندزبانه (حدود ۴۳ MB)", state.readiness.hasWhisperStt)
                             VoiceReadinessRow("TinyVoca Neural TTS (~21.4 MB)", state.readiness.hasTinyVoca)
                         }
 
