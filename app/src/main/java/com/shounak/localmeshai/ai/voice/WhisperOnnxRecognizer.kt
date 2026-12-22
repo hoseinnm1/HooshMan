@@ -76,7 +76,7 @@ internal object WhisperGreedyDecoder {
 }
 
 /**
- * 100% offline quantized Whisper ONNX speech recognizer (`Xenova/whisper-tiny.en`).
+ * 100% offline quantized Whisper ONNX speech recognizer (`Xenova/whisper-tiny (multilingual; Persian supported)`).
  * Reuses Solus's native Rust [CandleBridge] for mel spectrograms & tokenizer decode, and
  * dynamically adapts to merged KV-cache ONNX decoders (`decoder_model_merged_quantized.onnx`).
  */
