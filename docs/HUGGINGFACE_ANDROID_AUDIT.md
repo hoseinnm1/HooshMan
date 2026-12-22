@@ -90,3 +90,38 @@ HooshMan currently has local inference backends, a local API server and MCP conn
 ## Persian UI status
 
 The Settings, Chat and Model Manager Compose screens still contain many hard-coded English labels. The current version is not fully Persianized. A central Persian UI translation layer and screen-by-screen verification remain release blockers.
+
+
+## Candidate review update — 2026-12-22
+
+This section records a fresh review of the seven requested model candidates. Public model-card claims are not treated as device benchmarks. No candidate is added to the downloadable catalog until the exact artifact, adapter, attribution, and runtime tests are complete.
+
+| Candidate | License / artifact | Quality and task fit | Android / RAM assessment | Decision for version 17 |
+|---|---|---|---|---|
+| Qwen3.5 Persian Agent (GGUF) | Apache-2.0; Q4_K_M 533 MB, Q5_K_M 578 MB, Q8_0 812 MB; pinned GGUF revision `ba16093dcc2fda1f9e47dd23b5bca0787b646e3f`. | Persian-first chat and lightweight tool use; model card reports training context 1,536 tokens and warns about factual errors and weaker Persian tool calling. | GGUF/llama.cpp is the matching runtime. The phone's Snapdragon 8 Gen 1 / ARM64 and roughly 4.0 GiB available RAM at the latest audit make Q4 a reasonable *test candidate*, not a proven safe load. | Already catalogued in v17 with fixed revision and SHA-256. Keep Q4 as fallback; do not claim runtime success until on-device hash, load, Persian, latency, thermal and tool-call tests pass. |
+| Whisper Persian Q4 | The closest identified candidate is `givia/whisper-large-v3-turbo-persian-gguf`, CC-BY-4.0; its card lists quantized GGUF artifacts including Q4_K_M (about 536 MB). | Persian ASR specialist; published evaluation is dataset-specific and not directly comparable to current Whisper Tiny EN. | The published GGUF is for `transcribe.cpp`, not the app's existing Whisper ONNX path or the llama.cpp text engine. Android ARM64 integration and peak RAM/latency are unproven. | Do not add to catalog yet. Require a compatible Android transcribe runtime, exact file hash, attribution, and device benchmarks. |
+| tiny-ava v2 | CC-BY-4.0; 8.2M parameters; 34.4 MB ONNX. | Persian/English offline TTS with three voices; upstream reports CPU real-time factors, which must be independently measured on Android. | ONNX Runtime Android is present in the app, but current TinyVoca code does not establish tensor/API compatibility. It also needs the matching phoneme frontend and audio playback adapter. | Strong optional TTS candidate, but no catalog entry until tensor contract, voice IDs, phoneme mapping, sample rate, playback, pronunciation and attribution tests are implemented. Preserve current TTS fallback. |
+| Persian G2P Tiny | MIT; 8.26M parameters; upstream describes a 16 MB model. | Persian grapheme-to-phoneme frontend with ezafe/homograph support; companion ONNX encoder/decoder artifacts are documented in the tiny-ava Android project. | Small enough for phone use in principle; the exact ONNX files, token/phoneme map and output contract must be pinned and validated against the selected tiny-ava release. | Do not add as a standalone model yet. Integrate only as a version-matched dependency of a tested TTS adapter, with MIT notices. |
+| SmolVLM2 | Apache-2.0; family includes 256M, 500M and 2.2B checkpoints. | Image/video understanding, not image/video generation. The 2.2B card reports 5.2 GB GPU RAM for video inference and English-focused language support. | Published examples use Transformers/PyTorch; not a ready HooshMan Android runtime package. The larger variant exceeds a safe phone budget; smaller variants still need a supported export, image preprocessor and measured peak RAM. | Exclude from v17 catalog. Revisit only with a verified mobile export and an opt-in hardware gate. |
+| ParisaOCR | Apache-2.0; HF recognizer artifact is about 12.3 MB (model card also describes a larger package/pipeline). | Printed Persian/Latin line recognition; full OCR pipeline requires line detection, cropping and reading-order handling. | The documented `parisaocr` workflow is a Python/Kraken/ONNX package, not a drop-in Android SDK. The recognizer alone is not the complete OCR system. | Do not add to v17 catalog. Consider only after the detector and recognizer are independently packaged for Android and tested on Persian scans. |
+| multilingual-embedding-small | Apache-2.0; 141M parameters; repository about 1.43 GB; quantized ONNX artifact reported at 269 MB; 1024-dimensional vectors and 512-token input. | Useful multilingual dense retrieval model; approximately 90 languages. It does not provide BGE-M3 sparse or ColBERT outputs. | ONNX is promising for ARM64 CPU, but tokenizer, pooling, normalization, peak RAM and latency must be measured. Replacing the current embedder would require a new index namespace/rebuild; vector dimensions are not interchangeable. | Keep out of v17 catalog until Android graph validation, Persian retrieval evaluation and index migration/rebuild tests pass. |
+
+### Runtime and release decision
+
+- Only Qwen3.5 Persian Agent is already registered in the v17 catalog among the candidates in this review. This review does not add speculative model entries.
+- The user's phone has downloaded the Q4 Persian GGUF, but the app-side file path, SHA-256, successful model initialization and generated Persian output have not yet been independently verified. Download completion alone is not a runtime test.
+- The last recorded Android CI run for head `8eaf1bea57dca05b7674e16c00179ba2abf92e8f` completed successfully: native C++ tests, Rust/Candle tests, Kotlin unit tests, Android lint, instrumentation-test compilation, debug/release/Play APK builds, Play sideload-permission check and release APK structure/size checks all passed.
+- CI artifacts are explicitly unsigned. No evidence currently establishes certificate fingerprint compatibility with the user's installed Debug build. Do not install or publish based on this CI result.
+- Persian UI coverage remains incomplete: `values-fa/strings.xml` contains only the app name and ten model-import error strings; the Compose translation dictionary is partial and leaves unknown hard-coded text unchanged.
+- The starter recommender is a one-time device-aware recommendation, not per-request model switching. A general, secure, opt-in cloud inference provider is not implemented; the local OpenAI-compatible server and MCP client are not cloud providers.
+- Release remains blocked on full Persian localization, dynamic runtime model selection/recovery, optional HTTPS cloud-provider flow with secure secret storage and explicit disclosure, model runtime tests, device upgrade/data-preservation checks, and signing-certificate compatibility. PR #2 must remain Draft and unmerged.
+
+### Primary model-card references
+
+- Qwen3.5 Persian Agent GGUF: https://huggingface.co/MohammadBeigi/Qwen3.5-0.8B-Persian-Agent-GGUF
+- Persian Whisper GGUF: https://huggingface.co/givia/whisper-large-v3-turbo-persian-gguf
+- tiny-ava v2: https://huggingface.co/mehdi-hf/tiny-ava
+- Persian G2P Tiny: https://huggingface.co/mehdi-hf/persian-g2p-tiny
+- SmolVLM2: https://huggingface.co/HuggingFaceTB/SmolVLM2-2.2B-Instruct
+- ParisaOCR: https://huggingface.co/givia/ParisaOCR
+- multilingual-embedding-small: https://huggingface.co/Horizon-Labs/multilingual-embedding-small
