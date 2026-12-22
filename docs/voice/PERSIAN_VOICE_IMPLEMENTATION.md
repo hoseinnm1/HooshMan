@@ -43,6 +43,6 @@ Status: investigation in progress. This document records verified constraints; i
 
 ## Current status
 
-- Persian ASR change: implemented in PR #4; CI is being rerun after fixing stale model constant references.
+- Persian ASR: multilingual Whisper implementation is in PR #4. CI run #104 passed compilation, unit tests, lint, and APK packaging; this does not establish real-device Persian recognition. A follow-up correction now evaluates no-speech probability from the initial SOT logits, with regression tests.
 - Persian TTS: not implemented or device-tested yet.
 - No PR is merged.
