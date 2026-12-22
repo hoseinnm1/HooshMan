@@ -4,7 +4,7 @@ on:
   push:
     branches: [main, 'release/**', 'voice/**']
   pull_request:
-    branches: [main]
+    branches: [main, 'release/**']
   schedule:
     - cron: '15 2 * * *' # Daily full verification and APK build (UTC)
   workflow_dispatch:
