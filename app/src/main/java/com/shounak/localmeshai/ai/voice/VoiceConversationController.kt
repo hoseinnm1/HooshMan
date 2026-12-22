@@ -397,7 +397,7 @@ class VoiceConversationController(
             try {
                 val missingSpecs = buildList {
                     if (!readiness.hasSileroVad) add(VoiceModelCatalog.SILERO_VAD)
-                    if (!readiness.hasWhisperStt) add(VoiceModelCatalog.WHISPER_TINY_EN)
+                    if (!readiness.hasWhisperStt) add(VoiceModelCatalog.WHISPER_TINY_MULTI)
                 }
                 if (missingSpecs.isNotEmpty()) {
                     val collector = launch {
