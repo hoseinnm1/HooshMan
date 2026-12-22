@@ -44,7 +44,7 @@ fun VoiceModelsCard(
     val downloadStatus by VoiceModelCatalog.downloadStatus.collectAsState()
 
     val hasVad = remember(revision) { VoiceModelCatalog.isInstalled(context, VoiceModelCatalog.SILERO_VAD) }
-    val hasWhisper = remember(revision) { VoiceModelCatalog.isInstalled(context, VoiceModelCatalog.WHISPER_TINY_EN) }
+    val hasWhisper = remember(revision) { VoiceModelCatalog.isInstalled(context, VoiceModelCatalog.WHISPER_TINY_MULTI) }
     val allVoiceSttReady = hasVad && hasWhisper
 
     var showDeleteConfirm by remember { mutableStateOf(false) }
@@ -60,7 +60,7 @@ fun VoiceModelsCard(
             onConfirm = {
                 showDeleteConfirm = false
                 VoiceModelCatalog.delete(context, VoiceModelCatalog.SILERO_VAD)
-                VoiceModelCatalog.delete(context, VoiceModelCatalog.WHISPER_TINY_EN)
+                VoiceModelCatalog.delete(context, VoiceModelCatalog.WHISPER_TINY_MULTI)
             }
         ) {
             Text(
@@ -119,7 +119,7 @@ fun VoiceModelsCard(
                         overflow = TextOverflow.Ellipsis
                     )
                     Text(
-                        text = "DictionLabs/silero-vad-onnx + Xenova/whisper-tiny.en • ~45 MB",
+                        text = "DictionLabs/silero-vad-onnx + Xenova/whisper-tiny (multilingual) • ~43 MB",
                         style = MaterialTheme.typography.labelSmall,
                         color = colors.onSurfaceVariant,
                         maxLines = 2,
@@ -227,7 +227,7 @@ fun VoiceModelsCard(
                                 try {
                                     VoiceModelCatalog.downloadMissingAssets(
                                         context = context,
-                                        specs = listOf(VoiceModelCatalog.SILERO_VAD, VoiceModelCatalog.WHISPER_TINY_EN),
+                                        specs = listOf(VoiceModelCatalog.SILERO_VAD, VoiceModelCatalog.WHISPER_TINY_MULTI),
                                         bearerToken = token
                                     )
                                 } catch (cancelled: kotlinx.coroutines.CancellationException) {
@@ -276,7 +276,7 @@ fun VoiceModelsCard(
 
                 LiquidGlassButton(
                     onClick = {
-                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://huggingface.co/Xenova/whisper-tiny.en"))
+                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://huggingface.co/Xenova/whisper-tiny"))
                         context.startActivity(intent)
                     },
                     hazeState = hazeState,
