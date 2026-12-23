@@ -25,34 +25,20 @@ import kotlin.math.exp
 
 internal object WhisperGreedyDecoder {
     /**
-     * Whisper's no-speech probability is defined on the first decoder logits at SOT,
-     * before language/task/no-timestamps prefix tokens are appended.
-     */
-    fun shouldSkipForNoSpeech(
-        logitsAtSot: FloatArray,
-        noSpeechTokenId: Int,
-        threshold: Double = 0.6
-    ): Boolean {
-        if (noSpeechTokenId !in logitsAtSot.indices || !logitsAtSot[noSpeechTokenId].isFinite()) {
-            return false
-        }
-        val maxLogit = logitsAtSot.filter { it.isFinite() }.maxOrNull() ?: return false
-        val noSpeechExp = exp((logitsAtSot[noSpeechTokenId] - maxLogit).toDouble())
-        var expSum = 0.0
-        for (logit in logitsAtSot) {
-            if (logit.isFinite()) expSum += exp((logit - maxLogit).toDouble())
-        }
-        return expSum > 0.0 && noSpeechExp / expSum > threshold
-    }
-
-    /**
-     * Selects the next greedy BPE token strictly within `0..eosTokenId`.
-     * Whisper control and timestamp tokens are never eligible for text output.
+     * Selects the next greedy BPE token strictly within `0..eosTokenId`. Control tokens strictly
+     * above [eosTokenId] (`<|startoftranscript|>`, `<|translate|>`, `<|transcribe|>`, `<|startoflm|>`,
+     * `<|startofprev|>`, `<|nospeech|>`, `<|notimestamps|>`, and timestamp tokens) are never eligible
+     * for text output.
+     *
+     * On `step == 0`, if [noSpeechTokenId] dominates over valid text/EOS logits (`prob > 0.6`),
+     * returns `-1` cleanly so pure silence stops before hallucinating text.
      */
     fun selectNextToken(
         logits: FloatArray,
         eosTokenId: Int,
-        suppressTokens: Set<Int> = emptySet()
+        suppressTokens: Set<Int> = emptySet(),
+        step: Int = 0,
+        noSpeechTokenId: Int = -1
     ): Int {
         if (logits.isEmpty() || eosTokenId < 0) return -1
         val upper = minOf(logits.size - 1, eosTokenId)
@@ -64,6 +50,25 @@ internal object WhisperGreedyDecoder {
             if (v.isFinite() && v > bestVal) {
                 bestVal = v
                 bestIdx = idx
+            }
+        }
+        if (step == 0 && noSpeechTokenId in logits.indices && logits[noSpeechTokenId].isFinite()) {
+            val noSpeechLogit = logits[noSpeechTokenId]
+            val maxLogit = maxOf(bestVal, noSpeechLogit)
+            if (maxLogit.isFinite()) {
+                val noSpeechExp = exp((noSpeechLogit - maxLogit).toDouble())
+                var expSum = noSpeechExp
+                for (idx in 0..upper) {
+                    if (idx in suppressTokens) continue
+                    val v = logits[idx]
+                    if (v.isFinite()) {
+                        expSum += exp((v - maxLogit).toDouble())
+                    }
+                }
+                val noSpeechProb = if (expSum > 0.0) noSpeechExp / expSum else 0.0
+                if (noSpeechProb > 0.6) {
+                    return -1
+                }
             }
         }
         return bestIdx
