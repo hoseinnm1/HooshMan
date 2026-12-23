@@ -25,6 +25,27 @@ import kotlin.math.exp
 
 internal object WhisperGreedyDecoder {
     /**
+     * Whisper no-speech probability is evaluated on the initial SOT logits,
+     * before language/task/no-timestamps prefix tokens are appended.
+     */
+    fun shouldSkipForNoSpeech(
+        logitsAtSot: FloatArray,
+        noSpeechTokenId: Int,
+        threshold: Double = 0.6
+    ): Boolean {
+        if (noSpeechTokenId !in logitsAtSot.indices || !logitsAtSot[noSpeechTokenId].isFinite()) {
+            return false
+        }
+        val maxLogit = logitsAtSot.filter { it.isFinite() }.maxOrNull() ?: return false
+        val noSpeechExp = exp((logitsAtSot[noSpeechTokenId] - maxLogit).toDouble())
+        var expSum = 0.0
+        for (logit in logitsAtSot) {
+            if (logit.isFinite()) expSum += exp((logit - maxLogit).toDouble())
+        }
+        return expSum > 0.0 && noSpeechExp / expSum > threshold
+    }
+
+    /**
      * Selects the next greedy BPE token strictly within `0..eosTokenId`. Control tokens strictly
      * above [eosTokenId] (`<|startoftranscript|>`, `<|translate|>`, `<|transcribe|>`, `<|startoflm|>`,
      * `<|startofprev|>`, `<|nospeech|>`, `<|notimestamps|>`, and timestamp tokens) are never eligible
