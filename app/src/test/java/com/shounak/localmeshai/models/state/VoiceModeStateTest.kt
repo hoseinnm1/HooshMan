@@ -54,7 +54,9 @@ class VoiceModeStateTest {
 
     @Test
     fun `Whisper greedy output excludes control tokens above EOS`() {
-        val logits = FloatArray(51_865) { -10f }
+        // Make every ordinary token unavailable except token 42; otherwise equal low logits
+        // would still produce an arbitrary greedy token when 42 is suppressed.
+        val logits = FloatArray(51_865) { Float.NEGATIVE_INFINITY }
         logits[42] = 2f
         logits[50_362] = 20f
         logits[50_258] = 30f
