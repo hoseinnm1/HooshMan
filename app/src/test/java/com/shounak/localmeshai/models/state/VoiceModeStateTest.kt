@@ -1,6 +1,7 @@
 package com.shounak.localmeshai.models.state
 
 import com.shounak.localmeshai.ai.voice.VoiceModelCatalog
+import com.shounak.localmeshai.ai.voice.WhisperGreedyDecoder
 import com.shounak.localmeshai.ai.voice.VoiceModelSpec
 import com.shounak.localmeshai.ai.voice.VoiceRemoteArtifact
 import kotlinx.coroutines.runBlocking
@@ -36,7 +37,31 @@ class VoiceModeStateTest {
     @Test
     fun `voice catalog specs carry pinned SHA-256 hashes`() {
         assertTrue(VoiceModelCatalog.SILERO_VAD.artifacts.all { it.expectedSha256.length == 64 && it.expectedSizeBytes > 0 })
-        assertTrue(VoiceModelCatalog.WHISPER_TINY_EN.artifacts.all { it.expectedSha256.length == 64 && it.expectedSizeBytes > 0 })
+        assertTrue(VoiceModelCatalog.WHISPER_TINY_MULTI.artifacts.all { it.expectedSha256.length == 64 && it.expectedSizeBytes > 0 })
+    }
+
+    @Test
+    fun `Whisper no-speech probability is measured from initial SOT logits`() {
+        val logits = FloatArray(51_865) { -12f }
+        logits[50_362] = 8f
+        logits[50_259] = 1f
+        assertTrue(WhisperGreedyDecoder.shouldSkipForNoSpeech(logits, 50_362))
+
+        logits[50_362] = -8f
+        logits[1_234] = 8f
+        assertFalse(WhisperGreedyDecoder.shouldSkipForNoSpeech(logits, 50_362))
+    }
+
+    @Test
+    fun `Whisper greedy output excludes control tokens above EOS`() {
+        // Make every ordinary token unavailable except token 42; otherwise equal low logits
+        // would still produce an arbitrary greedy token when 42 is suppressed.
+        val logits = FloatArray(51_865) { Float.NEGATIVE_INFINITY }
+        logits[42] = 2f
+        logits[50_362] = 20f
+        logits[50_258] = 30f
+        assertEquals(42, WhisperGreedyDecoder.selectNextToken(logits, 50_257))
+        assertEquals(-1, WhisperGreedyDecoder.selectNextToken(logits, 50_257, setOf(42)))
     }
 
     @Test

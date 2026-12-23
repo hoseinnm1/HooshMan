@@ -53,11 +53,13 @@ data class VoiceAssetsDownloadStatus(
 
 /**
  * Registry and resumable SHA-256 verified downloader for offline voice assets
- * (Silero VAD ONNX + Whisper Tiny EN quantized ONNX) stored strictly in app-private files.
+ * (Silero VAD ONNX + multilingual Whisper Tiny quantized ONNX) stored strictly in app-private files.
  */
 object VoiceModelCatalog {
     const val SILERO_VAD_ID = "silero-vad-onnx"
-    const val WHISPER_TINY_EN_ID = "whisper-tiny-en-onnx"
+    const val WHISPER_TINY_MULTI_ID = "whisper-tiny-multilingual-onnx"
+    @Deprecated("Use WHISPER_TINY_MULTI")
+    const val WHISPER_TINY_EN_ID = WHISPER_TINY_MULTI_ID
 
     val SILERO_VAD = VoiceModelSpec(
         id = SILERO_VAD_ID,
@@ -76,40 +78,40 @@ object VoiceModelCatalog {
         )
     )
 
-    val WHISPER_TINY_EN = VoiceModelSpec(
-        id = WHISPER_TINY_EN_ID,
-        displayName = "Whisper Tiny EN (INT8 ONNX)",
-        repository = "Xenova/whisper-tiny.en",
-        revision = "main",
-        description = "Compact 43 MB quantized Whisper speech-to-text ONNX pipeline (encoder, merged decoder, tokenizer, config).",
+    val WHISPER_TINY_MULTI = VoiceModelSpec(
+        id = WHISPER_TINY_MULTI_ID,
+        displayName = "Whisper Tiny Multilingual (INT8 ONNX)",
+        repository = "Xenova/whisper-tiny",
+        revision = "5332fcc35e32a33b86612b9a57a89be7906102b1",
+        description = "Compact multilingual Whisper Tiny INT8 ONNX speech-to-text pipeline, including Persian language detection.",
         artifacts = listOf(
             VoiceRemoteArtifact(
                 id = "whisper_encoder_int8",
                 relativeUrl = "onnx/encoder_model_quantized.onnx",
                 localFileName = "encoder_model_quantized.onnx",
-                expectedSizeBytes = 10_124_913L,
-                expectedSha256 = "8cc3c6f8563d1b3fbd2c5af9f64c2bed8b020bc593c402d1ef53b9f08fbf1b90"
+                expectedSizeBytes = 10_124_910L,
+                expectedSha256 = "fd9d995b9dcb0520f0dbf6cf68651af639fc385f594d9d876e69ca2802dc438e"
             ),
             VoiceRemoteArtifact(
                 id = "whisper_decoder_merged_int8",
                 relativeUrl = "onnx/decoder_model_merged_quantized.onnx",
                 localFileName = "decoder_model_merged_quantized.onnx",
-                expectedSizeBytes = 30_727_382L,
-                expectedSha256 = "dbb2e063b7fbc41d9803b9698f93ecb035c50cbb3fb87b56cb131e4a5eb99059"
+                expectedSizeBytes = 30_727_765L,
+                expectedSha256 = "6c0c125986b007d2e3734bec84c18bda0152071b90b87fadac6d7764499927a0"
             ),
             VoiceRemoteArtifact(
                 id = "whisper_tokenizer",
                 relativeUrl = "tokenizer.json",
                 localFileName = "tokenizer.json",
-                expectedSizeBytes = 2_128_494L,
-                expectedSha256 = "c6ee8f089220a5b1188f6426456772572671c6141ae007eecb83c6a8349f5deb"
+                expectedSizeBytes = 2_480_466L,
+                expectedSha256 = "27fc476bfe7f17299480be2273fc0608e4d5a99aba2ab5dec5374b4482d1a566"
             ),
             VoiceRemoteArtifact(
                 id = "whisper_config",
                 relativeUrl = "config.json",
                 localFileName = "config.json",
-                expectedSizeBytes = 2_202L,
-                expectedSha256 = "37a1073be00d19118c06557896c7c148598f4d8277edc0f5bc07c9f5554839f1"
+                expectedSizeBytes = 2_248L,
+                expectedSha256 = "2b2e4e519084e0ea028b19b153f95202735a971870d6844aa26e559edd292e94"
             )
         )
     )
@@ -136,7 +138,7 @@ object VoiceModelCatalog {
         File(directory(context, SILERO_VAD), "silero_vad.onnx")
 
     fun whisperDirectory(context: Context): File =
-        directory(context, WHISPER_TINY_EN)
+        directory(context, WHISPER_TINY_MULTI)
 
     fun isInstalled(context: Context, spec: VoiceModelSpec): Boolean =
         isInstalled(directory(context, spec), spec)

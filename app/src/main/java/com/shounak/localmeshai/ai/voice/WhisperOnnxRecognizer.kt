@@ -25,6 +25,27 @@ import kotlin.math.exp
 
 internal object WhisperGreedyDecoder {
     /**
+     * Whisper no-speech probability is evaluated on the initial SOT logits,
+     * before language/task/no-timestamps prefix tokens are appended.
+     */
+    fun shouldSkipForNoSpeech(
+        logitsAtSot: FloatArray,
+        noSpeechTokenId: Int,
+        threshold: Double = 0.6
+    ): Boolean {
+        if (noSpeechTokenId !in logitsAtSot.indices || !logitsAtSot[noSpeechTokenId].isFinite()) {
+            return false
+        }
+        val maxLogit = logitsAtSot.filter { it.isFinite() }.maxOrNull() ?: return false
+        val noSpeechExp = exp((logitsAtSot[noSpeechTokenId] - maxLogit).toDouble())
+        var expSum = 0.0
+        for (logit in logitsAtSot) {
+            if (logit.isFinite()) expSum += exp((logit - maxLogit).toDouble())
+        }
+        return expSum > 0.0 && noSpeechExp / expSum > threshold
+    }
+
+    /**
      * Selects the next greedy BPE token strictly within `0..eosTokenId`. Control tokens strictly
      * above [eosTokenId] (`<|startoftranscript|>`, `<|translate|>`, `<|transcribe|>`, `<|startoflm|>`,
      * `<|startofprev|>`, `<|nospeech|>`, `<|notimestamps|>`, and timestamp tokens) are never eligible
@@ -76,7 +97,7 @@ internal object WhisperGreedyDecoder {
 }
 
 /**
- * 100% offline quantized Whisper ONNX speech recognizer (`Xenova/whisper-tiny.en`).
+ * 100% offline quantized Whisper ONNX speech recognizer (`Xenova/whisper-tiny (multilingual; Persian supported)`).
  * Reuses Solus's native Rust [CandleBridge] for mel spectrograms & tokenizer decode, and
  * dynamically adapts to merged KV-cache ONNX decoders (`decoder_model_merged_quantized.onnx`).
  */
@@ -222,10 +243,15 @@ class WhisperOnnxRecognizer(
                     tokens.add(sot)
                     val vocabSize = configJson.optInt("vocab_size", 51864)
                     if (vocabSize >= 51865) {
-                        val langLogits = runDecoderStep(tokens, encoderHidden, runOptions)
+                        // Use the raw SOT logits for both language identification and no-speech
+                        // probability, before adding any forced decoder prefix tokens.
+                        val sotLogits = runDecoderStep(tokens, encoderHidden, runOptions)
+                        if (WhisperGreedyDecoder.shouldSkipForNoSpeech(sotLogits, noSpeechTok)) {
+                            return@withLock ""
+                        }
                         val langToken = CandleBridge.languageTokens(tokenizerHandle)
-                            .filter { it in langLogits.indices }
-                            .maxByOrNull { langLogits[it] }
+                            .filter { it in sotLogits.indices && sotLogits[it].isFinite() }
+                            .maxByOrNull { sotLogits[it] }
                         if (langToken != null) tokens.add(langToken)
                     }
                     if (transcribeTok >= 0) tokens.add(transcribeTok)
@@ -243,9 +269,7 @@ class WhisperOnnxRecognizer(
                         val bestIdx = WhisperGreedyDecoder.selectNextToken(
                             logits = logits,
                             eosTokenId = eos,
-                            suppressTokens = suppressSet,
-                            step = step,
-                            noSpeechTokenId = noSpeechTok
+                            suppressTokens = suppressSet
                         )
                         if (bestIdx < 0 || bestIdx == eos) break
                         tokens.add(bestIdx)

@@ -141,7 +141,7 @@ internal class SerializedVoiceSpeechQueue(
 /**
  * Orchestrates Milestone 2's Hands-Free Two-Way Offline Voice loop:
  * AudioRecord (VOICE_COMMUNICATION) -> Silero VAD + 250 ms PreRoll / ~500 ms hangover ->
- * Whisper Tiny EN INT8 STT -> ChatViewModel / VisionViewModel streaming LLM ->
+ * multilingual Whisper Tiny INT8 STT -> ChatViewModel / VisionViewModel streaming LLM ->
  * SentenceSpeechChunker -> Lazy TinyVoca sequential TTS, with sustained-speech barge-in interruption.
  */
 class VoiceConversationController(
@@ -221,7 +221,7 @@ class VoiceConversationController(
         val tts = TinyVocaManager.getInstance(appContext).also { it.checkModelStatus() }
         val readiness = VoiceAssetReadiness(
             hasSileroVad = VoiceModelCatalog.isInstalled(appContext, VoiceModelCatalog.SILERO_VAD),
-            hasWhisperStt = VoiceModelCatalog.isInstalled(appContext, VoiceModelCatalog.WHISPER_TINY_EN),
+            hasWhisperStt = VoiceModelCatalog.isInstalled(appContext, VoiceModelCatalog.WHISPER_TINY_MULTI),
             hasTinyVoca = tts.isModelDownloaded.value
         )
         _uiState.update { it.copy(readiness = readiness) }
@@ -397,7 +397,7 @@ class VoiceConversationController(
             try {
                 val missingSpecs = buildList {
                     if (!readiness.hasSileroVad) add(VoiceModelCatalog.SILERO_VAD)
-                    if (!readiness.hasWhisperStt) add(VoiceModelCatalog.WHISPER_TINY_EN)
+                    if (!readiness.hasWhisperStt) add(VoiceModelCatalog.WHISPER_TINY_MULTI)
                 }
                 if (missingSpecs.isNotEmpty()) {
                     val collector = launch {
