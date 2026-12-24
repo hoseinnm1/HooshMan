@@ -16,9 +16,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilterChip
@@ -35,6 +35,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.snap
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -83,13 +84,14 @@ private val WavePreviewColors = darkColorScheme(
 fun WaveCorePreviewScreen(onExit: () -> Unit) {
     var selectedName by rememberSaveable { mutableStateOf(WavePreviewState.IDLE.name) }
     val selectedState = WavePreviewState.valueOf(selectedName)
+    val reduceMotion = com.shounak.localmeshai.features.LocalWorkspaceVisuals.current.reduceMotion
     val pulse by animateFloatAsState(
         targetValue = when (selectedState) {
             WavePreviewState.LISTENING, WavePreviewState.SPEAKING -> 1.06f
             WavePreviewState.THINKING -> 1.035f
             else -> 1f
         },
-        animationSpec = tween(durationMillis = 420),
+        animationSpec = if (reduceMotion) snap() else tween(durationMillis = 420),
         label = "wave_preview_state_pulse"
     )
 
@@ -99,7 +101,8 @@ fun WaveCorePreviewScreen(onExit: () -> Unit) {
                 modifier = Modifier
                     .fillMaxSize()
                     .background(WavePreviewColors.background)
-                    .padding(horizontal = 20.dp, vertical = 14.dp),
+                    .padding(horizontal = 20.dp, vertical = 14.dp)
+                    .verticalScroll(rememberScrollState()),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Row(
@@ -217,7 +220,7 @@ fun WaveCorePreviewScreen(onExit: () -> Unit) {
                     }
                 }
 
-                Spacer(Modifier.weight(1f))
+                Spacer(Modifier.height(14.dp))
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(18.dp),
