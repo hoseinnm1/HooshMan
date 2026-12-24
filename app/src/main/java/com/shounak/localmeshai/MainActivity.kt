@@ -44,6 +44,7 @@ import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.shounak.localmeshai.ui.screens.ChatScreen
 import com.shounak.localmeshai.ui.screens.ModelManagerScreen
+import com.shounak.localmeshai.ui.screens.WaveCorePreviewScreen
 import com.shounak.localmeshai.ui.theme.LocalMeshAITheme
 import com.shounak.localmeshai.ui.viewmodels.MainViewModel
 import com.shounak.localmeshai.utils.AppCacheCleaner
@@ -290,13 +291,14 @@ sealed class Screen(
 ) {
     object Chat : Screen("chat", "Chat", "Private Local AI", AppIcons.AutoAwesome)
     object Models : Screen("models", "Models", "Model Manager", AppIcons.Memory)
+    object Preview : Screen("preview", "Preview", "Design Preview", AppIcons.AutoAwesome)
 }
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun MainNavigation(mainViewModel: MainViewModel) {
     val reduceMotion = com.shounak.localmeshai.features.LocalWorkspaceVisuals.current.reduceMotion
-    val items = remember { listOf(Screen.Chat, Screen.Models) }
+    val items = remember { listOf(Screen.Chat, Screen.Models, Screen.Preview) }
     val chatListState = androidx.compose.foundation.lazy.rememberLazyListState()
     val chatScrollController = com.shounak.localmeshai.ui.models.rememberChatScrollController(chatListState)
     val pageState = androidx.compose.runtime.saveable.rememberSaveableStateHolder()
@@ -481,6 +483,18 @@ fun MainNavigation(mainViewModel: MainViewModel) {
                                     onGoToChat = { selectedIndex = 0 }
                                 )
                             }
+                            2 -> Box(modifier = Modifier.fillMaxSize()) {
+                                BackHandler(enabled = true) { selectedIndex = 0 }
+                                WaveCorePreviewScreen(onExit = { selectedIndex = 0 })
+                            }
+                        }
+                    }
+                    if (page == 0) {
+                        TextButton(
+                            onClick = { selectedIndex = 2 },
+                            modifier = Modifier.align(Alignment.TopEnd).padding(top = 72.dp, end = 12.dp)
+                        ) {
+                            Text("آزمایش تم", color = Color(0xFF35D8C8), fontWeight = FontWeight.SemiBold)
                         }
                     }
                 }
