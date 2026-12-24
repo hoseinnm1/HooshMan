@@ -87,8 +87,8 @@ android {
         applicationId = "com.hooshman.ai"
         minSdk = 30
         targetSdk = 37
-        versionCode = 16
-        versionName = "7.0.9"
+        versionCode = 18
+        versionName = "7.0.11"
         buildConfigField("String", "NATIVE_BUILD_ID", "\"$nativeSourceDigest\"")
         buildConfigField("String", "LITERT_RUNTIME_VERSION", "\"${libs.versions.litertLm.get()}\"")
         buildConfigField("boolean", "ALLOW_IN_APP_APK_INSTALL", "true")
@@ -148,7 +148,7 @@ android {
     buildTypes {
         debug {
             // Install the Termux-enabled test build alongside the original app.
-            applicationIdSuffix = ".termuxtest"
+            applicationIdSuffix = ".termuxtest.wavepreview"
             if (debugKeystoreFile.isFile) {
                 signingConfig = signingConfigs.findByName("debugConfig")
             }
