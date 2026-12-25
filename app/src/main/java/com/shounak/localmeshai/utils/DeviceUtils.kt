@@ -449,7 +449,7 @@ object DeviceUtils {
         map["Vulkan Hardware Level Supported"] = hasVulkan.toString()
 
         // 9. Solus App Info
-        map["Solus Version"] = "${BuildConfig.VERSION_NAME} (code ${BuildConfig.VERSION_CODE})"
+        map["HooshMan Version"] = "${BuildConfig.VERSION_NAME} (code ${BuildConfig.VERSION_CODE})"
         map["Native Build ID"] = BuildConfig.NATIVE_BUILD_ID
         map["Build Type"] = BuildConfig.BUILD_TYPE
 
