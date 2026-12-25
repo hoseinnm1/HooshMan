@@ -1,10 +1,9 @@
 <div align="center">
 
-<img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3FJlPFArNoeuSQxLSZ5Tubl6Zxn/814421e5-dbdb-4a73-89b3-4eafffd40460.png" width="160" alt="حسین نژاد، سازنده هوش من" />
-
-**ساخته و نگهداری‌شده توسط حسین نژاد**
-
 <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3FJlPFArNoeuSQxLSZ5Tubl6Zxn/d734a778-926f-4003-b387-1ce2a45b4139.png" width="220" alt="نشان برنامه هوش من" />
+
+**ساخته و نگهداری‌شده توسط محمد حسین نژاد**
+
 
 # هوش من
 
@@ -35,13 +34,6 @@
 - **حریم خصوصی:** قابلیت‌های محلی بدون نیاز به حساب کاربری یا ارسال خودکار مکالمات به فضای ابری طراحی شده‌اند. دانلود مدل و قابلیت‌های شبکه‌ای اختیاری همچنان به اینترنت نیاز دارند.
 
 ## تصاویر برنامه
-
-<p align="center">
-  <img src="docs/screenshots/Screenshot_20261127-005851.jpg" width="190" alt="صفحه گفت‌وگوی هوش من" />
-  <img src="docs/screenshots/Screenshot_20261127-005036.jpg" width="190" alt="تولید تصویر" />
-  <img src="docs/screenshots/Screenshot_20261127-004937.jpg" width="190" alt="حالت دستیار صوتی" />
-  <img src="docs/screenshots/Screenshot_20261127-005020.jpg" width="190" alt="تنظیمات برنامه" />
-</p>
 
 ## نصب و راه‌اندازی
 
