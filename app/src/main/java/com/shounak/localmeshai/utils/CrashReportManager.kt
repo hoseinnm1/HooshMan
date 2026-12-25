@@ -35,8 +35,8 @@ data class CrashReport(
 
 object CrashReportManager {
     private const val TAG = "CrashReportManager"
-    const val GITHUB_REPO_OWNER = "ShounakPatra"
-    const val GITHUB_REPO_NAME = "Solus"
+    const val GITHUB_REPO_OWNER = "hoseinnm1"
+    const val GITHUB_REPO_NAME = "HooshMan"
     const val GITHUB_ISSUES_URL = "https://github.com/$GITHUB_REPO_OWNER/$GITHUB_REPO_NAME/issues/new"
     private const val MAX_SAVED_REPORTS = 15
 
@@ -115,7 +115,8 @@ object CrashReportManager {
         extraContext: String? = null,
         isNative: Boolean = false,
         includeLogcat: Boolean = true,
-        breadcrumb: NativeBreadcrumb? = null
+        breadcrumb: NativeBreadcrumb? = null,
+        classificationOverride: String? = null
     ): String {
         val dateFormat = SimpleDateFormat("yyyy-MM-dd HH:mm:ss z", Locale.US).format(Date())
         val deviceSpecs = CrashLogSanitizer.sanitize(DeviceUtils.formatFullDeviceDiagnostics(context))
@@ -126,9 +127,9 @@ object CrashReportManager {
         val safeExtra = extraContext?.let { CrashLogSanitizer.sanitize(it) }
 
         return buildString {
-            appendLine("### Solus Crash Debug Report")
+            appendLine("### HooshMan Crash Debug Report")
             appendLine("- **Report Date/Time:** $dateFormat")
-            appendLine("- **Crash Classification:** ${if (isNative) "Native Runtime / Engine Failure" else "JVM / App Runtime Exception"}")
+            appendLine("- **Crash Classification:** ${classificationOverride ?: if (isNative) "Native Runtime / Engine Failure" else "JVM / App Runtime Exception"}")
             if (!safeExtra.isNullOrBlank()) {
                 appendLine("- **Execution Context:** $safeExtra")
             }
@@ -342,11 +343,12 @@ object CrashReportManager {
         content: String,
         isNative: Boolean,
         timestampMs: Long = System.currentTimeMillis(),
-        promptUser: Boolean = true
+        promptUser: Boolean = true,
+        filePrefix: String? = null
     ): File? {
         return try {
             val dir = getReportsDir(context)
-            val prefix = if (isNative) "native_crash_" else "jvm_crash_"
+            val prefix = filePrefix ?: if (isNative) "native_crash_" else "jvm_crash_"
             val file = File(dir, "$prefix$timestampMs.txt")
             file.writeText(content)
 
@@ -378,8 +380,36 @@ object CrashReportManager {
 
     internal enum class ProcessExitKind {
         CONFIRMED_CRASH_OR_OOM,
+        SYSTEM_RESOURCE_TERMINATION,
         NON_CRASH_USER_OR_SYSTEM_EXIT,
         UNAVAILABLE
+    }
+
+    /** Resource-pressure exits are not evidence that a model's native engine crashed. */
+    internal fun classifyProcessExitReason(reason: Int, status: Int = 0): ProcessExitKind = when (reason) {
+        ApplicationExitInfo.REASON_LOW_MEMORY,
+        ApplicationExitInfo.REASON_EXCESSIVE_RESOURCE_USAGE -> ProcessExitKind.SYSTEM_RESOURCE_TERMINATION
+        ApplicationExitInfo.REASON_CRASH_NATIVE,
+        ApplicationExitInfo.REASON_CRASH,
+        ApplicationExitInfo.REASON_ANR -> ProcessExitKind.CONFIRMED_CRASH_OR_OOM
+        ApplicationExitInfo.REASON_SIGNALED -> if (isFatalCrashExitReason(reason, status)) {
+            ProcessExitKind.CONFIRMED_CRASH_OR_OOM
+        } else {
+            ProcessExitKind.NON_CRASH_USER_OR_SYSTEM_EXIT
+        }
+        else -> ProcessExitKind.NON_CRASH_USER_OR_SYSTEM_EXIT
+    }
+
+    internal fun isNativeExitReason(reason: Int): Boolean =
+        reason == ApplicationExitInfo.REASON_CRASH_NATIVE
+
+    internal fun reportClassificationForExitReason(reason: Int): String = when (reason) {
+        ApplicationExitInfo.REASON_CRASH_NATIVE -> "Native Runtime / Engine Failure"
+        ApplicationExitInfo.REASON_CRASH -> "JVM / App Runtime Exception"
+        ApplicationExitInfo.REASON_LOW_MEMORY -> "Android System Termination / Low Memory Kill (LMK)"
+        ApplicationExitInfo.REASON_EXCESSIVE_RESOURCE_USAGE -> "Android System Termination / Excessive Resource Usage"
+        ApplicationExitInfo.REASON_ANR -> "Android Application Not Responding (ANR)"
+        else -> "Android Process Exit (reason=$reason)"
     }
 
     internal fun isFatalCrashExitReason(reason: Int, status: Int = 0): Boolean {
@@ -410,11 +440,7 @@ object CrashReportManager {
                 ?: return ProcessExitKind.UNAVAILABLE
             val latest = am.getHistoricalProcessExitReasons(context.packageName, 0, 1).firstOrNull()
                 ?: return ProcessExitKind.UNAVAILABLE
-            if (isFatalCrashExitReason(latest.reason, latest.status)) {
-                ProcessExitKind.CONFIRMED_CRASH_OR_OOM
-            } else {
-                ProcessExitKind.NON_CRASH_USER_OR_SYSTEM_EXIT
-            }
+            classifyProcessExitReason(latest.reason, latest.status)
         }.getOrDefault(ProcessExitKind.UNAVAILABLE)
     }
 
@@ -454,8 +480,7 @@ object CrashReportManager {
             }
             if (candidate == null) return null
 
-            val isNative = candidate.reason == ApplicationExitInfo.REASON_CRASH_NATIVE ||
-                candidate.reason == ApplicationExitInfo.REASON_LOW_MEMORY
+            val isNative = isNativeExitReason(candidate.reason)
             val reasonLabel = when (candidate.reason) {
                 ApplicationExitInfo.REASON_CRASH_NATIVE -> "Native Crash (SIGSEGV/SIGABRT)"
                 ApplicationExitInfo.REASON_LOW_MEMORY -> "Low Memory Process Kill (LMK)"
@@ -525,15 +550,21 @@ object CrashReportManager {
         if (!alreadyCovered && !hasPendingCrashPrompt(context)) {
             val breadcrumb = NativeBreadcrumbStore.read(context)
                 ?.takeIf { it.lastAction != NativeBreadcrumbStore.ACTION_IDLE }
-            val title = buildString {
-                append("Unexpected App Crash: ")
-                if (capture.tombstone.signal.isNotBlank() && capture.tombstone.signal != "Native Crash") {
-                    append(capture.tombstone.signal)
-                    if (capture.tombstone.crashingLibrary.isNotBlank()) {
-                        append(" in ").append(capture.tombstone.crashingLibrary)
+            val title = when (capture.exitReason) {
+                ApplicationExitInfo.REASON_LOW_MEMORY ->
+                    "Android System Termination: Low Memory Process Kill (LMK)"
+                ApplicationExitInfo.REASON_EXCESSIVE_RESOURCE_USAGE ->
+                    "Android System Termination: Excessive Resource Usage"
+                else -> buildString {
+                    append("Unexpected App Crash: ")
+                    if (capture.tombstone.signal.isNotBlank() && capture.tombstone.signal != "Native Crash") {
+                        append(capture.tombstone.signal)
+                        if (capture.tombstone.crashingLibrary.isNotBlank()) {
+                            append(" in ").append(capture.tombstone.crashingLibrary)
+                        }
+                    } else {
+                        append(capture.reasonLabel)
                     }
-                } else {
-                    append(capture.reasonLabel)
                 }
             }
             val modelInfo = breadcrumb?.let { b ->
@@ -560,7 +591,8 @@ object CrashReportManager {
                 extraContext = "Recovered on reopen from Android ApplicationExitInfo (pid=${capture.pid})",
                 isNative = capture.isNative,
                 includeLogcat = true,
-                breadcrumb = breadcrumb
+                breadcrumb = breadcrumb,
+                classificationOverride = reportClassificationForExitReason(capture.exitReason)
             )
             NativeBreadcrumbStore.markIdle(context)
             val suppressPrompt = shouldSuppressCrashPromptForExit(capture.exitReason, capture.importance)
@@ -575,7 +607,9 @@ object CrashReportManager {
                 content = report,
                 isNative = capture.isNative,
                 timestampMs = capture.timestamp,
-                promptUser = !suppressPrompt
+                promptUser = !suppressPrompt,
+                filePrefix = if (capture.exitReason == ApplicationExitInfo.REASON_LOW_MEMORY ||
+                    capture.exitReason == ApplicationExitInfo.REASON_EXCESSIVE_RESOURCE_USAGE) "system_exit_" else null
             )
         } else {
             NativeBreadcrumbStore.markIdle(context)
