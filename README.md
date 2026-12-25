@@ -1,10 +1,9 @@
 <div align="center">
 
-<img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3FJlPFArNoeuSQxLSZ5Tubl6Zxn/814421e5-dbdb-4a73-89b3-4eafffd40460.png" width="160" alt="حسین نژاد، سازنده هوش من" />
+<img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3FJlPFArNoeuSQxLSZ5Tubl6Zxn/d734a778-926f-4003-b387-1ce2a45b4139.png" width="220" alt="نشان برنامه هوش من" />
 
 **ساخته و نگهداری‌شده توسط حسین نژاد**
 
-<img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3FJlPFArNoeuSQxLSZ5Tubl6Zxn/d734a778-926f-4003-b387-1ce2a45b4139.png" width="220" alt="نشان برنامه هوش من" />
 
 # هوش من
 
