@@ -14,7 +14,7 @@ import java.nio.LongBuffer
 internal class OnnxMediaPipeline private constructor(private val root: File, private val task: ModelTask) : AutoCloseable {
     private val sessions = mutableMapOf<String, OrtSession>()
     private var tokenizer = 0L
-    private val environment = OrtEnvironment.getEnvironment()
+    private val environment = HooshManOnnxRuntime.environment()
     private val config = File(root, "config.json").takeIf { it.isFile }?.let(PortableModelBundle::json) ?: JSONObject()
 
     companion object {
@@ -38,7 +38,7 @@ internal class OnnxMediaPipeline private constructor(private val root: File, pri
                 }
                 for ((name, file) in components) OrtSession.SessionOptions().use { options ->
                     options.setIntraOpNumThreads(2)
-                    pipeline.sessions[name] = OrtEnvironment.getEnvironment().createSession(file.absolutePath, options)
+                    pipeline.sessions[name] = HooshManOnnxRuntime.environment().createSession(file.absolutePath, options)
                 }
                 val tokenizerDirectory = if (task == ModelTask.ImageGeneration) File(root, "tokenizer") else root
                 pipeline.tokenizer = CandleBridge.create(tokenizerDirectory.absolutePath, emptyArray(), if (task == ModelTask.ImageGeneration) 77 else 448)
