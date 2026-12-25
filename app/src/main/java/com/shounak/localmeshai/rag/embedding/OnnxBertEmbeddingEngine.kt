@@ -3,6 +3,7 @@ package com.shounak.localmeshai.rag.embedding
 import ai.onnxruntime.OnnxTensor
 import ai.onnxruntime.OrtEnvironment
 import ai.onnxruntime.OrtSession
+import com.shounak.localmeshai.ai.HooshManOnnxRuntime
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -38,7 +39,7 @@ class OnnxBertEmbeddingEngine(
     private val appContext: android.content.Context? = null
 ) : SemanticEmbeddingEngine {
 
-    private val environment by lazy { OrtEnvironment.getEnvironment() }
+    private val environment by lazy { HooshManOnnxRuntime.environment() }
     private val sessionMutex = Mutex()
     private var session: OrtSession? = null
     private var tokenizer: WordPieceTokenizer? = null

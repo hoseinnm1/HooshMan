@@ -26,6 +26,13 @@
         android:theme="@style/Theme.LocalMeshAI"
         android:networkSecurityConfig="@xml/network_security_config">
 
+        <!-- ONNX Runtime 1.29+ auto-starts its optional telemetry client from this provider.
+             Remove it: this app does not permit implicit SDK telemetry at process startup. -->
+        <provider
+            android:name="ai.onnxruntime.TelemetryInitializer"
+            android:authorities="${applicationId}.onnxruntime_telemetry_initializer"
+            tools:node="remove" />
+
         <uses-native-library
             android:name="libvndksupport.so"
             android:required="false" />
