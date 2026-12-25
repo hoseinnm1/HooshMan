@@ -7,6 +7,7 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.util.Log
 import com.shounak.localmeshai.utils.OnnxT2iGraphSpec
+import com.shounak.localmeshai.ai.HooshManOnnxRuntime
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -78,7 +79,7 @@ class OnnxImageGenerator private constructor(private val appContext: Context) {
         coroutineContext.ensureActive()
         val cancelFlag = java.util.concurrent.atomic.AtomicBoolean(false)
         activeCancelFlag.set(cancelFlag)
-        val env = OrtEnvironment.getEnvironment()
+        val env = HooshManOnnxRuntime.environment()
         sessionMutex.withLock {
             try {
                 if (cancelFlag.get()) throw CancellationException("Image model loading cancelled")
@@ -128,7 +129,7 @@ class OnnxImageGenerator private constructor(private val appContext: Context) {
         coroutineContext.ensureActive()
 
         val startMs = System.currentTimeMillis()
-        val env = OrtEnvironment.getEnvironment()
+        val env = HooshManOnnxRuntime.environment()
         val graphSpec = model.graphSpec
         val cancelFlag = java.util.concurrent.atomic.AtomicBoolean(false)
         activeCancelFlag.set(cancelFlag)
