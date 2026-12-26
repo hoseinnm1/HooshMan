@@ -165,6 +165,7 @@ class CrashReportManagerTest {
         val excessive = android.app.ApplicationExitInfo.REASON_EXCESSIVE_RESOURCE_USAGE
         val native = android.app.ApplicationExitInfo.REASON_CRASH_NATIVE
         val javaCrash = android.app.ApplicationExitInfo.REASON_CRASH
+        val anr = android.app.ApplicationExitInfo.REASON_ANR
 
         assertEquals(
             CrashReportManager.ProcessExitKind.SYSTEM_RESOURCE_TERMINATION,
@@ -181,6 +182,10 @@ class CrashReportManagerTest {
         assertEquals(
             CrashReportManager.ProcessExitKind.CONFIRMED_CRASH_OR_OOM,
             CrashReportManager.classifyProcessExitReason(javaCrash)
+        )
+        assertEquals(
+            CrashReportManager.ProcessExitKind.AMBIGUOUS_PROCESS_TERMINATION,
+            CrashReportManager.classifyProcessExitReason(anr)
         )
         assertFalse(CrashReportManager.isNativeExitReason(lmk))
         assertFalse(CrashReportManager.isNativeExitReason(excessive))
