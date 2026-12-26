@@ -93,6 +93,8 @@ object InitCrashGuard {
     @Synchronized fun checkAndRecoverCrash(context: Context): String? {
         val exitKind = CrashReportManager.classifyLatestProcessExit(context)
         if (!shouldRecoverInterruptedModelInit(exitKind)) {
+            // ANR alone is ambiguous: current breadcrumbs do not carry a stable model ID plus init phase,
+            // so an ANR cannot safely be attributed to this in-progress model or used to blacklist it.
             // User/system stops and Android resource-pressure kills must not blacklist a model backend.
             state(context).clearInterruptedNonCrashInit()
             return null
