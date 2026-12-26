@@ -1,5 +1,7 @@
 package com.shounak.localmeshai.ui.screens
 
+import com.shounak.localmeshai.ui.localization.localizedUiText
+
 import com.shounak.localmeshai.ui.components.AppIcons
 
 import androidx.compose.foundation.BorderStroke
@@ -120,13 +122,13 @@ fun PersistentMemoryDialog(
                 ) {
                     Column {
                         Text(
-                            text = "🧠 Persistent Memory",
+                            localizedUiText("🧠 Persistent Memory"),
                             style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSurface
                         )
                         Text(
-                            text = "Facts and instructions remembered across all chats",
+                            localizedUiText("Facts and instructions remembered across all chats"),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -156,7 +158,7 @@ fun PersistentMemoryDialog(
                         color = colors.errorContainer
                     ) {
                         Text(
-                            text = err,
+                            localizedUiText(err),
                             style = MaterialTheme.typography.bodySmall,
                             color = colors.onErrorContainer,
                             modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
@@ -174,7 +176,7 @@ fun PersistentMemoryDialog(
                     FilterChip(
                         selected = selectedCategoryFilter == null,
                         onClick = { selectedCategoryFilter = null },
-                        label = { Text("All (${memories.size})") },
+                        label = { Text(localizedUiText("All (${memories.size})")) },
                         colors = FilterChipDefaults.filterChipColors(
                             containerColor = colors.surfaceContainerLow,
                             labelColor = colors.onSurfaceVariant,
@@ -195,7 +197,7 @@ fun PersistentMemoryDialog(
                         FilterChip(
                             selected = isSelected,
                             onClick = { selectedCategoryFilter = if (isSelected) null else cat },
-                            label = { Text("${cat.icon} ${cat.displayName} ($count)") },
+                            label = { Text(localizedUiText("${cat.icon} ${cat.displayName} ($count)")) },
                             colors = FilterChipDefaults.filterChipColors(
                                 containerColor = colors.surfaceContainerLow,
                                 labelColor = colors.onSurfaceVariant,
@@ -234,7 +236,7 @@ fun PersistentMemoryDialog(
                                 onValueChange = { newMemoryText = it },
                                 placeholder = {
                                     Text(
-                                        "Add fact or rule (e.g. 'I prefer Kotlin')",
+                                        localizedUiText("Add fact or rule (e.g. 'I prefer Kotlin')"),
                                         color = colors.onSurfaceVariant.copy(alpha = 0.6f)
                                     )
                                 },
@@ -294,7 +296,7 @@ fun PersistentMemoryDialog(
                                 InputChip(
                                     selected = isSelected,
                                     onClick = { newMemoryCategory = cat },
-                                    label = { Text("${cat.icon} ${cat.displayName}", style = MaterialTheme.typography.labelSmall) },
+                                    label = { Text(localizedUiText("${cat.icon} ${cat.displayName}"), style = MaterialTheme.typography.labelSmall) },
                                     colors = InputChipDefaults.inputChipColors(
                                         containerColor = colors.surfaceContainerLowest,
                                         labelColor = colors.onSurfaceVariant,
@@ -335,17 +337,17 @@ fun PersistentMemoryDialog(
                             verticalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
                             Text(
-                                text = "🧠",
+                                localizedUiText("🧠"),
                                 style = MaterialTheme.typography.displaySmall
                             )
                             Text(
-                                text = if (memories.isEmpty()) "No memories saved yet" else "No memories in this category",
+                                localizedUiText(if (memories.isEmpty()) "No memories saved yet" else "No memories in this category"),
                                 style = MaterialTheme.typography.titleSmall,
                                 fontWeight = FontWeight.SemiBold,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                             Text(
-                                text = "Tell Solus 'Remember that...' in chat or add entries above.",
+                                localizedUiText("Tell HooshMan 'Remember that...' in chat or add entries above."),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -379,7 +381,7 @@ fun PersistentMemoryDialog(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "${memories.count { it.isEnabled }} of ${memories.size} active in prompts",
+                            localizedUiText("${memories.count { it.isEnabled }} of ${memories.size} active in prompts"),
                             style = MaterialTheme.typography.labelSmall,
                             color = colors.onSurfaceVariant
                         )
@@ -405,7 +407,7 @@ fun PersistentMemoryDialog(
                             )
                             Spacer(modifier = Modifier.width(4.dp))
                             Text(
-                                "Clear All",
+                                localizedUiText("Clear All"),
                                 style = MaterialTheme.typography.labelSmall,
                                 fontWeight = FontWeight.SemiBold,
                                 color = colors.error
@@ -421,8 +423,8 @@ fun PersistentMemoryDialog(
         GlassContentDialog(
             onDismissRequest = { showClearConfirmation = false },
             hazeState = hazeState,
-            title = { Text("Clear all memories?") },
-            text = { Text("This will permanently delete all saved user memories, preferences, and custom instructions.") },
+            title = { Text(localizedUiText("Clear all memories?")) },
+            text = { Text(localizedUiText("This will permanently delete all saved user memories, preferences, and custom instructions.")) },
             confirmButton = {
                 LiquidGlassButton(
                     onClick = {
@@ -445,7 +447,7 @@ fun PersistentMemoryDialog(
                     contentPadding = PaddingValues(horizontal = 16.dp, vertical = 0.dp)
                 ) {
                     Text(
-                        "Delete All",
+                        localizedUiText("Delete All"),
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.SemiBold,
                         color = colors.error
@@ -468,7 +470,7 @@ fun PersistentMemoryDialog(
                     contentPadding = PaddingValues(horizontal = 14.dp, vertical = 0.dp)
                 ) {
                     Text(
-                        "Cancel",
+                        localizedUiText("Cancel"),
                         style = MaterialTheme.typography.labelMedium,
                         color = colors.onSurfaceVariant
                     )
@@ -515,11 +517,11 @@ private fun MemoryItemCard(
                         modifier = Modifier.size(20.dp)
                     ) {
                         Box(contentAlignment = Alignment.Center) {
-                            Text(memory.category.icon, style = MaterialTheme.typography.labelSmall)
+                            Text(localizedUiText(memory.category.icon), style = MaterialTheme.typography.labelSmall)
                         }
                     }
                     Text(
-                        text = memory.category.displayName,
+                        localizedUiText(memory.category.displayName),
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.Bold,
                         color = colors.primary
@@ -527,7 +529,7 @@ private fun MemoryItemCard(
                 }
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
-                    text = memory.content,
+                    localizedUiText(memory.content),
                     style = MaterialTheme.typography.bodyMedium,
                     color = if (isEnabled) colors.onSurface else colors.onSurfaceVariant.copy(alpha = 0.6f)
                 )

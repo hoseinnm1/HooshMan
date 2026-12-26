@@ -1,5 +1,7 @@
 package com.shounak.localmeshai.ui.screens
 
+import com.shounak.localmeshai.ui.localization.localizedUiText
+
 import com.shounak.localmeshai.ui.components.AppIcons
 import androidx.compose.foundation.layout.systemBarsPadding
 
@@ -1359,7 +1361,7 @@ fun ChatScreen(
                 showClearConfirm = false
                 showHistory = false
             }
-        ) { Text("This will permanently delete all chat sessions and their uploaded media. This cannot be undone.") }
+        ) { Text(localizedUiText("This will permanently delete all chat sessions and their uploaded media. This cannot be undone.")) }
     }
 
     val activeSessionKind = if (effectiveSupportsAttachments) "vision" else "text"
@@ -2048,7 +2050,7 @@ fun ChatScreen(
                                             horizontalArrangement = Arrangement.spacedBy(5.dp)
                                         ) {
                                             Text(
-                                                text = "KB: $wsName",
+                                                localizedUiText("KB: $wsName"),
                                                 style = MaterialTheme.typography.labelSmall,
                                                 color = MaterialTheme.colorScheme.primary,
                                                 maxLines = 2
@@ -2066,7 +2068,7 @@ fun ChatScreen(
                         }
                         if (!composerWsWarning.isNullOrBlank()) {
                             Text(
-                                text = composerWsWarning.orEmpty(),
+                                localizedUiText(composerWsWarning.orEmpty()),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = Color(0xFFFFB300),
                                 modifier = Modifier
@@ -2105,14 +2107,14 @@ fun ChatScreen(
                                     )
                                     Column {
                                         Text(
-                                            text = libraryDocument.name,
+                                            localizedUiText(libraryDocument.name),
                                             style = MaterialTheme.typography.bodyMedium,
                                             fontWeight = FontWeight.SemiBold,
                                             maxLines = 2,
                                             color = MaterialTheme.colorScheme.onSurface
                                         )
                                         Text(
-                                            text = "From knowledge base, for the next message",
+                                            localizedUiText("From knowledge base, for the next message"),
                                             style = MaterialTheme.typography.labelSmall,
                                             color = MaterialTheme.colorScheme.primary
                                         )
@@ -2158,7 +2160,7 @@ fun ChatScreen(
                                         color = MaterialTheme.colorScheme.primary
                                     )
                                     Text(
-                                        text = "Indexing document into RAG Knowledge Base...",
+                                        localizedUiText("Indexing document into RAG Knowledge Base..."),
                                         style = MaterialTheme.typography.labelMedium,
                                         color = MaterialTheme.colorScheme.onPrimaryContainer
                                     )
@@ -2187,7 +2189,7 @@ fun ChatScreen(
                                         color = MaterialTheme.colorScheme.primary
                                     )
                                     Text(
-                                        text = "Converting audio file to 16kHz WAV...",
+                                        localizedUiText("Converting audio file to 16kHz WAV..."),
                                         style = MaterialTheme.typography.labelMedium,
                                         color = MaterialTheme.colorScheme.onPrimaryContainer
                                     )
@@ -2255,14 +2257,14 @@ fun ChatScreen(
                                         )
                                         Column {
                                             Text(
-                                                text = selectedAudioName ?: "Attached audio",
+                                                localizedUiText(selectedAudioName ?: "Attached audio"),
                                                 style = MaterialTheme.typography.bodyMedium,
                                                 fontWeight = FontWeight.SemiBold,
                                                 maxLines = 2,
                                                 color = MaterialTheme.colorScheme.onSurface
                                             )
                                             Text(
-                                                text = "Offline Audio",
+                                                localizedUiText("Offline Audio"),
                                                 style = MaterialTheme.typography.labelSmall,
                                                 color = MaterialTheme.colorScheme.primary
                                             )
@@ -2743,11 +2745,11 @@ fun ChatScreen(
                         val shareTitle = if (effectiveSupportsAttachments) {
                             visionViewModel.imageChatSessions.firstOrNull { it.id == visionCurrentSessionId }?.title
                                 ?: visionMessages.firstOrNull { it.isUser }?.text?.take(48)
-                                ?: "Shared Solus Chat"
+                                ?: "Shared chat"
                         } else {
                             chatViewModel.chatSessions.firstOrNull { it.id == textSid }?.title
                                 ?: textMessages.firstOrNull { it.isUser }?.text?.take(48)
-                                ?: "Shared Solus Chat"
+                                ?: "Shared chat"
                         }
                         val msgs = if (effectiveSupportsAttachments) {
                             visionMessages.map { com.shounak.localmeshai.data.SharedChatMessage(it.isUser, it.text) }
@@ -2989,7 +2991,7 @@ private fun ComposerDraftInputField(
                 ) {
                     if (text.isEmpty()) {
                         Text(
-                            text = placeholderText,
+                            localizedUiText(placeholderText),
                             style = MaterialTheme.typography.bodyLarge,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 1,
@@ -3000,7 +3002,7 @@ private fun ComposerDraftInputField(
                 }
                 if (charCount > 300) {
                     Text(
-                        "$charCount chars",
+                        localizedUiText("$charCount chars"),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(start = 4.dp, bottom = 2.dp)
@@ -3047,7 +3049,7 @@ private fun BonsaiComposerParamsRow(
                 )
             ) {
                 Text(
-                    text = if (candidateSize == 512 && !is512Installed) "512×512 (Add-on)" else "${candidateSize}×${candidateSize}",
+                    localizedUiText(if (candidateSize == 512 && !is512Installed) "512×512 (Add-on)" else "${candidateSize}×${candidateSize}"),
                     style = MaterialTheme.typography.labelSmall,
                     color = if (!enabledSize) MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.45f)
                     else if (selectedSize) MaterialTheme.colorScheme.primary
@@ -3071,7 +3073,7 @@ private fun BonsaiComposerParamsRow(
             border = BorderStroke(0.8.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
         ) {
             Text(
-                text = "${bonsaiThreads}T CPU",
+                localizedUiText("${bonsaiThreads}T CPU"),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 5.dp)
@@ -3087,7 +3089,7 @@ private fun BonsaiComposerParamsRow(
             color = if (bonsaiOverTokenLimit) MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.4f) else MaterialTheme.colorScheme.surfaceContainerHigh
         ) {
             Text(
-                text = "$bonsaiTokenCount/$bonsaiMaxTokens tok",
+                localizedUiText("$bonsaiTokenCount/$bonsaiMaxTokens tok"),
                 style = MaterialTheme.typography.labelSmall,
                 color = if (bonsaiOverTokenLimit) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 5.dp)
@@ -3240,7 +3242,7 @@ private fun <T> ParamDropdownChip(
                 horizontalArrangement = Arrangement.spacedBy(3.dp)
             ) {
                 Text(
-                    text = label,
+                    localizedUiText(label),
                     style = MaterialTheme.typography.labelSmall,
                     color = if (highlighted) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
@@ -3277,7 +3279,7 @@ private fun <T> ParamDropdownChip(
                             horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
                             Text(
-                                text = optionLabel(option),
+                                localizedUiText(optionLabel(option)),
                                 style = MaterialTheme.typography.bodySmall,
                                 fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal,
                                 color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
@@ -3412,14 +3414,14 @@ private fun ComposerFilePreviewChip(
             )
             Column {
                 Text(
-                    text = fileName,
+                    localizedUiText(fileName),
                     style = MaterialTheme.typography.bodyMedium,
                     fontWeight = FontWeight.SemiBold,
                     maxLines = 2,
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
-                    text = "RAG Document Knowledge Base",
+                    localizedUiText("RAG Document Knowledge Base"),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.primary
                 )
@@ -3472,7 +3474,7 @@ private fun SeedParamChip(
         )
     ) {
         Text(
-            text = if (hasCustomSeed) "Seed: $seedInput" else "Seed: Auto",
+            localizedUiText(if (hasCustomSeed) "Seed: $seedInput" else "Seed: Auto"),
             style = MaterialTheme.typography.labelSmall,
             color = if (hasCustomSeed) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
             maxLines = 1,
@@ -3485,11 +3487,11 @@ private fun SeedParamChip(
         com.shounak.localmeshai.ui.components.GlassContentDialog(
             onDismissRequest = { showSeedDialog = false },
             hazeState = hazeState,
-            title = { Text("Generation Seed") },
+            title = { Text(localizedUiText("Generation Seed")) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text(
-                        text = "Leave empty for a random seed on each generation, or enter a fixed number to reproduce results.",
+                        localizedUiText("Leave empty for a random seed on each generation, or enter a fixed number to reproduce results."),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -3501,8 +3503,8 @@ private fun SeedParamChip(
                             }
                         },
                         singleLine = true,
-                        label = { Text("Seed") },
-                        placeholder = { Text("Auto (random)") },
+                        label = { Text(localizedUiText("Seed")) },
+                        placeholder = { Text(localizedUiText("Auto (random)")) },
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                         modifier = Modifier.fillMaxWidth()
                     )
@@ -3516,7 +3518,7 @@ private fun SeedParamChip(
                     },
                     hazeState = hazeState
                 ) {
-                    Text("Apply")
+                    Text(localizedUiText("Apply"))
                 }
             },
             dismissButton = {
@@ -3527,7 +3529,7 @@ private fun SeedParamChip(
                     },
                     hazeState = hazeState
                 ) {
-                    Text("Auto")
+                    Text(localizedUiText("Auto"))
                 }
             }
         )
@@ -4073,7 +4075,7 @@ private fun MorphingChatComposer(
                             if (thinkActive) {
                                 Spacer(Modifier.width(4.dp))
                                 Text(
-                                    text = "Think",
+                                    localizedUiText("Think"),
                                     style = MaterialTheme.typography.labelSmall,
                                     color = thinkContentColor,
                                     maxLines = 1
@@ -4382,7 +4384,7 @@ private fun ComposerDraftFullscreenEditor(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = "Edit prompt",
+                        localizedUiText("Edit prompt"),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.onSurface
@@ -4390,7 +4392,7 @@ private fun ComposerDraftFullscreenEditor(
                     Spacer(modifier = Modifier.weight(1f))
                     if (textFieldValue.text.isNotEmpty()) {
                         Text(
-                            text = "${textFieldValue.text.length} chars",
+                            localizedUiText("${textFieldValue.text.length} chars"),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -4410,7 +4412,7 @@ private fun ComposerDraftFullscreenEditor(
                             )
                         ) {
                             Text(
-                                text = "Clear",
+                                localizedUiText("Clear"),
                                 style = MaterialTheme.typography.labelLarge,
                                 fontWeight = FontWeight.Medium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -4429,7 +4431,7 @@ private fun ComposerDraftFullscreenEditor(
                         )
                     ) {
                         Text(
-                            text = "Done",
+                            localizedUiText("Done"),
                             style = MaterialTheme.typography.labelLarge,
                             fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.primary,
@@ -4489,7 +4491,7 @@ private fun ComposerDraftFullscreenEditor(
                         decorationBox = { innerTextField ->
                             if (textFieldValue.text.isEmpty()) {
                                 Text(
-                                    text = "Type your prompt…",
+                                    localizedUiText("Type your prompt…"),
                                     style = MaterialTheme.typography.bodyLarge,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
                                 )
@@ -4500,7 +4502,7 @@ private fun ComposerDraftFullscreenEditor(
                 }
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
-                    text = "Edits are saved to the chatbox draft.",
+                    localizedUiText("Edits are saved to the chatbox draft."),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
                 )
@@ -4611,10 +4613,10 @@ private fun AttachmentInlineMenuItem(
     ) {
         Icon(icon, contentDescription = null, modifier = Modifier.size(18.dp), tint = MaterialTheme.colorScheme.primary)
         Column(modifier = Modifier.weight(1f)) {
-            Text(title, style = MaterialTheme.typography.bodyMedium, color = contentColor)
+            Text(localizedUiText(title), style = MaterialTheme.typography.bodyMedium, color = contentColor)
             if (subtitle != null) {
                 Text(
-                    subtitle,
+                    localizedUiText(subtitle),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.58f),
                     softWrap = true
@@ -4685,14 +4687,14 @@ private fun RecordingComposerPanel(
             )
             Spacer(modifier = Modifier.width(8.dp))
             Text(
-                text = if (isPaused) "Recording paused" else "Recording audio…",
+                localizedUiText(if (isPaused) "Recording paused" else "Recording audio…"),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = if (isPaused) Color(0xFFFFA000) else MaterialTheme.colorScheme.onSurface
             )
             Spacer(modifier = Modifier.weight(1f))
             Text(
-                text = timerText,
+                localizedUiText(timerText),
                 style = MaterialTheme.typography.labelMedium.copy(fontFamily = FontFamily.Monospace),
                 color = if (isPaused) Color(0xFFFFA000) else MaterialTheme.colorScheme.primary,
                 fontWeight = FontWeight.Medium
@@ -4732,7 +4734,7 @@ private fun RecordingComposerPanel(
                 )
                 Spacer(modifier = Modifier.width(6.dp))
                 Text(
-                    text = "Cancel",
+                    localizedUiText("Cancel"),
                     style = MaterialTheme.typography.labelMedium,
                     fontWeight = FontWeight.SemiBold
                 )
@@ -4754,7 +4756,7 @@ private fun RecordingComposerPanel(
                 )
                 Spacer(modifier = Modifier.width(6.dp))
                 Text(
-                    text = if (isPaused) "Resume" else "Pause",
+                    localizedUiText(if (isPaused) "Resume" else "Pause"),
                     style = MaterialTheme.typography.labelMedium,
                     fontWeight = FontWeight.SemiBold
                 )
@@ -4776,7 +4778,7 @@ private fun RecordingComposerPanel(
                 )
                 Spacer(modifier = Modifier.width(6.dp))
                 Text(
-                    text = "Done",
+                    localizedUiText("Done"),
                     style = MaterialTheme.typography.labelMedium,
                     fontWeight = FontWeight.Bold
                 )
@@ -5233,7 +5235,7 @@ private fun CombinedChatActionsPill(
                             tint = colors.primary
                         )
                     },
-                    text = { Text("Find in chat") },
+                    text = { Text(localizedUiText("Find in chat")) },
                     onClick = {
                         onMenuExpandedChange(false)
                         findAction()
@@ -5249,7 +5251,7 @@ private fun CombinedChatActionsPill(
                             tint = colors.primary
                         )
                     },
-                    text = { Text("Chat details") },
+                    text = { Text(localizedUiText("Chat details")) },
                     onClick = {
                         onMenuExpandedChange(false)
                         detailsAction()
@@ -5265,7 +5267,7 @@ private fun CombinedChatActionsPill(
                             tint = colors.primary
                         )
                     },
-                    text = { Text(if (isPinned) "Unpin" else "Pin") },
+                    text = { Text(localizedUiText(if (isPinned) "Unpin" else "Pin")) },
                     onClick = {
                         onMenuExpandedChange(false)
                         pinAction()
@@ -5281,7 +5283,7 @@ private fun CombinedChatActionsPill(
                             tint = colors.primary
                         )
                     },
-                    text = { Text("Share link") },
+                    text = { Text(localizedUiText("Share link")) },
                     onClick = {
                         onMenuExpandedChange(false)
                         share()
@@ -5293,7 +5295,7 @@ private fun CombinedChatActionsPill(
                     leadingIcon = {
                         com.shounak.localmeshai.ui.components.AppIcons.CompactChat(tint = colors.primary)
                     },
-                    text = { Text("Compact chat") },
+                    text = { Text(localizedUiText("Compact chat")) },
                     onClick = {
                         onMenuExpandedChange(false)
                         onCompactChat()
@@ -5309,7 +5311,7 @@ private fun CombinedChatActionsPill(
                             tint = colors.error
                         )
                     },
-                    text = { Text("Delete chat", color = colors.error) },
+                    text = { Text(localizedUiText("Delete chat"), color = colors.error) },
                     onClick = {
                         onMenuExpandedChange(false)
                         deleteAction()
@@ -5376,7 +5378,7 @@ private fun FindInChatBar(
             decorationBox = { innerTextField ->
                 if (query.isEmpty()) {
                     Text(
-                        text = "Find in chat...",
+                        localizedUiText("Find in chat..."),
                         style = MaterialTheme.typography.bodyMedium,
                         color = colors.onSurfaceVariant.copy(alpha = 0.7f),
                         maxLines = 1,
@@ -5389,13 +5391,13 @@ private fun FindInChatBar(
         if (query.isNotBlank()) {
             if (matchCount > 0) {
                 Text(
-                    text = "$currentMatchIndex/$matchCount",
+                    localizedUiText("$currentMatchIndex/$matchCount"),
                     style = MaterialTheme.typography.labelMedium,
                     color = colors.primary
                 )
             } else {
                 Text(
-                    text = "No results found",
+                    localizedUiText("No results found"),
                     style = MaterialTheme.typography.labelMedium,
                     color = colors.error
                 )
@@ -5485,11 +5487,11 @@ private fun ChatFindAndDeleteController(
             onConfirm = onConfirmDelete
         ) {
             Text(
-                if (hasSavedSession) {
+                localizedUiText(if (hasSavedSession) {
                     "This conversation and its attached media will be permanently deleted."
                 } else {
                     "Discard the current unsaved conversation?"
-                }
+                })
             )
         }
     }
@@ -5542,7 +5544,7 @@ private fun ChatFullscreenAndShareOverlays(
                     val res = com.shounak.localmeshai.ai.image.ImageGallerySaver.saveToGallery(context, imgPath)
                     Toast.makeText(
                         context,
-                        if (res.isSuccess) "Saved image to Pictures/Solus" else "Save failed: ${res.exceptionOrNull()?.message ?: "Unknown error"}",
+                        if (res.isSuccess) "Saved image to Pictures/HooshMan" else "Save failed: ${res.exceptionOrNull()?.message ?: "Unknown error"}",
                         Toast.LENGTH_SHORT
                     ).show()
                 },
@@ -5867,7 +5869,7 @@ private fun ChatTopControlsOverlay(
                 verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
                 LinearProgressIndicator(Modifier.fillMaxWidth())
-                Text("Checking model for retry…", style = MaterialTheme.typography.bodySmall)
+                Text(localizedUiText("Checking model for retry…"), style = MaterialTheme.typography.bodySmall)
             }
         }
     }
@@ -6103,7 +6105,7 @@ private fun ComposerModelPicker(
                 Spacer(modifier = Modifier.width(6.dp))
             }
             Text(
-                text = selectedName,
+                localizedUiText(selectedName),
                 style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Medium),
                 color = colors.onSurface,
                 overflow = TextOverflow.Ellipsis,
@@ -6160,13 +6162,13 @@ private fun ComposerModelPicker(
                         }
                         Column {
                             Text(
-                                text = "Add / Browse Models",
+                                localizedUiText("Add / Browse Models"),
                                 style = MaterialTheme.typography.bodyMedium,
                                 fontWeight = FontWeight.SemiBold,
                                 color = MaterialTheme.colorScheme.primary
                             )
                             Text(
-                                text = "Download or import local models",
+                                localizedUiText("Download or import local models"),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -6192,7 +6194,7 @@ private fun ComposerModelPicker(
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = "No models available",
+                        localizedUiText("No models available"),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -6208,7 +6210,7 @@ private fun ComposerModelPicker(
                                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                                 ) {
                                     Text(
-                                        model.cleanDisplayName,
+                                        localizedUiText(model.cleanDisplayName),
                                         style = MaterialTheme.typography.bodyMedium,
                                         fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
                                         color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
@@ -6227,7 +6229,7 @@ private fun ComposerModelPicker(
                                     }
                                 }
                                 Text(
-                                    when {
+                                    localizedUiText(when {
                                         isSelected && isModelReady -> "Loaded · Tap to eject"
                                         isSelected && isInitializing -> "Initialising / Loading… · Tap to eject"
                                         isSelected -> "Downloaded · Tap to initialize"
@@ -6237,7 +6239,7 @@ private fun ComposerModelPicker(
                                         model.supportsVision -> "Images"
                                         model.supportsAudio -> "Audio"
                                         else -> "Text"
-                                    },
+                                    }),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = when {
                                         isSelected && isModelReady -> Color(0xFF4CAF50)
@@ -6250,7 +6252,7 @@ private fun ComposerModelPicker(
                                 )
                                 val validation = validationStates[model.id]
                                 if (validation == ModelValidationState.Pending || validation == ModelValidationState.Checking) {
-                                    Text("Checking model…", style = MaterialTheme.typography.labelSmall)
+                                    Text(localizedUiText("Checking model…"), style = MaterialTheme.typography.labelSmall)
                                 }
                                 val stateLabel = when (model.status) {
                                     ModelStatus.Blocked -> "Blocked · ${model.loadRestriction?.reason ?: "Device restriction"}"
@@ -6260,7 +6262,7 @@ private fun ComposerModelPicker(
                                 }
                                 if (stateLabel != null) {
                                     Text(
-                                        text = stateLabel,
+                                        localizedUiText(stateLabel),
                                         style = MaterialTheme.typography.labelSmall,
                                         color = MaterialTheme.colorScheme.error,
                                         maxLines = 2,
@@ -6317,12 +6319,12 @@ private fun ComposerModelPicker(
                 ) {
                     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         Text(
-                            text = if (isCrash) "Model Blocked" else "Model Load Restriction",
+                            localizedUiText(if (isCrash) "Model Blocked" else "Model Load Restriction"),
                             style = MaterialTheme.typography.headlineSmall,
                             color = MaterialTheme.colorScheme.onSurface
                         )
                         Text(
-                            text = blockedModel.name,
+                            localizedUiText(blockedModel.name),
                             style = MaterialTheme.typography.titleMedium,
                             color = MaterialTheme.colorScheme.primary
                         )
@@ -6330,19 +6332,19 @@ private fun ComposerModelPicker(
                             ?: blockedModel.errorMessage
                             ?: "This model cannot run safely on this device due to system limitations."
                         Text(
-                            text = restrictionReason,
+                            localizedUiText(restrictionReason),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                         if (isCrash) {
                             Text(
-                                text = "This model previously crashed the app during native initialization. Try Anyway may crash the app again. A successful retry clears the device block.",
+                                localizedUiText("This model previously crashed the app during native initialization. Try Anyway may crash the app again. A successful retry clears the device block."),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.error
                             )
                         } else if (canTry) {
                             Text(
-                                text = "Trying this model anyway may cause out-of-memory errors or app instability.",
+                                localizedUiText("Trying this model anyway may cause out-of-memory errors or app instability."),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.error
                             )
@@ -6359,7 +6361,7 @@ private fun ComposerModelPicker(
                                 tintColor = MaterialTheme.colorScheme.surfaceContainerHighest,
                                 contentPadding = PaddingValues(horizontal = 16.dp, vertical = 0.dp)
                             ) {
-                                Text("Cancel")
+                                Text(localizedUiText("Cancel"))
                             }
                             if (canTry) {
                                 LiquidGlassButton(
@@ -6376,7 +6378,7 @@ private fun ComposerModelPicker(
                                 ) {
                                     Icon(AppIcons.Info, contentDescription = null, modifier = Modifier.size(16.dp))
                                     Spacer(modifier = Modifier.width(6.dp))
-                                    Text("Try Anyway")
+                                    Text(localizedUiText("Try Anyway"))
                                 }
                             }
                         }
@@ -6408,17 +6410,17 @@ private fun ComposerModelPicker(
                 ) {
                     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         Text(
-                            text = "Model Needs Attention",
+                            localizedUiText("Model Needs Attention"),
                             style = MaterialTheme.typography.headlineSmall,
                             color = MaterialTheme.colorScheme.onSurface
                         )
                         Text(
-                            text = failedModel.name,
+                            localizedUiText(failedModel.name),
                             style = MaterialTheme.typography.titleMedium,
                             color = MaterialTheme.colorScheme.primary
                         )
                         Text(
-                            text = failedModel.errorMessage ?: "Validation failed for this model file. It may be incomplete, corrupted, or an unsupported architecture variant.",
+                            localizedUiText(failedModel.errorMessage ?: "Validation failed for this model file. It may be incomplete, corrupted, or an unsupported architecture variant."),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -6434,7 +6436,7 @@ private fun ComposerModelPicker(
                                 tintColor = MaterialTheme.colorScheme.surfaceContainerHighest,
                                 contentPadding = PaddingValues(horizontal = 16.dp, vertical = 0.dp)
                             ) {
-                                Text("Close")
+                                Text(localizedUiText("Close"))
                             }
                         }
                     }
@@ -6452,15 +6454,15 @@ private fun MetricRow(modelName: String, lastDuration: Long, tokensPerSecond: Fl
             .horizontalScroll(rememberScrollState()),
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        AssistChip(onClick = {}, label = { Text(modelName) })
+        AssistChip(onClick = {}, label = { Text(localizedUiText(modelName)) })
         if (lastDuration > 0L) {
             val timeLabel = if (lastDuration >= 1_000L) {
                 String.format(Locale.US, "%.1f s", lastDuration / 1_000.0)
             } else {
                 "${lastDuration} ms"
             }
-            AssistChip(onClick = {}, label = { Text(timeLabel) })
-            AssistChip(onClick = {}, label = { Text(String.format(Locale.US, "%.1f tok/s", tokensPerSecond)) })
+            AssistChip(onClick = {}, label = { Text(localizedUiText(timeLabel)) })
+            AssistChip(onClick = {}, label = { Text(localizedUiText(String.format(Locale.US, "%.1f tok/s", tokensPerSecond))) })
         }
     }
 }
@@ -6864,14 +6866,14 @@ private fun EmptyState(
             }
             Spacer(modifier = Modifier.height(16.dp))
             Text(
-                title,
+                localizedUiText(title),
                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold),
                 textAlign = TextAlign.Center,
                 color = MaterialTheme.colorScheme.onSurface
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                subtitle,
+                localizedUiText(subtitle),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center
@@ -6894,7 +6896,7 @@ private fun EmptyState(
                     )
                     Spacer(Modifier.width(8.dp))
                     Text(
-                        actionLabel,
+                        localizedUiText(actionLabel),
                         style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold),
                         color = MaterialTheme.colorScheme.onSurface
                     )
@@ -6913,7 +6915,7 @@ private fun ErrorCard(message: String) {
         shape = RoundedCornerShape(16.dp)
     ) {
         Text(
-            message,
+            localizedUiText(message),
             modifier = Modifier.padding(12.dp),
             color = MaterialTheme.colorScheme.onErrorContainer,
             style = MaterialTheme.typography.bodySmall
@@ -6977,7 +6979,7 @@ private fun ThinkingProcessCard(
                     modifier = Modifier.size(18.dp)
                 )
                 Text(
-                    text = if (isThinkingActive) "Thinking process…" else "Thinking process",
+                    localizedUiText(if (isThinkingActive) "Thinking process…" else "Thinking process"),
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -7012,11 +7014,11 @@ private fun ThinkingProcessCard(
                 messageId.isNotEmpty() &&
                 findHighlight.focusedMessageId == messageId
             Text(
-                text = com.shounak.localmeshai.ui.components.applyFindInChatHighlights(
+                localizedUiText(com.shounak.localmeshai.ui.components.applyFindInChatHighlights(
                     text = thinkingText,
                     query = findHighlight.query,
                     isFocusedMessage = isFocusedMatch
-                ),
+                )),
                 style = MaterialTheme.typography.bodyMedium.copy(
                     fontStyle = androidx.compose.ui.text.font.FontStyle.Italic
                 ),
@@ -7278,7 +7280,7 @@ private fun ChatBubble(
                             val res = com.shounak.localmeshai.ai.image.ImageGallerySaver.saveToGallery(context, imagePath)
                             Toast.makeText(
                                 context,
-                                if (res.isSuccess) "Saved image to Pictures/Solus" else "Save failed: ${res.exceptionOrNull()?.message ?: "Unknown error"}",
+                                if (res.isSuccess) "Saved image to Pictures/HooshMan" else "Save failed: ${res.exceptionOrNull()?.message ?: "Unknown error"}",
                                 Toast.LENGTH_SHORT
                             ).show()
                         },
@@ -7320,7 +7322,7 @@ private fun ChatBubble(
                                     modifier = Modifier.size(16.dp)
                                 )
                                 Text(
-                                    text = "Stopped before an answer was generated",
+                                    localizedUiText("Stopped before an answer was generated"),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
@@ -7382,7 +7384,7 @@ private fun ChatBubble(
                                 horizontalArrangement = Arrangement.spacedBy(4.dp)
                             ) {
                                 Text(
-                                    text = "📚 Sourced from ${ragSources.joinToString(", ")} ($ragChunkCount chunks, $ragTopMatchPct% match)",
+                                    localizedUiText("📚 Sourced from ${ragSources.joinToString(", ")} ($ragChunkCount chunks, $ragTopMatchPct% match)"),
                                     style = MaterialTheme.typography.labelSmall,
                                     color = MaterialTheme.colorScheme.onPrimaryContainer
                                 )
@@ -7422,7 +7424,7 @@ private fun ChatBubble(
                                 }
                                 if (classifiedError != null) {
                                     Text(
-                                        text = classifiedError.headline,
+                                        localizedUiText(classifiedError.headline),
                                         style = MaterialTheme.typography.labelMedium,
                                         fontWeight = FontWeight.SemiBold,
                                         color = if (isRecoverableNotice) {
@@ -7433,7 +7435,7 @@ private fun ChatBubble(
                                     )
                                 }
                                 Text(
-                                    text = effectiveError,
+                                    localizedUiText(effectiveError),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = if (isRecoverableNotice) {
                                         MaterialTheme.colorScheme.onSurface
@@ -7443,7 +7445,7 @@ private fun ChatBubble(
                                 )
                                 if (classifiedError != null && classifiedError.suggestion.isNotBlank()) {
                                     Text(
-                                        text = "Tip: ${classifiedError.suggestion}",
+                                        localizedUiText("Tip: ${classifiedError.suggestion}"),
                                         style = MaterialTheme.typography.bodySmall,
                                         color = if (isRecoverableNotice) {
                                             MaterialTheme.colorScheme.onSurfaceVariant
@@ -7472,7 +7474,7 @@ private fun ChatBubble(
                                                     modifier = Modifier.size(13.dp)
                                                 )
                                                 Spacer(modifier = Modifier.width(4.dp))
-                                                Text("Retry", style = MaterialTheme.typography.labelSmall)
+                                                Text(localizedUiText("Retry"), style = MaterialTheme.typography.labelSmall)
                                             }
                                         }
                                         if (showRepoReportAction) {
@@ -7498,7 +7500,7 @@ private fun ChatBubble(
                                             ) {
                                                 Icon(AppIcons.Bug, contentDescription = null, modifier = Modifier.size(13.dp))
                                                 Spacer(modifier = Modifier.width(4.dp))
-                                                Text("Report Crash to Repo", style = MaterialTheme.typography.labelSmall)
+                                                Text(localizedUiText("Report Crash to Repo"), style = MaterialTheme.typography.labelSmall)
                                             }
                                         }
                                     }
@@ -7544,7 +7546,7 @@ private fun ChatBubble(
                                     val res = com.shounak.localmeshai.ai.image.ImageGallerySaver.saveToGallery(context, path)
                                     Toast.makeText(
                                         context,
-                                        if (res.isSuccess) "Saved image to Pictures/Solus" else "Save failed: ${res.exceptionOrNull()?.message ?: "Unknown error"}",
+                                        if (res.isSuccess) "Saved image to Pictures/HooshMan" else "Save failed: ${res.exceptionOrNull()?.message ?: "Unknown error"}",
                                         Toast.LENGTH_SHORT
                                     ).show()
                                 }
@@ -7673,7 +7675,7 @@ private fun CodeBlock(
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Text(
-                    text = language.ifBlank { "code" }.uppercase(),
+                    localizedUiText(language.ifBlank { "code" }.uppercase()),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.primary
                 )
@@ -7692,7 +7694,7 @@ private fun CodeBlock(
                 ) {
                     if (copied) {
                         Text(
-                            "Copied!",
+                            localizedUiText("Copied!"),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.primary
                         )
@@ -7722,11 +7724,11 @@ private fun CodeBlock(
                     currentMessageId.isNotEmpty() &&
                     findHighlight.focusedMessageId == currentMessageId
                 Text(
-                    text = com.shounak.localmeshai.ui.components.applyFindInChatHighlights(
+                    localizedUiText(com.shounak.localmeshai.ui.components.applyFindInChatHighlights(
                         text = code,
                         query = findHighlight.query,
                         isFocusedMessage = isFocusedMatch
-                    ),
+                    )),
                     fontFamily = FontFamily.Monospace,
                     style = MaterialTheme.typography.bodySmall.copy(
                         fontSize = androidx.compose.ui.unit.TextUnit(
@@ -7831,7 +7833,7 @@ private fun SessionTypeTag(
                 modifier = Modifier.size(11.dp)
             )
             Text(
-                text = visuals.label,
+                localizedUiText(visuals.label),
                 style = MaterialTheme.typography.labelSmall.copy(
                     fontWeight = FontWeight.SemiBold,
                     fontSize = 10.5.sp
@@ -7890,7 +7892,7 @@ private fun DrawerShortcutRow(
         )
         Spacer(modifier = Modifier.width(14.dp))
         Text(
-            text = label,
+            localizedUiText(label),
             style = MaterialTheme.typography.bodyLarge.copy(
                 fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Medium,
                 fontSize = 15.sp
@@ -8094,7 +8096,7 @@ internal fun ChatHistoryDrawer(
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         Text(
-                            text = "Solus",
+                            localizedUiText("HooshMan"),
                             style = MaterialTheme.typography.titleLarge.copy(
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 23.sp,
@@ -8154,7 +8156,7 @@ internal fun ChatHistoryDrawer(
                             onValueChange = { historyQuery = it },
                             placeholder = {
                                 Text(
-                                    "Search conversations...",
+                                    localizedUiText("Search conversations..."),
                                     style = MaterialTheme.typography.bodyMedium,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis
@@ -8223,7 +8225,7 @@ internal fun ChatHistoryDrawer(
                     )
 
                     Text(
-                        text = "RECENT CHATS",
+                        localizedUiText("RECENT CHATS"),
                         style = MaterialTheme.typography.labelMedium.copy(
                             fontWeight = FontWeight.Bold,
                             fontSize = 11.sp,
@@ -8243,12 +8245,12 @@ internal fun ChatHistoryDrawer(
                             contentAlignment = Alignment.TopStart
                         ) {
                             Text(
-                                text = if (historyQuery.isNotBlank()) "No conversations match your search."
+                                localizedUiText(if (historyQuery.isNotBlank()) "No conversations match your search."
                                        else when (filterType) {
                                            HistoryFilterType.All -> "No messages yet."
                                            HistoryFilterType.Text -> "No text chats yet."
                                            HistoryFilterType.Vision -> "No vision chats yet."
-                                       },
+                                       }),
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -8375,7 +8377,7 @@ internal fun ChatHistoryDrawer(
                                             )
                                         }
                                         Text(
-                                            text = title,
+                                            localizedUiText(title),
                                             style = MaterialTheme.typography.bodyMedium.copy(
                                                 fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal
                                             ),
@@ -8548,7 +8550,7 @@ private fun FullscreenAnswerPanel(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
-                    Text(title, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface)
+                    Text(localizedUiText(title), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface)
                     LiquidGlassButton(
                         onClick = onClose,
                         hazeState = hazeState,
@@ -8593,7 +8595,7 @@ private fun FullscreenAnswerPanel(
                                         modifier = Modifier.size(16.dp)
                                     )
                                     Text(
-                                        text = "Stopped before an answer was generated",
+                                        localizedUiText("Stopped before an answer was generated"),
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
@@ -8602,14 +8604,14 @@ private fun FullscreenAnswerPanel(
                         }
                         val rawVisibleText = presentation.displayText.ifBlank { if (message.isUser) "" else "Answers will appear here." }
                         val answerSegments = if (message.isUser || presentation.displayText.isBlank()) {
-                            listOf(ModelAnswerSegment.Text(rawVisibleText))
+                            listOf(ModelAnswerSegment.Text(localizedUiText(rawVisibleText)))
                         } else {
                             presentation.segments
                         }
                         answerSegments.forEach { segment ->
                             when (segment) {
                                 is ModelAnswerSegment.Text -> Text(
-                                    text = segment.text.toAsteriskEmphasisText(),
+                                    localizedUiText(segment.text.toAsteriskEmphasisText()),
                                     modifier = Modifier.fillMaxWidth(),
                                     color = MaterialTheme.colorScheme.onSurface
                                 )
@@ -8645,7 +8647,7 @@ internal fun ToolUseChip(uses: List<com.shounak.localmeshai.ai.tools.ToolUse>, m
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.2f))
     ) {
         Column(Modifier.clickable { expanded = !expanded }.padding(10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text("Used ${uses.map { it.name }.distinct().joinToString()} ${if (expanded) "▴" else "▾"}",
+            Text(localizedUiText("Used ${uses.map { it.name }.distinct().joinToString()} ${if (expanded) "▴" else "▾"}"),
                 style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
             if (expanded) uses.forEach { use ->
                 val context = LocalContext.current
@@ -8655,18 +8657,18 @@ internal fun ToolUseChip(uses: List<com.shounak.localmeshai.ai.tools.ToolUse>, m
                 val prettyResult = runCatching { org.json.JSONObject(use.result).toString(2) }
                     .recoverCatching { org.json.JSONArray(use.result).toString(2) }
                     .getOrDefault(use.result)
-                Text(use.name, style = MaterialTheme.typography.titleSmall,
+                Text(localizedUiText(use.name), style = MaterialTheme.typography.titleSmall,
                     color = MaterialTheme.colorScheme.primary)
-                Text("Input", style = MaterialTheme.typography.labelSmall,
+                Text(localizedUiText("Input"), style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
                 SelectionContainer {
-                    Text(prettyArguments, modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                    Text(localizedUiText(prettyArguments), modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
                         style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace),
                         textAlign = TextAlign.Left, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween) {
-                    Text("Raw tool result", style = MaterialTheme.typography.labelSmall,
+                    Text(localizedUiText("Raw tool result"), style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant)
                     IconButton(onClick = {
                         val clipboard = context.getSystemService(android.content.Context.CLIPBOARD_SERVICE)
@@ -8680,7 +8682,7 @@ internal fun ToolUseChip(uses: List<com.shounak.localmeshai.ai.tools.ToolUse>, m
                 Surface(color = MaterialTheme.colorScheme.surfaceContainerLowest,
                     shape = RoundedCornerShape(8.dp)) {
                     SelectionContainer {
-                        Text(prettyResult, modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())
+                        Text(localizedUiText(prettyResult), modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())
                             .padding(10.dp), style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace),
                             textAlign = TextAlign.Left, color = MaterialTheme.colorScheme.onSurface)
                     }

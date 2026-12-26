@@ -83,7 +83,7 @@ class PrepareReleaseApkTest(unittest.TestCase):
         self.assertEqual(3, run.call_count)
         self.assertEqual("-P", run.call_args_list[0].args[0][1])
         self.assertEqual("verify", run.call_args_list[2].args[0][1])
-        self.assertFalse(list(self.root.glob("solus-sign-*")))
+        self.assertFalse(list(self.root.glob("hooshman-sign-*")))
 
     def test_wrong_certificate_removes_output_and_key(self):
         (self.artifact / "app-release-unsigned.apk").touch()
@@ -95,7 +95,7 @@ class PrepareReleaseApkTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "does not match"):
                 self.run_prepare("signed-release")
         self.assertFalse(list(self.output.glob("*")))
-        self.assertFalse(list(self.root.glob("solus-sign-*")))
+        self.assertFalse(list(self.root.glob("hooshman-sign-*")))
 
     def test_signing_tool_failure_does_not_leave_output_or_keystore(self):
         (self.artifact / "app-release-unsigned.apk").touch()
@@ -108,7 +108,7 @@ class PrepareReleaseApkTest(unittest.TestCase):
             with self.assertRaises(subprocess.CalledProcessError):
                 self.run_prepare("signed-release")
         self.assertFalse(list(self.output.glob("*")))
-        self.assertFalse(list(self.root.glob("solus-sign-*")))
+        self.assertFalse(list(self.root.glob("hooshman-sign-*")))
 
 
 if __name__ == "__main__":

@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
-    branches: [main]
+    branches: [main, 'release/**']
   schedule:
     - cron: '15 2 * * *' # Daily full verification and APK build (UTC)
   workflow_dispatch:
@@ -91,10 +91,34 @@ jobs:
           name: hooshman-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 90
 
       - name: Build release APK
         run: ./gradlew assembleRelease
+
+      - name: Build Google Play release variant
+        run: ./gradlew assemblePlayRelease
+
+      - name: Verify Google Play APK excludes sideload permission
+        run: |
+          PLAY_APK=$(python3 -c "import json; data=json.load(open('app/build/outputs/apk/playRelease/output-metadata.json')); print('app/build/outputs/apk/playRelease/' + data['elements'][0]['outputFile'])")
+          ANDROID_ROOT="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          AAPT=$(find "$ANDROID_ROOT/build-tools" -type f -name aapt | sort -V | tail -n 1)
+          test -n "$AAPT"
+          "$AAPT" dump permissions "$PLAY_APK" | tee build/play-release-permissions.txt
+          if grep -q "android.permission.REQUEST_INSTALL_PACKAGES" build/play-release-permissions.txt; then
+            echo "Play release APK unexpectedly requests REQUEST_INSTALL_PACKAGES" >&2
+            exit 1
+          fi
+          echo "Verified: Play release APK does not request REQUEST_INSTALL_PACKAGES"
+
+      - name: Upload Google Play release APK (unsigned CI build)
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: hooshman-play-release-apk
+          path: app/build/outputs/apk/playRelease/*.apk
+          if-no-files-found: error
+          retention-days: 90
 
       - name: Verify release APK size and structure
         run: |
@@ -114,7 +138,7 @@ jobs:
           name: hooshman-release-apk
           path: ${{ env.RELEASE_APK }}
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 90
 
       - name: Upload APK size report
         if: ${{ !cancelled() }}
@@ -123,7 +147,7 @@ jobs:
           name: hooshman-apk-size-report
           path: build/reports/apk-size/release-size-report.json
           if-no-files-found: warn
-          retention-days: 14
+          retention-days: 90
 
       - name: Upload R8 mapping
         if: ${{ !cancelled() }}
@@ -132,7 +156,7 @@ jobs:
           name: hooshman-release-r8-mapping
           path: app/build/outputs/mapping/release/
           if-no-files-found: warn
-          retention-days: 14
+          retention-days: 90
 
       - name: Upload native debug symbols
         if: ${{ !cancelled() }}
@@ -141,4 +165,4 @@ jobs:
           name: hooshman-release-native-symbols
           path: app/build/outputs/native-debug-symbols/release/
           if-no-files-found: warn
-          retention-days: 14
+          retention-days: 90

@@ -8,36 +8,57 @@ import org.junit.Test
 class StarterModelRecommenderTest {
 
     @Test
-    fun lowRamDeviceSelectsUltraLightStarterModelWithoutToken() {
-        val rec = StarterModelRecommender.recommend(
-            totalRamGb = 4.0,
-            availableRamMb = 1_200L
-        )
-        assertNotNull(rec)
-        assertEquals("smollm2_135m_gguf", rec!!.model.id)
-        assertFalse(rec.model.requiresHuggingFaceToken)
+    fun capableDeviceSelectsMultilingualQwen35PrimaryForAnyLanguage() {
+        listOf("fa", "ar", "en").forEach { language ->
+            val rec = StarterModelRecommender.recommend(
+                totalRamGb = 8.0,
+                availableRamMb = 3_800L,
+                preferredLanguage = language,
+                availableStorageMb = 5_000L
+            )
+            assertNotNull(rec)
+            assertEquals("qwen35_multilingual_2b_q4_gguf", rec!!.model.id)
+            assertFalse(rec.model.requiresHuggingFaceToken)
+            assertEquals(
+                "a8b50de00b780c0f3c16f07cb041a1ecd678b6e22fd8cde91e57fe4b5031523b",
+                rec.model.sha256
+            )
+        }
     }
 
     @Test
-    fun midRamDeviceSelectsCompactStarterModel() {
+    fun moderateDeviceKeepsPersianModelAsTemporaryFallback() {
         val rec = StarterModelRecommender.recommend(
             totalRamGb = 6.0,
-            availableRamMb = 2_200L
+            availableRamMb = 2_200L,
+            preferredLanguage = "ar",
+            availableStorageMb = 2_000L
         )
         assertNotNull(rec)
-        assertEquals("smollm2_360m_gguf", rec!!.model.id)
-        assertFalse(rec.model.requiresHuggingFaceToken)
+        assertEquals("qwen35_persian_agent_q4_gguf", rec!!.model.id)
     }
 
     @Test
-    fun eightGbDeviceSelectsShaVerifiedOneBillionStarterModel() {
+    fun lowMemoryDeviceUsesSmallFallbackInsteadOfTryingTwoBillionModel() {
         val rec = StarterModelRecommender.recommend(
-            totalRamGb = 8.0,
-            availableRamMb = 3_800L
+            totalRamGb = 4.0,
+            availableRamMb = 1_200L,
+            preferredLanguage = "en",
+            availableStorageMb = 700L
         )
         assertNotNull(rec)
-        assertEquals("llama32_1b_gguf", rec!!.model.id)
-        assertFalse(rec.model.requiresHuggingFaceToken)
-        assertFalse(rec.model.sha256.isNullOrBlank())
+        assertEquals("qwen25_05b_gguf", rec!!.model.id)
+    }
+
+    @Test
+    fun multilingualPrimaryIsNotSelectedWithoutEnoughStorage() {
+        val rec = StarterModelRecommender.recommend(
+            totalRamGb = 8.0,
+            availableRamMb = 3_800L,
+            preferredLanguage = "fa",
+            availableStorageMb = 1_000L
+        )
+        assertNotNull(rec)
+        assertEquals("qwen35_persian_agent_q4_gguf", rec!!.model.id)
     }
 }

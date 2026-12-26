@@ -1,5 +1,7 @@
 package com.shounak.localmeshai.ui.screens
 
+import com.shounak.localmeshai.ui.localization.localizedUiText
+
 import com.shounak.localmeshai.ui.components.AppIcons
 
 import android.net.Uri
@@ -177,7 +179,7 @@ fun AddModelSheet(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = "Add Model",
+                        localizedUiText("Add Model"),
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold
                     )
@@ -273,7 +275,7 @@ private fun PhoneImportSection(
 
     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
         Text(
-            text = "Select model weights along with configuration, tokenizer, or processor files. Multi-folder pipelines can be imported as .zip or .solusmodel archives.",
+            localizedUiText("Select model weights along with configuration, tokenizer, or processor files. Multi-folder pipelines can be imported as .zip or .solusmodel archives."),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -288,7 +290,7 @@ private fun PhoneImportSection(
                     border = BorderStroke(0.6.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.40f))
                 ) {
                     Text(
-                        text = format,
+                        localizedUiText(format),
                         style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.5.sp),
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.5.dp)
@@ -311,7 +313,7 @@ private fun PhoneImportSection(
         ) {
             Icon(AppIcons.FolderOpen, contentDescription = null, modifier = Modifier.size(20.dp))
             Spacer(modifier = Modifier.width(8.dp))
-            Text(if (inspectedResult != null) "Choose different files" else "Select model files from phone")
+            Text(localizedUiText(if (inspectedResult != null) "Choose different files" else "Select model files from phone"))
         }
 
         if (isInspecting) {
@@ -324,7 +326,7 @@ private fun PhoneImportSection(
             ) {
                 CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
                 Spacer(modifier = Modifier.width(12.dp))
-                Text(inspectionStatus, style = MaterialTheme.typography.bodyMedium)
+                Text(localizedUiText(inspectionStatus), style = MaterialTheme.typography.bodyMedium)
             }
         }
 
@@ -353,13 +355,13 @@ private fun PhoneImportSection(
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Text(
-                        text = effectiveError.userTitle,
+                        localizedUiText(effectiveError.userTitle),
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onErrorContainer
                     )
                     Text(
-                        text = effectiveError.userMessage,
+                        localizedUiText(effectiveError.userMessage),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onErrorContainer
                     )
@@ -372,14 +374,14 @@ private fun PhoneImportSection(
                             contentPadding = PaddingValues(0.dp)
                         ) {
                             Text(
-                                text = if (showDetails) "Hide details" else "Details",
+                                localizedUiText(if (showDetails) "Hide details" else "Details"),
                                 style = MaterialTheme.typography.labelMedium,
                                 color = MaterialTheme.colorScheme.error
                             )
                         }
                         if (showDetails) {
                             Text(
-                                text = details,
+                                localizedUiText(details),
                                 style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace),
                                 color = MaterialTheme.colorScheme.onErrorContainer.copy(alpha = 0.85f),
                                 modifier = Modifier
@@ -409,7 +411,7 @@ private fun PhoneImportSection(
                         shape = RoundedCornerShape(12.dp),
                         tintColor = MaterialTheme.colorScheme.error.copy(alpha = 0.35f)
                     ) {
-                        Text(effectiveError.actionText)
+                        Text(localizedUiText(effectiveError.actionText))
                     }
                 }
             }
@@ -434,28 +436,28 @@ private fun PhoneImportSection(
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Text(
-                        text = "Inspected Model Ready",
+                        localizedUiText("Inspected Model Ready"),
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.primary
                     )
-                    Text("Name: ${bundle.displayName}", style = MaterialTheme.typography.bodyMedium)
-                    Text("Backend: ${bundle.backend}", style = MaterialTheme.typography.bodySmall)
+                    Text(localizedUiText("Name: ${bundle.displayName}"), style = MaterialTheme.typography.bodyMedium)
+                    Text(localizedUiText("Backend: ${bundle.backend}"), style = MaterialTheme.typography.bodySmall)
 
                     val caps = mutableListOf<String>()
                     if (bundle.capabilities.supportsText) caps.add("Text generation")
                     if (bundle.capabilities.supportsVision) caps.add("Vision / Image")
                     if (bundle.capabilities.supportsAudio) caps.add("Audio")
-                    Text("Capabilities: ${caps.joinToString(", ")}", style = MaterialTheme.typography.bodySmall)
+                    Text(localizedUiText("Capabilities: ${caps.joinToString(", ")}"), style = MaterialTheme.typography.bodySmall)
 
                     val sizeMb = bundle.totalSizeBytes / (1024 * 1024)
                     val sizeStr = if (sizeMb > 1024) String.format(Locale.US, "%.1f GiB", sizeMb / 1024f) else "$sizeMb MiB"
-                    Text("Total Size: $sizeStr (${bundle.allArtifacts.size} file${if (bundle.allArtifacts.size > 1) "s" else ""})", style = MaterialTheme.typography.bodySmall)
+                    Text(localizedUiText("Total Size: $sizeStr (${bundle.allArtifacts.size} file${if (bundle.allArtifacts.size > 1) "s" else ""})"), style = MaterialTheme.typography.bodySmall)
 
                     Spacer(modifier = Modifier.height(4.dp))
-                    Text("Artifacts:", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
+                    Text(localizedUiText("Artifacts:"), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
                     bundle.allArtifacts.forEach { artifact ->
-                        Text("• [${artifact.role.name}] ${artifact.displayName}", style = MaterialTheme.typography.labelSmall)
+                        Text(localizedUiText("• [${artifact.role.name}] ${artifact.displayName}"), style = MaterialTheme.typography.labelSmall)
                     }
 
                     Spacer(modifier = Modifier.height(8.dp))
@@ -479,11 +481,11 @@ private fun PhoneImportSection(
                                 color = MaterialTheme.colorScheme.primary
                             )
                             Spacer(modifier = Modifier.width(8.dp))
-                            Text("Registering...")
+                            Text(localizedUiText("Registering..."))
                         } else {
                             Icon(AppIcons.CheckCircle, contentDescription = null, modifier = Modifier.size(18.dp))
                             Spacer(modifier = Modifier.width(8.dp))
-                            Text("Register Model")
+                            Text(localizedUiText("Register Model"))
                         }
                     }
                 }
@@ -520,11 +522,11 @@ private fun HuggingFaceImportSection(
     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
         if (repositoryDownloadStates.values.any { it.description == "Queued" || it.description.startsWith("Downloading") }) {
             TextButton(onClick = { com.shounak.localmeshai.utils.RepositoryFileDownloads.cancel(context) }) {
-                Text("Cancel repository downloads")
+                Text(localizedUiText("Cancel repository downloads"))
             }
         }
         Text(
-            text = "Browse and download models directly from Hugging Face repositories. Required companions and shards are resolved automatically.",
+            localizedUiText("Browse and download models directly from Hugging Face repositories. Required companions and shards are resolved automatically."),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -539,7 +541,7 @@ private fun HuggingFaceImportSection(
                     border = BorderStroke(0.6.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.40f))
                 ) {
                     Text(
-                        text = format,
+                        localizedUiText(format),
                         style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.5.sp),
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.5.dp)
@@ -564,7 +566,7 @@ private fun HuggingFaceImportSection(
                     .fillMaxWidth()
                     .defaultMinSize(minHeight = 56.dp)
                     .padding(horizontal = 2.dp),
-                label = { Text("Repository or model URL") },
+                label = { Text(localizedUiText("Repository or model URL")) },
                 leadingIcon = { Icon(AppIcons.Link, contentDescription = null) },
                 singleLine = true,
                 shape = RoundedCornerShape(12.dp)
@@ -584,7 +586,7 @@ private fun HuggingFaceImportSection(
                 tintColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.22f),
                 contentPadding = PaddingValues(horizontal = 14.dp, vertical = 0.dp)
             ) {
-                Text(if (mainViewModel.classifyModelInput(inputUrl) == com.shounak.localmeshai.ui.viewmodels.ModelInputClassification.HuggingFace) "Browse repository files" else "Add & download")
+                Text(localizedUiText(if (mainViewModel.classifyModelInput(inputUrl) == com.shounak.localmeshai.ui.viewmodels.ModelInputClassification.HuggingFace) "Browse repository files" else "Add & download"))
             }
         }
 
@@ -599,7 +601,7 @@ private fun HuggingFaceImportSection(
                 ) {
                     CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
                     Spacer(modifier = Modifier.width(12.dp))
-                    Text("Listing repository files...", style = MaterialTheme.typography.bodyMedium)
+                    Text(localizedUiText("Listing repository files..."), style = MaterialTheme.typography.bodyMedium)
                 }
             }
 
@@ -618,14 +620,14 @@ private fun HuggingFaceImportSection(
                 ) {
                     Column(modifier = Modifier.padding(14.dp)) {
                         Text(
-                            text = "Resolution Notice",
+                            localizedUiText("Resolution Notice"),
                             style = MaterialTheme.typography.titleSmall,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onErrorContainer
                         )
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
-                            text = state.message,
+                            localizedUiText(state.message),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onErrorContainer
                         )
@@ -636,7 +638,7 @@ private fun HuggingFaceImportSection(
                                 onClick = { mainViewModel.openSettings(false) },
                                 modifier = Modifier.defaultMinSize(minHeight = 48.dp)
                             ) {
-                                Text("Open Settings for HF Token")
+                                Text(localizedUiText("Open Settings for HF Token"))
                             }
                         }
                     }
@@ -662,20 +664,20 @@ private fun HuggingFaceImportSection(
                     shape = RoundedCornerShape(16.dp)
                 ) {
                     Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                        Text("Repository: ${repoInfo.repoId}", style = MaterialTheme.typography.titleMedium,
+                        Text(localizedUiText("Repository: ${repoInfo.repoId}"), style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
-                        Text("Revision: ${repoInfo.commitSha.take(10)} (${repoInfo.requestedRevision})", style = MaterialTheme.typography.bodySmall)
-                        Text("Repository files (${state.browseFiles.size})", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+                        Text(localizedUiText("Revision: ${repoInfo.commitSha.take(10)} (${repoInfo.requestedRevision})"), style = MaterialTheme.typography.bodySmall)
+                        Text(localizedUiText("Repository files (${state.browseFiles.size})"), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
                         Text(
-                            text = "Select files to download. Shards and required companions are included automatically.",
+                            localizedUiText("Select files to download. Shards and required companions are included automatically."),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                         OutlinedTextField(value = fileFilter, onValueChange = { fileFilter = it },
-                            label = { Text("Filter files") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+                            label = { Text(localizedUiText("Filter files")) }, singleLine = true, modifier = Modifier.fillMaxWidth())
                         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                            TextButton(onClick = { mainViewModel.selectAllHfFiles(true) }, enabled = !isSubmittingVariant) { Text("Select all files") }
-                            TextButton(onClick = { mainViewModel.selectAllHfFiles(false) }, enabled = !isSubmittingVariant) { Text("Clear selection") }
+                            TextButton(onClick = { mainViewModel.selectAllHfFiles(true) }, enabled = !isSubmittingVariant) { Text(localizedUiText("Select all files")) }
+                            TextButton(onClick = { mainViewModel.selectAllHfFiles(false) }, enabled = !isSubmittingVariant) { Text(localizedUiText("Clear selection")) }
                         }
                         Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                             filtered.forEach { file ->
@@ -694,7 +696,7 @@ private fun HuggingFaceImportSection(
                                     TickFileSelector(checked)
                                     Spacer(Modifier.width(10.dp))
                                     Column(Modifier.weight(1f)) {
-                                        Text(file.path, style = MaterialTheme.typography.bodyMedium,
+                                        Text(localizedUiText(file.path), style = MaterialTheme.typography.bodyMedium,
                                             fontWeight = if (checked) FontWeight.Bold else FontWeight.Normal)
                                         val variant = variantByMainPath[file.path]
                                         val category = when {
@@ -703,28 +705,28 @@ private fun HuggingFaceImportSection(
                                             file.isProjector -> "Vision projector companion"
                                             else -> "Files only / companion"
                                         }
-                                        Text("${repositoryFileSize(file.sizeBytes)} • $category", style = MaterialTheme.typography.labelSmall,
+                                        Text(localizedUiText("${repositoryFileSize(file.sizeBytes)} • $category"), style = MaterialTheme.typography.labelSmall,
                                             color = if (automatic) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
-                                        download?.let { Text(it.description, style = MaterialTheme.typography.labelSmall) }
+                                        download?.let { Text(localizedUiText(it.description), style = MaterialTheme.typography.labelSmall) }
                                     }
                                     download?.localPath?.let { path ->
-                                        TextButton(onClick = { com.shounak.localmeshai.utils.AttachmentViewerUtils.openFileInExternalViewer(context, java.io.File(path)) }) { Text("Open") }
+                                        TextButton(onClick = { com.shounak.localmeshai.utils.AttachmentViewerUtils.openFileInExternalViewer(context, java.io.File(path)) }) { Text(localizedUiText("Open")) }
                                     }
                                 }
                             }
                         }
-                        if (filtered.isEmpty()) Text("No files match this filter.", style = MaterialTheme.typography.bodySmall)
+                        if (filtered.isEmpty()) Text(localizedUiText("No files match this filter."), style = MaterialTheme.typography.bodySmall)
                         val automaticFiles = plan.downloadFiles.filter { it.path in plan.automaticPaths }
                         if (automaticFiles.isNotEmpty()) {
-                            Text("Automatic bundle files (${automaticFiles.size})", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelMedium)
+                            Text(localizedUiText("Automatic bundle files (${automaticFiles.size})"), fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelMedium)
                             Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                automaticFiles.forEach { Text("• ${it.path} (${repositoryFileSize(it.sizeBytes)})", style = MaterialTheme.typography.labelSmall) }
+                                automaticFiles.forEach { Text(localizedUiText("• ${it.path} (${repositoryFileSize(it.sizeBytes)})"), style = MaterialTheme.typography.labelSmall) }
                             }
                         }
-                        if (plan.models.isNotEmpty()) Text("${plan.models.size} model bundle(s); ${plan.extraFiles.size} other file(s). Additional export-declared assets are fetched when needed.", style = MaterialTheme.typography.bodySmall)
-                        if (plan.extraFiles.isNotEmpty()) Text("Other files are saved in Solus repository storage. Reopen this repository to view or open completed downloads.", style = MaterialTheme.typography.bodySmall)
-                        submissionSummary?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary) }
-                        (variantSubmissionError ?: actionError)?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }
+                        if (plan.models.isNotEmpty()) Text(localizedUiText("${plan.models.size} model bundle(s); ${plan.extraFiles.size} other file(s). Additional export-declared assets are fetched when needed."), style = MaterialTheme.typography.bodySmall)
+                        if (plan.extraFiles.isNotEmpty()) Text(localizedUiText("Other files are saved in HooshMan repository storage. Reopen this repository to view or open completed downloads."), style = MaterialTheme.typography.bodySmall)
+                        submissionSummary?.let { Text(localizedUiText(it), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary) }
+                        (variantSubmissionError ?: actionError)?.let { Text(localizedUiText(it), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }
                         LiquidGlassButton(onClick = { actionError = null; mainViewModel.downloadSelectedHuggingFaceFiles(sheetSessionId) },
                             enabled = selectedPaths.isNotEmpty() && !isSubmittingVariant, hazeState = hazeState,
                             modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp), shape = RoundedCornerShape(14.dp),
@@ -732,13 +734,13 @@ private fun HuggingFaceImportSection(
                             if (isSubmittingVariant) CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
                             else Icon(AppIcons.CloudDownload, contentDescription = null, modifier = Modifier.size(18.dp))
                             Spacer(Modifier.width(8.dp))
-                            Text(if (isSubmittingVariant) "Checking and queuing files…"
-                                else "Download ${plan.downloadFiles.size} files • ${repositoryFileSize(plan.downloadFiles.sumOf { it.sizeBytes })}")
+                            Text(localizedUiText(if (isSubmittingVariant) "Checking and queuing files…"
+                                else "Download ${plan.downloadFiles.size} files • ${repositoryFileSize(plan.downloadFiles.sumOf { it.sizeBytes })}"))
                         }
                         if (plan.models.isNotEmpty()) {
                             OutlinedButton(onClick = { actionError = null; mainViewModel.downloadSelectedHuggingFaceFiles(sheetSessionId, filesOnly = true) },
                                 enabled = selectedPaths.isNotEmpty() && !isSubmittingVariant, modifier = Modifier.fillMaxWidth()) {
-                                Text("Save files only (no model import)")
+                                Text(localizedUiText("Save files only (no model import)"))
                             }
                         }
                     }
@@ -862,12 +864,12 @@ private fun DirectDownloadFallbackCard(
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             Text(
-                text = "Direct Model Download",
+                localizedUiText("Direct Model Download"),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Bold
             )
             Text(
-                text = "Direct HTTP model URLs: .gguf, .task, .litertlm, .onnx, .tflite, .safetensors. Portable models also require config.json and tokenizer.json at the same URL folder.",
+                localizedUiText("Direct HTTP model URLs: .gguf, .task, .litertlm, .onnx, .tflite, .safetensors. Portable models also require config.json and tokenizer.json at the same URL folder."),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -880,7 +882,7 @@ private fun DirectDownloadFallbackCard(
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Text(
-                        text = errorMessage,
+                        localizedUiText(errorMessage),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.error,
                         modifier = Modifier.padding(12.dp)
@@ -895,7 +897,7 @@ private fun DirectDownloadFallbackCard(
                 modifier = Modifier
                     .fillMaxWidth()
                     .defaultMinSize(minHeight = 48.dp),
-                label = { Text("Model Name (optional)") },
+                label = { Text(localizedUiText("Model Name (optional)")) },
                 singleLine = true,
                 shape = RoundedCornerShape(12.dp)
             )
@@ -907,7 +909,7 @@ private fun DirectDownloadFallbackCard(
                     modifier = Modifier.defaultMinSize(minHeight = 48.dp),
                     colors = if (directType == ModelType.Text) ButtonDefaults.outlinedButtonColors(containerColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.15f)) else ButtonDefaults.outlinedButtonColors()
                 ) {
-                    Text("Text (LLM)")
+                    Text(localizedUiText("Text (LLM)"))
                 }
                 OutlinedButton(
                     onClick = { onTypeChange(ModelType.Vision) },
@@ -915,7 +917,7 @@ private fun DirectDownloadFallbackCard(
                     modifier = Modifier.defaultMinSize(minHeight = 48.dp),
                     colors = if (directType == ModelType.Vision) ButtonDefaults.outlinedButtonColors(containerColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.15f)) else ButtonDefaults.outlinedButtonColors()
                 ) {
-                    Text("Vision / Multimodal")
+                    Text(localizedUiText("Vision / Multimodal"))
                 }
             }
 
@@ -926,7 +928,7 @@ private fun DirectDownloadFallbackCard(
                 modifier = Modifier
                     .fillMaxWidth()
                     .defaultMinSize(minHeight = 48.dp),
-                label = { Text("SHA-256 Checksum (optional)") },
+                label = { Text(localizedUiText("SHA-256 Checksum (optional)")) },
                 singleLine = true,
                 shape = RoundedCornerShape(12.dp)
             )
@@ -948,11 +950,11 @@ private fun DirectDownloadFallbackCard(
                         color = MaterialTheme.colorScheme.primary
                     )
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text("Adding and Enqueueing...")
+                    Text(localizedUiText("Adding and Enqueueing..."))
                 } else {
                     Icon(AppIcons.CloudDownload, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text("Add and Download Model")
+                    Text(localizedUiText("Add and Download Model"))
                 }
             }
         }

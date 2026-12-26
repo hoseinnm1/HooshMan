@@ -191,5 +191,18 @@ class McpClientTest {
 
         val rejectedFile = runCatching { McpConfigCodec.validateUrl("file:///etc/passwd") }
         assertFalse(rejectedFile.isSuccess)
+
+        val rejectedRemoteHttp = runCatching {
+            McpConfigCodec.validateUrl("http://192.168.1.20:8080/mcp")
+        }
+        assertFalse(rejectedRemoteHttp.isSuccess)
+
+        val rejectedPublicHttp = runCatching {
+            McpConfigCodec.validateUrl("http://example.com/mcp")
+        }
+        assertFalse(rejectedPublicHttp.isSuccess)
+
+        assertEquals("https://example.com/mcp", McpConfigCodec.validateUrl("https://example.com/mcp"))
+        assertEquals("http://localhost:8080/mcp", McpConfigCodec.validateUrl("http://localhost:8080/mcp"))
     }
 }

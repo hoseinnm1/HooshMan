@@ -1,96 +1,76 @@
-# Prepare and upload a production release
+# آماده‌سازی و بارگذاری نسخهٔ HooshMan 7.0.10
 
-The manual **Attach APK to release** workflow reuses an existing successful
-**Android CI** push run from `main`. It transfers and signs artifacts on the GitHub
-runner without downloading an APK to your PC or starting another Gradle build.
-CI artifacts expire after 14 days. Preserve the matching R8 mapping and native
-symbols privately when needed for crash analysis.
+این راهنما مسیر انتشار APK نسخهٔ ۷.۰.۱۰ با شناسهٔ بستهٔ فعلی را توضیح می‌دهد. گردش‌کار **Attach APK to release** از یک اجرای موفق Android CI روی شاخهٔ `main` استفاده می‌کند و APK را روی runner گیت‌هاب هم‌تراز، امضا و بررسی می‌کند؛ نیازی به دانلود APK روی رایانه یا اجرای دوبارهٔ Gradle نیست.
 
-The workflow must be on the default branch. It runs only through manual dispatch,
-not automatically when code or a tag is pushed, and requires an explicit CI run ID.
-It does not create a release or publish a draft.
+> **وضعیت نسخهٔ ۱۷:** تا وقتی PR شمارهٔ ۲ بررسی و با اجازهٔ صریح نگه‌دارنده ادغام نشده، این گردش‌کار انتشار قابل اجرا نیست. PR باید تا عبور از دروازه‌های انتشار Draft بماند. این راهنما به‌تنهایی مجوز ادغام، ساخت برچسب یا انتشار نیست.
 
-## 1. Prepare the source and release body
+## ۱. هویت برنامه و منبع ساخت
 
-1. Include only the intended code/documentation in `main`; exclude APKs, model
-   weights, credentials, scratch files and unrelated local edits.
-2. Use a successful **Android CI** push run for the exact intended commit. A green
-   PR check on an earlier revision does not validate later local changes.
-3. Create the release tag at that same commit. The workflow checks the tag SHA
-   against the source CI run; it must not be used to attach an older APK to a newer tag.
-4. Create the GitHub release as a **draft** and review the release body. The prepared
-   v6.0.5 body is a local `build/release/v6.0.5/release-notes.md` artifact: paste its
-   contents into the v6.0.5 release page, rather than adding another committed
-   `docs/releases/v6.0.5.md` or uploading the notes as an APK asset.
+مقادیر مورد انتظار در نسخهٔ ۱۷:
 
-For v6.0.5, the app identity is `com.shounak.localmeshai`, versionName
-`6.0.5`, versionCode `11`, minimum Android `11` / API `30`, and `arm64-v8a`.
-LiteRT-LM remains `0.18.0`. Verify these values in the **final APK**, not just source.
-Do not copy APK sizes, hashes or old validation counts from earlier releases.
+- شناسهٔ بسته: `com.hooshman.ai`
+- شمارهٔ نسخه: `7.0.10`
+- کد نسخه: `17`
+- حداقل اندروید: API 30
+- معماری هدف: `arm64-v8a`
 
-## 2. Require approval before signing
+پیش از انتشار، این مقادیر را از APK نهایی نیز استخراج و بررسی کنید؛ بررسی فایل‌های منبع به‌تنهایی کافی نیست.
 
-In **Settings → Environments → release**, configure a required maintainer reviewer
-and a deployment branch rule allowing only `main`. Signing credentials belong in
-that environment, so they are unavailable until the run is approved.
+گردش‌کار امضا فقط از `main` و به‌صورت دستی اجرا می‌شود. منبع آن باید یک اجرای موفق **Android CI** از رویداد `push` روی `main` باشد. شناسهٔ اجرای CI و برچسب انتشار باید دقیقاً به یک commit اشاره کنند؛ استفاده از APK یک commit برای برچسب commit دیگر مجاز نیست.
 
-Use the existing release keystore so installed copies can update. Add these
-**environment secrets**, never plaintext files or committed Gradle properties:
+## ۲. حفاظت از کلید امضا
 
-| Secret | Value |
-| --- | --- |
-| `ANDROID_KEYSTORE_BASE64` | Base64 encoding of the release keystore |
-| `ANDROID_KEYSTORE_PASSWORD` | Keystore password |
-| `ANDROID_KEY_ALIAS` | Release key alias |
-| `ANDROID_KEY_PASSWORD` | Release key password |
+در GitHub، محیط `release` باید پیش از استفاده آماده شده باشد:
 
-Add the **environment variable** `ANDROID_SIGNING_CERT_SHA256` with the expected
-release-certificate SHA-256 fingerprint. Obtain it from the existing key using
-`keytool -list -v -keystore <your-keystore>`; do not disclose the key or passwords.
+- تأییدکنندهٔ اجباری برای اجرای انتشار تعیین شود.
+- سیاست شاخهٔ استقرار فقط `main` را مجاز کند.
+- اطلاعات امضا فقط به‌صورت Environment Secrets ذخیره شوند، نه در فایل‌های مخزن یا تنظیمات Gradle.
 
-## 3. Attach the signed APK
+| نام متغیر محرمانه | مقدار |
+|---|---|
+| `ANDROID_KEYSTORE_BASE64` | نسخهٔ Base64 از keystore انتشار موجود |
+| `ANDROID_KEYSTORE_PASSWORD` | گذرواژهٔ keystore |
+| `ANDROID_KEY_ALIAS` | نام کلید انتشار |
+| `ANDROID_KEY_PASSWORD` | گذرواژهٔ کلید |
 
-1. Open **Actions → Attach APK to release → Run workflow** on `main`.
-2. Enter `v6.0.5`, the matching successful main CI run ID, and **signed-release**.
-3. Review and approve the deployment to the `release` environment.
-4. The runner downloads `solus-release-apk`, aligns its native library pages for
-   16 KiB, signs it, verifies the expected certificate, and uploads the APK/checksum.
+همچنین متغیر محیطی `ANDROID_SIGNING_CERT_SHA256` باید اثرانگشت SHA-256 گواهی انتشار موجود را داشته باشد.
 
-The resulting pair is:
+از همان keystore نسخهٔ نصب‌شده استفاده شود تا به‌روزرسانی مستقیم ممکن باشد. **کلید، گذرواژه یا فایل keystore را در چت، کد مخزن یا گزارش عمومی قرار ندهید.** اگر کلید قبلی در دسترس نیست یا اثرانگشت آن با برنامهٔ نصب‌شده مطابقت ندارد، APK نباید به‌عنوان به‌روزرسانی سازگار تحویل شود.
 
-- `Solus-v6.0.5-signed-release-<run_id>.apk`
-- `Solus-v6.0.5-signed-release-<run_id>.apk.sha256`
+## ۳. اجرای گردش‌کار امضا
 
-Existing assets are not overwritten. Missing secrets, a certificate mismatch,
-invalid signatures or a tag/source mismatch stop the upload. The private key is
-held only in temporary runner storage and removed afterward.
+پس از ادغام مجاز نسخهٔ ۱۷ در `main` و موفقیت CI برای همان commit:
 
-**Debug and release-smoke APKs are for testing.** A workflow dispatch can explicitly
-choose `debug`, but that artifact must not be presented as the production update.
+1. برچسب نسخهٔ `v7.0.10` را دقیقاً روی commit تأییدشده ایجاد کنید.
+2. یک انتشار GitHub از نوع Draft با همان برچسب آماده کنید؛ انتشار عمومی نکنید.
+3. از بخش Actions، گردش‌کار **Attach APK to release** را روی `main` اجرا کنید.
+4. برچسب `v7.0.10`، شناسهٔ اجرای موفق CI متناظر و گزینهٔ `signed-release` را انتخاب کنید.
+5. اجرای محیط `release` باید توسط تأییدکنندهٔ تعیین‌شده تأیید شود.
+6. runner، artifact با نام `hooshman-release-apk` را دریافت می‌کند، صفحه‌بندی ۱۶ کیلوبایتی کتابخانه‌های بومی را اعمال می‌کند، APK را امضا می‌کند و اثرانگشت گواهی را بررسی می‌کند.
 
-## 4. Optional document-search mirror assets
+گردش‌کار، فایل نهایی را با نام پایدار `app-release.apk` و checksum متناظر `app-release.apk.sha256` به همان انتشار Draft پیوست می‌کند. این مرحله انتشار را عمومی نمی‌کند.
 
-The BGE search model is fetched from Hugging Face first. Solus v6.0.5 also names
-these fallback assets on the **v6.0.5** release:
+## ۴. کنترل‌های اجباری پیش از نصب
 
-- `bge-small-en-v1.5-int8.onnx`
-- `bge-small-en-v1.5-vocab.txt`
+- checksum فایل دریافت‌شده را دوباره محاسبه و با فایل checksum مقایسه کنید.
+- امضای APK را با `apksigner verify --verbose --print-certs` بررسی کنید.
+- اثرانگشت گواهی را با گواهی نسخهٔ نصب‌شده مقایسه کنید.
+- شناسهٔ بسته، کد نسخه، نام نسخه، حداقل SDK و ABI را از خود APK بررسی کنید.
+- اطمینان حاصل کنید APK قابل انتشار، debuggable نیست.
+- سازگاری امضا برای به‌روزرسانی روی نصب موجود باید تأیید شود؛ صرفاً موفقیت امضا کافی نیست.
+- تا پیش از تأیید سازگاری، برنامهٔ نصب‌شده را حذف نکنید و داده‌های آن را پاک نکنید.
 
-To provide that fallback, attach the pinned, hash-verified model and vocabulary
-alongside their source/license notice and checksum file. Verify byte counts and
-SHA-256 values against [EmbeddingModels.kt](../app/src/main/java/com/shounak/localmeshai/rag/embedding/EmbeddingModels.kt).
-Do not rename another export to these filenames. The optional mirror files are
-release assets, not files to commit to the code repository.
+آزمون‌های گوشی شامل اجرای دو پیام پیاپی، توقف تولید، تعویض مدل، دانلود و ادامهٔ دانلود، اسناد و رسانه، تاریخچه، راه‌اندازی مجدد و بازیابی پشتیبان است. هر قابلیت آزمایش‌نشده باید صریحاً به‌عنوان آزمایش‌نشده گزارش شود.
 
-## 5. Verify before publishing the draft
+## ۵. فایل‌های اختیاری جست‌وجوی اسناد
 
-- Download the exact prepared signed APK and verify its checksum and signing
-  certificate; inspect package/version, minimum SDK, ABI, DEX and native packaging.
-- Confirm the APK is **not debuggable** and can update an existing installation
-  with the approved signing identity.
-- Complete the relevant phone smoke tests: two-message inference, supported
-  thinking/tools, documents/media, Stop/model switching, download resume, history
-  deletion/restart and backup restoration. State any untested model combinations.
-- Keep release notes accurate about supported export contracts and known limits.
-- Publish only after the artifact and release body have been reviewed. Attaching
-  assets does not change the embedded app version or publish the draft.
+مدل embedding و فایل واژگان BGE، در صورت استفاده به‌عنوان فایل جایگزین انتشار، باید جداگانه از منبع معتبر دریافت شوند. پیش از پیوست‌کردن، نسخهٔ دقیق، مجوز، اندازه و SHA-256 هر فایل را با تعریف موجود در کد تطبیق دهید. فایل مدل یا وزن‌ها را داخل APK یا مخزن کد قرار ندهید.
+
+## ۶. محدودیت‌های امنیتی و انتشار
+
+- گردش‌کار امضا فقط artifact اجرای CI موفق و commit منطبق با برچسب را می‌پذیرد.
+- نبود هر یک از اطلاعات امضا، خطای ابزار، امضای نامعتبر یا عدم تطابق گواهی باید فرایند را متوقف کند.
+- کلید خصوصی فقط در فضای موقت runner قرار می‌گیرد و پس از پایان کار حذف می‌شود.
+- فایل‌های موجود در انتشار نباید بدون بررسی جایگزین شوند.
+- APK آزمایشی یا Debug جایگزین نسخهٔ Release نیست.
+- تا پایان بررسی امنیت، سازگاری امضا و آزمون گوشی، PR نباید ادغام و انتشار نباید عمومی شود.

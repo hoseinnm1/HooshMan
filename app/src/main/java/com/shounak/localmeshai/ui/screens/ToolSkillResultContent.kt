@@ -1,5 +1,7 @@
 package com.shounak.localmeshai.ui.screens
 
+import com.shounak.localmeshai.ui.localization.localizedUiText
+
 import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -56,7 +58,7 @@ internal fun ToolSkillResultContent(use: ToolUse) {
                         com.shounak.localmeshai.utils.AttachmentViewerUtils.openFileInExternalViewer(context, file, "image/png")
                     } catch (failure: Exception) { Toast.makeText(context, failure.message ?: "Could not open image", Toast.LENGTH_SHORT).show() }
                 }
-            }) { Text("Open / save image") }
+            }) { Text(localizedUiText("Open / save image")) }
         }
     }
 }
@@ -73,9 +75,9 @@ internal fun SkillActionButton(kind: String, data: JSONObject, onDone: () -> Uni
     if (confirmAction) GlassContentDialog(
         onDismissRequest = { confirmAction = false },
         hazeState = dialogHaze,
-        title = { Text(if (kind == "wikipedia") "Send query to Wikipedia?" else "Save mood log?") },
-        text = { Text(if (kind == "wikipedia") "This exact query will be sent to en.wikipedia.org:\n\n${data.optString("topic")}" else
-            "${data.optString("date")}: ${data.optString("mood")}\n\n${data.optString("comment")}") },
+        title = { Text(localizedUiText(if (kind == "wikipedia") "Send query to Wikipedia?" else "Save mood log?")) },
+        text = { Text(localizedUiText(if (kind == "wikipedia") "This exact query will be sent to en.wikipedia.org:\n\n${data.optString("topic")}" else
+            "${data.optString("date")}: ${data.optString("mood")}\n\n${data.optString("comment")}")) },
         confirmButton = { GlassActionButton(hazeState = dialogHaze, onClick = {
             confirmAction = false
             busy = true
@@ -96,12 +98,12 @@ internal fun SkillActionButton(kind: String, data: JSONObject, onDone: () -> Uni
                 busy = false
                 onDone()
             }
-        }) { Text(if (kind == "wikipedia") "Send query" else "Save") } },
-        dismissButton = { GlassActionButton(hazeState = dialogHaze, onClick = { confirmAction = false }) { Text("Cancel") } }
+        }) { Text(localizedUiText(if (kind == "wikipedia") "Send query" else "Save")) } },
+        dismissButton = { GlassActionButton(hazeState = dialogHaze, onClick = { confirmAction = false }) { Text(localizedUiText("Cancel")) } }
     )
     if (confirmDeletion) GlassContentDialog(onDismissRequest = { confirmDeletion = false },
         hazeState = dialogHaze,
-        title = { Text("Delete mood log?") }, text = { Text("Delete the mood log for ${data.optString("date")}? This cannot be undone.") },
+        title = { Text(localizedUiText("Delete mood log?")) }, text = { Text(localizedUiText("Delete the mood log for ${data.optString("date")}? This cannot be undone.")) },
         confirmButton = { GlassActionButton(hazeState = dialogHaze, onClick = {
             confirmDeletion = false; busy = true
             scope.launch {
@@ -110,8 +112,8 @@ internal fun SkillActionButton(kind: String, data: JSONObject, onDone: () -> Uni
                 }
                 busy = false; onDone()
             }
-        }) { Text("Delete") } },
-        dismissButton = { GlassActionButton(hazeState = dialogHaze, onClick = { confirmDeletion = false }) { Text("Cancel") } })
+        }) { Text(localizedUiText("Delete")) } },
+        dismissButton = { GlassActionButton(hazeState = dialogHaze, onClick = { confirmDeletion = false }) { Text(localizedUiText("Cancel")) } })
     fun confirmReminder() {
         if (busy) return
         busy = true
@@ -156,7 +158,7 @@ internal fun SkillActionButton(kind: String, data: JSONObject, onDone: () -> Uni
             }
         } catch (failure: Exception) { status = failure.message ?: "No app is available for this action." }
     }) {
-        Text(when (kind) { "calendar" -> "Review calendar event"; "email" -> "Review email"; "map" -> "Open interactive map"; "reminder" -> "Confirm reminder"; "delete_mood" -> "Review mood deletion"; "save_mood" -> "Review mood log"; "wikipedia" -> "Review Wikipedia query"; else -> "Review" })
+        Text(localizedUiText(when (kind) { "calendar" -> "Review calendar event"; "email" -> "Review email"; "map" -> "Open interactive map"; "reminder" -> "Confirm reminder"; "delete_mood" -> "Review mood deletion"; "save_mood" -> "Review mood log"; "wikipedia" -> "Review Wikipedia query"; else -> "Review" }))
     }
-    status?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
+    status?.let { Text(localizedUiText(it), style = MaterialTheme.typography.bodySmall) }
 }

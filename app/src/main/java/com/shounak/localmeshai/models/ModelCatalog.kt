@@ -634,6 +634,58 @@ object ModelCatalog {
             supportsAudioInput = true,
             contextWindowTokens = 32768
         ),
+        // Primary multilingual assistant: official Qwen3.5-2B GGUF, pinned to an immutable HF revision.
+        ModelInfo(
+            id = "qwen35_multilingual_2b_q4_gguf",
+            name = "Qwen3.5 2B Multilingual (GGUF Q4_K_M)",
+            size = "1.31 GB",
+            status = ModelStatus.NotDownloaded,
+            type = ModelType.Text,
+            fileName = "Qwen3.5-2B-Q4_K_M.gguf",
+            description = "Primary multilingual offline assistant for Persian, Arabic, English and many other languages. Native Qwen3.5 chat template and tool calling; CPU-first on mobile.",
+            backend = "llama.cpp GGUF (Qwen3.5 qwen35)",
+            deviceTarget = "8 GB+ RAM; at least 2.5 GB free RAM and 1.6 GB free storage recommended",
+            url = hf("SoAIHQ/Qwen3.5-2B-GGUF", "Qwen3.5-2B-Q4_K_M.gguf", revision = "377fa65bb36aa83414de1ab3b40f6f15b0324cdc"),
+            modelPageUrl = "https://huggingface.co/SoAIHQ/Qwen3.5-2B-GGUF",
+            isRecommended = true,
+            contextWindowTokens = 8192,
+            sha256 = "a8b50de00b780c0f3c16f07cb041a1ecd678b6e22fd8cde91e57fe4b5031523b"
+        ),
+        // Persian fallback retained only for devices that cannot safely load the 2B primary.
+        ModelInfo(
+            id = "qwen35_persian_agent_q4_gguf",
+            name = "Qwen3.5 0.8B Persian Agent (GGUF Q4_K_M)",
+            size = "533 MB",
+            status = ModelStatus.NotDownloaded,
+            type = ModelType.Text,
+            fileName = "Qwen3.5-0.8B-Persian-Agent-Q4_K_M.gguf",
+            description = "Persian-first compact chat and agent model. Lower memory use than Q8_0; verify tool calling on device.",
+            backend = "llama.cpp GGUF (Qwen3.5 qwen35)",
+            deviceTarget = "6 GB+ RAM; at least 1.8 GB free RAM recommended",
+            url = hf("MohammadBeigi/Qwen3.5-0.8B-Persian-Agent-GGUF", "Qwen3.5-0.8B-Persian-Agent-Q4_K_M.gguf", revision = "ba16093dcc2fda1f9e47dd23b5bca0787b646e3f"),
+            modelPageUrl = "https://huggingface.co/MohammadBeigi/Qwen3.5-0.8B-Persian-Agent-GGUF",
+            isRecommended = true,
+            contextWindowTokens = 4096,
+            sha256 = "da5b39e0e2dc50306f71dcefebaac3a80fe4b731891de963018a9fef888a11a8",
+            expectedFileSizeBytes = 533_000_000L
+        ),
+        ModelInfo(
+            id = "qwen35_persian_agent_q8_gguf",
+            name = "Qwen3.5 0.8B Persian Agent (GGUF Q8_0)",
+            size = "812 MB",
+            status = ModelStatus.NotDownloaded,
+            type = ModelType.Text,
+            fileName = "Qwen3.5-0.8B-Persian-Agent-Q8_0.gguf",
+            description = "Persian-first 0.8B chat and agent model. Q8_0 is the higher-precision variant; real-device benchmarking is required.",
+            backend = "llama.cpp GGUF (Qwen3.5 qwen35)",
+            deviceTarget = "8 GB+ RAM; at least 2.4 GB free RAM recommended",
+            url = hf("MohammadBeigi/Qwen3.5-0.8B-Persian-Agent-GGUF", "Qwen3.5-0.8B-Persian-Agent-Q8_0.gguf", revision = "ba16093dcc2fda1f9e47dd23b5bca0787b646e3f"),
+            modelPageUrl = "https://huggingface.co/MohammadBeigi/Qwen3.5-0.8B-Persian-Agent-GGUF",
+            isRecommended = false,
+            contextWindowTokens = 4096,
+            sha256 = "c890c462eba491ffc6121086f1ed05b97fe967351ce6e6eed46dc767c2f8ecf0",
+            expectedFileSizeBytes = 812_000_000L
+        ),
         com.shounak.localmeshai.ai.image.OnnxT2iCatalog.createCatalogModelInfo(),
         com.shounak.localmeshai.ai.image.StableDiffusionCatalog.createCatalogModelInfo(),
         com.shounak.localmeshai.ai.image.bonsai.BonsaiCatalog.createCatalogModelInfo()

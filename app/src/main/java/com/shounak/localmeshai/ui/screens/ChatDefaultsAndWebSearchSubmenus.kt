@@ -1,5 +1,7 @@
 package com.shounak.localmeshai.ui.screens
 
+import com.shounak.localmeshai.ui.localization.localizedUiText
+
 import com.shounak.localmeshai.ui.components.AppIcons
 
 import android.content.ClipboardManager
@@ -60,7 +62,7 @@ fun ChatDefaultsSubmenu(
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         Text(
-            text = "These defaults apply to every new answer generated on this device.",
+            localizedUiText("These defaults apply to every new answer generated on this device."),
             style = MaterialTheme.typography.bodyMedium,
             color = colors.onSurfaceVariant
         )
@@ -168,7 +170,7 @@ fun ChatDefaultsSubmenu(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = "Auto-Unload Timer",
+                        localizedUiText("Auto-Unload Timer"),
                         modifier = Modifier.weight(1f, fill = false),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.SemiBold,
@@ -201,7 +203,7 @@ fun ChatDefaultsSubmenu(
                             )
                             Spacer(modifier = Modifier.width(4.dp))
                             Text(
-                                "Reset",
+                                localizedUiText("Reset"),
                                 style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
                                 fontWeight = if (isAutoUnloadModified) FontWeight.Bold else FontWeight.Medium,
                                 color = if (isAutoUnloadModified) colors.primary else colors.onSurfaceVariant.copy(alpha = 0.7f)
@@ -221,7 +223,7 @@ fun ChatDefaultsSubmenu(
                                 contentAlignment = Alignment.Center
                             ) {
                                 Text(
-                                    text = if (settingsData.autoUnloadMinutes <= 0) "Off" else "${settingsData.autoUnloadMinutes}m",
+                                    localizedUiText(if (settingsData.autoUnloadMinutes <= 0) "Off" else "${settingsData.autoUnloadMinutes}m"),
                                     style = MaterialTheme.typography.titleSmall.copy(fontFamily = FontFamily.Monospace),
                                     fontWeight = FontWeight.Bold,
                                     color = if (settingsData.autoUnloadMinutes <= 0) colors.onSurfaceVariant else colors.primary,
@@ -253,7 +255,7 @@ fun ChatDefaultsSubmenu(
                         tintColor = colors.primary.copy(alpha = 0.12f),
                         contentPadding = PaddingValues(0.dp)
                     ) {
-                        Text("—", color = colors.primary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                        Text(localizedUiText("—"), color = colors.primary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
                     }
 
                     Box(
@@ -303,7 +305,7 @@ fun ChatDefaultsSubmenu(
                         tintColor = colors.primary.copy(alpha = 0.12f),
                         contentPadding = PaddingValues(0.dp)
                     ) {
-                        Text("+", color = colors.primary, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                        Text(localizedUiText("+"), color = colors.primary, fontSize = 20.sp, fontWeight = FontWeight.Bold)
                     }
                 }
 
@@ -333,7 +335,7 @@ fun ChatDefaultsSubmenu(
                             contentPadding = PaddingValues(0.dp)
                         ) {
                             Text(
-                                text = label,
+                                localizedUiText(label),
                                 style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
                                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
                                 color = if (isSelected) colors.primary else colors.onSurfaceVariant
@@ -343,7 +345,7 @@ fun ChatDefaultsSubmenu(
                 }
 
                 Text(
-                    text = "Automatically unloads idle model from RAM after inactivity to save battery and memory. 0 turns auto-unload off.",
+                    localizedUiText("Automatically unloads idle model from RAM after inactivity to save battery and memory. 0 turns auto-unload off."),
                     style = MaterialTheme.typography.bodySmall,
                     color = colors.onSurfaceVariant.copy(alpha = 0.82f)
                 )
@@ -371,7 +373,7 @@ fun ChatDefaultsSubmenu(
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 Text(
-                    text = "Compact automatically at",
+                    localizedUiText("Compact automatically at"),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                     color = colors.onSurface
@@ -394,7 +396,7 @@ fun ChatDefaultsSubmenu(
                         tintColor = colors.primary.copy(alpha = 0.12f),
                         contentPadding = PaddingValues(0.dp)
                     ) {
-                        Text("—", color = colors.primary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                        Text(localizedUiText("—"), color = colors.primary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
                     }
 
                     Box(
@@ -413,7 +415,7 @@ fun ChatDefaultsSubmenu(
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
-                            text = "${settingsData.compactAutomaticallyAt}",
+                            localizedUiText("${settingsData.compactAutomaticallyAt}"),
                             style = MaterialTheme.typography.titleMedium.copy(fontFamily = FontFamily.Monospace),
                             fontWeight = FontWeight.Bold,
                             color = colors.onSurface
@@ -433,7 +435,7 @@ fun ChatDefaultsSubmenu(
                         tintColor = colors.primary.copy(alpha = 0.12f),
                         contentPadding = PaddingValues(0.dp)
                     ) {
-                        Text("+", color = colors.primary, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                        Text(localizedUiText("+"), color = colors.primary, fontSize = 20.sp, fontWeight = FontWeight.Bold)
                     }
 
                     Surface(
@@ -442,7 +444,7 @@ fun ChatDefaultsSubmenu(
                         border = BorderStroke(0.8.dp, if (settingsData.compactAutomaticallyAt <= 0) colors.outlineVariant.copy(alpha = 0.35f) else colors.primary.copy(alpha = 0.35f))
                     ) {
                         Text(
-                            text = if (settingsData.compactAutomaticallyAt <= 0) "Off" else "${settingsData.compactAutomaticallyAt}%",
+                            localizedUiText(if (settingsData.compactAutomaticallyAt <= 0) "Off" else "${settingsData.compactAutomaticallyAt}%"),
                             modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
                             style = MaterialTheme.typography.titleSmall,
                             fontWeight = FontWeight.Bold,
@@ -452,7 +454,7 @@ fun ChatDefaultsSubmenu(
                 }
 
                 Text(
-                    text = "When chat context fills this share of the active model memory, Solus automatically summarizes older turns. 0 turns it off.",
+                    localizedUiText("When chat context fills this share of the active model memory, HooshMan automatically summarizes older turns. 0 turns it off."),
                     style = MaterialTheme.typography.bodySmall,
                     color = colors.onSurfaceVariant
                 )
@@ -520,7 +522,7 @@ fun VoiceSettingsSection(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "Voice & Speech Preferences",
+                    localizedUiText("Voice & Speech Preferences"),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     color = colors.onSurface,
@@ -536,7 +538,7 @@ fun VoiceSettingsSection(
                         border = BorderStroke(0.8.dp, colors.error.copy(alpha = 0.35f))
                     ) {
                         Text(
-                            text = "Not downloaded",
+                            localizedUiText("Not downloaded"),
                             style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
                             color = colors.error,
                             fontWeight = FontWeight.Medium,
@@ -551,7 +553,7 @@ fun VoiceSettingsSection(
             // Voice Switcher (F2 Female vs M2 Male)
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(
-                    text = "Voice",
+                    localizedUiText("Voice"),
                     style = MaterialTheme.typography.labelLarge,
                     color = colors.onSurface
                 )
@@ -569,7 +571,7 @@ fun VoiceSettingsSection(
                         contentPadding = PaddingValues(horizontal = 8.dp)
                     ) {
                         Text(
-                            text = "F2 (Female)",
+                            localizedUiText("F2 (Female)"),
                             style = MaterialTheme.typography.labelMedium,
                             fontWeight = if (isF2) FontWeight.Bold else FontWeight.Normal,
                             color = if (isF2) colors.primary else colors.onSurface
@@ -586,7 +588,7 @@ fun VoiceSettingsSection(
                         contentPadding = PaddingValues(horizontal = 8.dp)
                     ) {
                         Text(
-                            text = "M2 (Male)",
+                            localizedUiText("M2 (Male)"),
                             style = MaterialTheme.typography.labelMedium,
                             fontWeight = if (isM2) FontWeight.Bold else FontWeight.Normal,
                             color = if (isM2) colors.primary else colors.onSurface
@@ -598,7 +600,7 @@ fun VoiceSettingsSection(
             // Speed Adjustment (1.0x / 1.25x / 1.5x)
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(
-                    text = "Speech Speed",
+                    localizedUiText("Speech Speed"),
                     style = MaterialTheme.typography.labelLarge,
                     color = colors.onSurface
                 )
@@ -618,7 +620,7 @@ fun VoiceSettingsSection(
                             contentPadding = PaddingValues(horizontal = 4.dp)
                         ) {
                             Text(
-                                text = label,
+                                localizedUiText(label),
                                 style = MaterialTheme.typography.labelMedium,
                                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
                                 color = if (isSelected) colors.primary else colors.onSurface
@@ -655,7 +657,7 @@ fun VoiceSettingsSection(
                             horizontalArrangement = Arrangement.spacedBy(6.dp)
                         ) {
                             Text(
-                                text = "Live Text Highlight",
+                                localizedUiText("Live Text Highlight"),
                                 style = MaterialTheme.typography.bodyMedium,
                                 fontWeight = FontWeight.SemiBold,
                                 color = colors.onSurface
@@ -665,7 +667,7 @@ fun VoiceSettingsSection(
                                 color = MaterialTheme.colorScheme.primary.copy(alpha = 0.15f)
                             ) {
                                 Text(
-                                    text = "BETA",
+                                    localizedUiText("BETA"),
                                     modifier = Modifier.padding(horizontal = 5.dp, vertical = 1.5.dp),
                                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                                     color = MaterialTheme.colorScheme.primary,
@@ -674,7 +676,7 @@ fun VoiceSettingsSection(
                             }
                         }
                         Text(
-                            text = "Highlight words in real time as the voice model reads aloud",
+                            localizedUiText("Highlight words in real time as the voice model reads aloud"),
                             style = MaterialTheme.typography.bodySmall,
                             color = colors.onSurfaceVariant.copy(alpha = 0.85f)
                         )
@@ -731,7 +733,7 @@ private fun ChatDefaultSliderRow(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = title,
+                    localizedUiText(title),
                     modifier = Modifier.weight(1f, fill = false),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
@@ -761,7 +763,7 @@ private fun ChatDefaultSliderRow(
                             )
                             Spacer(modifier = Modifier.width(4.dp))
                             Text(
-                                "Reset",
+                                localizedUiText("Reset"),
                                 style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
                                 fontWeight = if (isModified) FontWeight.Bold else FontWeight.Medium,
                                 color = if (isModified) colors.primary else colors.onSurfaceVariant.copy(alpha = 0.7f)
@@ -782,7 +784,7 @@ private fun ChatDefaultSliderRow(
                             contentAlignment = Alignment.Center
                         ) {
                             Text(
-                                text = valueText,
+                                localizedUiText(valueText),
                                 style = MaterialTheme.typography.titleSmall.copy(fontFamily = FontFamily.Monospace),
                                 fontWeight = FontWeight.Bold,
                                 color = colors.primary,
@@ -814,7 +816,7 @@ private fun ChatDefaultSliderRow(
                     tintColor = colors.primary.copy(alpha = 0.12f),
                     contentPadding = PaddingValues(0.dp)
                 ) {
-                    Text("—", color = colors.primary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                    Text(localizedUiText("—"), color = colors.primary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
                 }
 
                 Box(
@@ -862,13 +864,13 @@ private fun ChatDefaultSliderRow(
                     tintColor = colors.primary.copy(alpha = 0.12f),
                     contentPadding = PaddingValues(0.dp)
                 ) {
-                    Text("+", color = colors.primary, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                    Text(localizedUiText("+"), color = colors.primary, fontSize = 20.sp, fontWeight = FontWeight.Bold)
                 }
             }
 
             if (subtitle != null) {
                 Text(
-                    text = subtitle,
+                    localizedUiText(subtitle),
                     style = MaterialTheme.typography.bodySmall,
                     color = colors.onSurfaceVariant.copy(alpha = 0.82f)
                 )
@@ -923,14 +925,14 @@ fun WebSearchSubmenu(
             ) {
                 Column(modifier = Modifier.weight(1f).padding(end = 12.dp)) {
                     Text(
-                        text = "Enable Web Search",
+                        localizedUiText("Enable Web Search"),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.SemiBold,
                         color = colors.onSurface
                     )
                     Spacer(modifier = Modifier.height(2.dp))
                     Text(
-                        text = "Allow supported models to look up current live web data",
+                        localizedUiText("Allow supported models to look up current live web data"),
                         style = MaterialTheme.typography.bodySmall,
                         color = colors.onSurfaceVariant
                     )
@@ -951,7 +953,7 @@ fun WebSearchSubmenu(
 
         // Section: SEARCH PROVIDER
         Text(
-            text = "SEARCH PROVIDER",
+            localizedUiText("SEARCH PROVIDER"),
             style = MaterialTheme.typography.labelSmall,
             fontWeight = FontWeight.Bold,
             color = colors.onSurfaceVariant,
@@ -993,14 +995,14 @@ fun WebSearchSubmenu(
                     ) {
                         Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
                             Text(
-                                text = providerName,
+                                localizedUiText(providerName),
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.SemiBold,
                                 color = colors.onSurface
                             )
                             Spacer(modifier = Modifier.height(2.dp))
                             Text(
-                                text = desc,
+                                localizedUiText(desc),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = colors.onSurfaceVariant
                             )
@@ -1031,7 +1033,7 @@ fun WebSearchSubmenu(
 
         // Section: API KEYS
         Text(
-            text = "API KEYS",
+            localizedUiText("API KEYS"),
             style = MaterialTheme.typography.labelSmall,
             fontWeight = FontWeight.Bold,
             color = colors.onSurfaceVariant,
@@ -1071,7 +1073,7 @@ fun WebSearchSubmenu(
         )
 
         Text(
-            text = "Keys are kept securely on this device.",
+            localizedUiText("Keys are kept securely on this device."),
             style = MaterialTheme.typography.bodySmall,
             color = colors.onSurfaceVariant
         )
@@ -1146,7 +1148,7 @@ fun WebSearchSubmenu(
                         tint = labelColor
                     )
                     Text(
-                        text = buttonLabel,
+                        localizedUiText(buttonLabel),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.SemiBold,
                         color = labelColor
@@ -1189,7 +1191,7 @@ fun WebSearchSubmenu(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "Search Test Results (${res.provider})",
+                            localizedUiText("Search Test Results (${res.provider})"),
                             style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                             color = colors.onSurface
                         )
@@ -1209,10 +1211,10 @@ fun WebSearchSubmenu(
                         }
                     }
 
-                    Text("Query: \"${res.query}\"", fontWeight = FontWeight.SemiBold, color = colors.primary)
+                    Text(localizedUiText("Query: \"${res.query}\""), fontWeight = FontWeight.SemiBold, color = colors.primary)
 
                     if (res.items.isEmpty()) {
-                        Text(res.note.ifBlank { "No items returned." }, color = colors.onSurfaceVariant)
+                        Text(localizedUiText(res.note.ifBlank { "No items returned." }), color = colors.onSurfaceVariant)
                     } else {
                         res.items.forEachIndexed { i, it ->
                             Card(
@@ -1232,9 +1234,9 @@ fun WebSearchSubmenu(
                                     modifier = Modifier.padding(12.dp),
                                     verticalArrangement = Arrangement.spacedBy(4.dp)
                                 ) {
-                                    Text("${i + 1}. ${it.title}", fontWeight = FontWeight.Bold, color = colors.primary)
-                                    Text(it.snippet, style = MaterialTheme.typography.bodySmall, color = colors.onSurface)
-                                    Text(it.url, style = MaterialTheme.typography.labelSmall, color = colors.onSurfaceVariant)
+                                    Text(localizedUiText("${i + 1}. ${it.title}"), fontWeight = FontWeight.Bold, color = colors.primary)
+                                    Text(localizedUiText(it.snippet), style = MaterialTheme.typography.bodySmall, color = colors.onSurface)
+                                    Text(localizedUiText(it.url), style = MaterialTheme.typography.labelSmall, color = colors.onSurfaceVariant)
                                 }
                             }
                         }
@@ -1249,7 +1251,7 @@ fun WebSearchSubmenu(
                         tintColor = colors.primary.copy(alpha = 0.35f),
                         modifier = Modifier.fillMaxWidth().height(44.dp)
                     ) {
-                        Text("OK", fontWeight = FontWeight.Bold, color = colors.primary)
+                        Text(localizedUiText("OK"), fontWeight = FontWeight.Bold, color = colors.primary)
                     }
                 }
             }
@@ -1292,7 +1294,7 @@ private fun ApiKeyEntryBlock(
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             Text(
-                text = label,
+                localizedUiText(label),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Medium,
                 color = colors.onSurface
@@ -1318,7 +1320,7 @@ private fun ApiKeyEntryBlock(
                         .weight(1f)
                         .onFocusChanged { onFocusChange(it.isFocused) },
                     placeholder = {
-                        Text("Paste key here", color = colors.onSurfaceVariant.copy(alpha = 0.6f))
+                        Text(localizedUiText("Paste key here"), color = colors.onSurfaceVariant.copy(alpha = 0.6f))
                     },
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                     keyboardActions = KeyboardActions(
@@ -1370,7 +1372,7 @@ private fun ApiKeyEntryBlock(
                 modifier = Modifier.fillMaxWidth(0.42f).height(40.dp)
             ) {
                 Text(
-                    text = if (isSaved) "Saved" else "Save key",
+                    localizedUiText(if (isSaved) "Saved" else "Save key"),
                     style = MaterialTheme.typography.labelLarge,
                     fontWeight = FontWeight.SemiBold,
                     color = when {

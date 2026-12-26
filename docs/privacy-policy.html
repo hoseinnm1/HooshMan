@@ -1,11 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fa" dir="rtl">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Solus Privacy Policy</title>
+  <meta name="description" content="سیاست حریم خصوصی برنامهٔ هوش من برای اندروید" />
+  <title>سیاست حریم خصوصی هوش من</title>
   <style>
     :root {
+      color-scheme: dark;
       --bg: #0b101b;
       --card: #121a2b;
       --text: #e2e8f0;
@@ -13,96 +15,84 @@
       --accent: #20c997;
       --border: rgba(148, 163, 184, 0.22);
     }
+    * { box-sizing: border-box; }
     body {
       margin: 0;
       padding: 32px 16px;
       background: var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      line-height: 1.6;
+      font-family: Tahoma, "Noto Sans Arabic", system-ui, sans-serif;
+      line-height: 1.95;
     }
     main {
-      max-width: 780px;
+      max-width: 820px;
       margin: 0 auto;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 32px;
     }
-    h1, h2 {
-      color: #ffffff;
-    }
-    h1 {
-      margin-top: 0;
-      font-size: 1.9rem;
-    }
+    h1, h2 { color: #fff; }
+    h1 { margin-top: 0; font-size: 1.8rem; }
     h2 {
       margin-top: 28px;
       font-size: 1.2rem;
       border-bottom: 1px solid var(--border);
       padding-bottom: 6px;
     }
-    a {
-      color: var(--accent);
-    }
-    .meta {
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
+    a { color: var(--accent); overflow-wrap: anywhere; }
+    .meta { color: var(--muted); font-size: .92rem; }
+    code, .ltr { direction: ltr; unicode-bidi: embed; }
+    ul { padding-right: 1.4rem; }
+    li { margin: .45rem 0; }
+    @media (max-width: 560px) { main { padding: 22px 18px; } }
   </style>
 </head>
 <body>
   <main>
-    <h1>Solus Privacy Policy</h1>
-    <p class="meta">Package ID: <code>com.shounak.localmeshai</code> · Effective Date: December 13, 2026 · Maintainer: Shounak Patra</p>
+    <h1>سیاست حریم خصوصی هوش من</h1>
+    <p class="meta">شناسهٔ بسته: <code>com.hooshman.ai</code> · آخرین به‌روزرسانی: ۱۸ دسامبر ۲۰۲۶</p>
 
-    <p>
-      <strong>Solus</strong> is built with an offline-first, zero-telemetry architecture. All AI model inference,
-      document retrieval (RAG), image generation, voice activity detection, speech-to-text, and text-to-speech
-      run locally on your physical Android device.
-    </p>
+    <p>«هوش من» یک برنامهٔ اندرویدی متن‌باز و آفلاین‌محور برای اجرای مدل‌های هوش مصنوعی روی دستگاه است.</p>
 
-    <h2>1. Data We Do Not Collect</h2>
+    <h2>۱. گردآوری داده</h2>
+    <p>برنامه برای تبلیغات یا تحلیل رفتار، داده‌ها را به‌طور خودکار به سرور توسعه‌دهنده ارسال نمی‌کند. گفت‌وگوها، اسناد، حافظهٔ برنامه و فایل‌های تولیدشده در فضای خصوصی برنامه روی دستگاه نگهداری می‌شوند؛ مگر آنکه کاربر خودش از قابلیت اشتراک‌گذاری، خروجی‌گرفتن یا ارسال گزارش استفاده کند.</p>
+
+    <h2>۲. پردازش روی دستگاه و مجوزها</h2>
     <ul>
-      <li>Solus does <strong>not</strong> require accounts, logins, or cloud subscriptions.</li>
-      <li>Solus contains <strong>zero</strong> third-party analytics, advertising, or crash-telemetry SDKs (Firebase Analytics, DataTransport, Play Services Measurement, and similar SDKs are explicitly excluded).</li>
-      <li>Your chat conversations, prompts, personas, uploaded documents, voice recordings, generated images, and local API traffic never leave your device automatically.</li>
+      <li><strong>گفت‌وگو و مدل‌های محلی:</strong> وقتی مدل محلی انتخاب شده باشد، پردازش روی سخت‌افزار گوشی انجام می‌شود.</li>
+      <li><strong>اسناد و پایگاه دانش:</strong> فایل‌هایی که کاربر انتخاب می‌کند برای پردازش و جست‌وجوی محلی استفاده می‌شوند.</li>
+      <li><strong>میکروفون:</strong> فقط هنگام فعال‌کردن ورودی صوتی یا حالت گفت‌وگوی صوتی استفاده می‌شود. مسیرهای صوتی محلی برنامه برای تشخیص گفتار و تبدیل متن به گفتار طراحی شده‌اند.</li>
+      <li><strong>تصاویر و فایل‌ها:</strong> فقط پس از انتخاب یا پیوست‌کردن توسط کاربر در اختیار قابلیت مربوط قرار می‌گیرند.</li>
+      <li><strong>ذخیره‌سازی:</strong> داده‌های داخلی برنامه در فضای خصوصی برنامه قرار می‌گیرند. فایل‌هایی که کاربر صادر یا به اشتراک می‌گذارد، از کنترل فضای خصوصی برنامه خارج می‌شوند.</li>
     </ul>
 
-    <h2>2. Device Permissions &amp; On-Device Usage</h2>
+    <h2>۳. ارتباطات شبکه‌ای اختیاری</h2>
+    <p>برنامه پس از دانلود مدل‌های موردنیاز می‌تواند برای قابلیت‌های محلی بدون اینترنت کار کند. اتصال شبکه برای مواردی استفاده می‌شود که کاربر آن‌ها را فعال یا درخواست می‌کند، از جمله:</p>
     <ul>
-      <li><strong>Microphone (<code>RECORD_AUDIO</code>):</strong> Accessed strictly while Solus is open in the foreground and only when you tap the composer voice button or open Hands-Free Voice Mode. Audio capture pauses automatically when you mute or minimize Solus. Audio stays on-device for Whisper / Silero VAD / multimodal prompts.</li>
-      <li><strong>Calendar (<code>READ_CALENDAR</code>, optional):</strong> Requested only when you opt in to the Calendar assistant tool in <em>Manage Skills</em>. Calendar events are read locally for on-device responses and never transmitted to external servers.</li>
-      <li><strong>Files, Photos &amp; Media Picker:</strong> Uses Android's system document/image picker (<code>OpenDocument</code> / <code>GetContent</code>) strictly for user-selected model weights, PDFs, DOCX files, and images processed locally.</li>
-      <li><strong>Notifications (<code>POST_NOTIFICATIONS</code>) &amp; Foreground Services:</strong> Used to display active model download progress, reminder notifications you schedule, and status controls when you enable the Local OpenAI-Compatible API Server.</li>
+      <li>دانلود مدل‌ها و فایل‌های همراه از Hugging Face یا نشانی‌هایی که کاربر انتخاب می‌کند؛</li>
+      <li>بررسی نسخه‌های جدید از مخزن رسمی GitHub هوش من؛ این بررسی در صورت فعال‌بودن تنظیم مربوط ممکن است به‌صورت دوره‌ای در پس‌زمینه انجام شود؛</li>
+      <li>جست‌وجوی وب یا دریافت اطلاعات از سرویس‌های بیرونی؛</li>
+      <li>اتصال به سرورهای MCP یا APIهایی که کاربر خودش پیکربندی می‌کند؛</li>
+      <li>ارسال دستی گزارش خطا یا بازخورد به مخزن GitHub.</li>
     </ul>
+    <p>هنگام استفاده از سرویس بیرونی، درخواست یا داده‌ای که کاربر برای آن سرویس می‌فرستد ممکن است به همان سرویس منتقل شود و تابع سیاست حریم خصوصی آن سرویس است. پیش از اتصال، نشانی و اعتبار سرویس را بررسی کنید.</p>
 
-    <h2>3. User-Initiated Network Connections</h2>
-    <p>Network access occurs only when explicitly triggered or enabled by you:</p>
-    <ul>
-      <li><strong>Model Downloads:</strong> Downloading open-weight models or voice/RAG assets from Hugging Face or custom URLs you supply. Optional Hugging Face tokens are stored encrypted using Android Keystore.</li>
-      <li><strong>Optional Web Search / MCP Tools:</strong> Sending search queries (e.g., DuckDuckGo / Wikipedia) or connecting to user-configured MCP endpoints when explicitly enabled.</li>
-      <li><strong>Optional Update Checks:</strong> Checking GitHub Releases for newer Solus versions when enabled in Settings.</li>
-      <li><strong>User-Initiated Bug Reports:</strong> Crash logs and device specifications remain saved privately on-device. Nothing is uploaded automatically; diagnostics are shared only if you explicitly choose <strong>"Send to Repo"</strong> or export the <code>.txt</code> log yourself.</li>
-    </ul>
+    <h2>۴. توکن‌ها و اطلاعات دسترسی</h2>
+    <p>توکن Hugging Face، کلیدهای سرویس‌های جست‌وجو، توکن API محلی و اطلاعات ورود سرورهای MCP با استفاده از رمزنگاری AES-GCM و کلید نگهداری‌شده در Android Keystore در فضای خصوصی برنامه ذخیره می‌شوند. هنگام ارتقا از نسخه‌های قدیمی، مقدار متنی قبلی فقط پس از ذخیره و ثبت موفق نسخهٔ رمزگذاری‌شده پاک می‌شود. اگر کلید دستگاه در دسترس نباشد یا رمزگشایی شکست بخورد، دادهٔ رمزگذاری‌شده برای جلوگیری از نابودی اطلاعات دست‌نخورده باقی می‌ماند. این اطلاعات را در اختیار اشخاص دیگر قرار ندهید؛ امنیت دستگاه، قفل صفحه و فایل‌های پشتیبان صادرشده نیز اهمیت دارند.</p>
 
-    <h2>4. Data Retention &amp; Deletion</h2>
-    <p>
-      All chats, RAG workspaces, downloaded models, and crash logs are stored inside Solus's private app storage
-      and excluded from cloud backups (<code>android:allowBackup="false"</code>). You can delete chats, workspaces,
-      models, crash reports, or memory databases at any time inside Solus, or erase all data by uninstalling the app.
-    </p>
+    <h2>۵. پشتیبان‌گیری و اشتراک‌گذاری</h2>
+    <p>خروجی پشتیبان یا گفت‌وگوی اشتراکی ممکن است شامل محتوایی باشد که کاربر در برنامه ذخیره کرده است. پیش از ارسال یا بارگذاری چنین فایلی، محتوای آن را بررسی کنید و فقط با گیرندهٔ مورداعتماد به اشتراک بگذارید.</p>
 
-    <h2>5. Children's Privacy</h2>
-    <p>
-      Solus does not knowingly collect personal information from children under 13 (or applicable age in your jurisdiction).
-    </p>
+    <h2>۶. گزارش خطا</h2>
+    <p>گزارش‌های خطا به‌صورت خودکار برای توسعه‌دهنده ارسال نمی‌شوند. ارسال گزارش به مخزن GitHub فقط پس از اقدام صریح کاربر انجام می‌شود.</p>
 
-    <h2>6. Contact</h2>
-    <p>
-      Questions or privacy requests: <a href="mailto:shounakpatra68@gmail.com">shounakpatra68@gmail.com</a> ·
-      Source code &amp; issues: <a href="https://github.com/ShounakPatra/Solus">github.com/ShounakPatra/Solus</a>
-    </p>
+    <h2>۷. تغییرات این سیاست</h2>
+    <p>با اضافه‌شدن قابلیت‌های شبکه‌ای یا تغییر نحوهٔ پردازش داده‌ها، این سند به‌روزرسانی خواهد شد. تاریخ آخرین تغییر در ابتدای سند درج می‌شود.</p>
+
+    <h2>۸. تماس و گزارش مسئله</h2>
+    <p>برای پرسش‌های مربوط به حریم خصوصی یا گزارش مشکل، از بخش Issues مخزن رسمی استفاده کنید:</p>
+    <p><a class="ltr" href="https://github.com/hoseinnm1/HooshMan/issues">github.com/hoseinnm1/HooshMan/issues</a></p>
   </main>
 </body>
 </html>

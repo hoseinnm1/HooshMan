@@ -1,5 +1,7 @@
 package com.shounak.localmeshai.ui.screens
 
+import com.shounak.localmeshai.ui.localization.localizedUiText
+
 import com.shounak.localmeshai.ui.components.AppIcons
 
 import android.content.Intent
@@ -175,7 +177,7 @@ enum class ModelCategoryFilter(val display: String) {
     All("All"),
     Downloaded("Downloaded"),
     Recommended("Recommended"),
-    Text("Text models"),
+    TextModels("مدل‌های متنی"),
     ImageGeneration("Image gen"),
     Multimodal("Image & audio"),
     Gated("Licensed / HF")
@@ -189,7 +191,7 @@ private fun ModelSectionTitle(
     enterFromEnd: Boolean = false
 ) {
     Text(
-        text = title,
+        localizedUiText(title),
         style = MaterialTheme.typography.titleMedium,
         modifier = Modifier
             .padding(top = 4.dp)
@@ -421,9 +423,14 @@ fun ModelManagerScreen(
             com.shounak.localmeshai.ai.image.StableDiffusionCatalog.isSdGgufEntry(model)
     }
     val generalCatalogModels = filteredModels
+    val assistantModelIds = setOf(
+        "qwen35_multilingual_2b_q4_gguf",
+        "qwen35_persian_agent_q4_gguf"
+    )
 
-    // Active downloads and local files are pinned to the top, while still remaining listed
-    // inside their respective type/catalog sections below.
+    // Keep only the chosen one/two assistant catalog entries visible by default.
+    // Previously downloaded/imported models remain visible so users can safely remove or export them.
+    // Specialized vision/audio/image models are handled in their own sections.
     val downloadedModels = orderDownloadedModels(generalCatalogModels.filter { it.isPinnedDownloadCard() }, modelUsedAt)
 
     val imageGenerationModels = generalCatalogModels.filter {
@@ -434,7 +441,8 @@ fun ModelManagerScreen(
             !it.requiresHuggingFaceToken
     }
     val textModels = generalCatalogModels.filter {
-        !isImageGenCatalogEntry(it) && it.type == ModelType.Text
+        !isImageGenCatalogEntry(it) && it.type == ModelType.Text &&
+            (it.id in assistantModelIds || it.isCustom || it.isPinnedDownloadCard())
     }
     val visionModels = generalCatalogModels.filter {
         !isImageGenCatalogEntry(it) && it.type == ModelType.Vision
@@ -453,7 +461,7 @@ fun ModelManagerScreen(
             !it.requiresHuggingFaceToken
     }
 
-    val recommendedModels = (readyTextModels + readyVisionModels)
+    val recommendedModels = (readyTextModels.filter { it.id in assistantModelIds } + readyVisionModels)
         .filter { it.isRecommended }
         .sortedWith(
             compareBy<ModelInfo> { model ->
@@ -503,7 +511,7 @@ fun ModelManagerScreen(
                 model.status != ModelStatus.ComingSoon &&
                 model.status != ModelStatus.Blocked &&
                 !model.requiresHuggingFaceToken
-            ModelCategoryFilter.Text -> !isImageGenCatalogEntry(model) &&
+            ModelCategoryFilter.TextModels -> !isImageGenCatalogEntry(model) &&
                 model.type == ModelType.Text &&
                 model.status != ModelStatus.NeedsConversion &&
                 model.status != ModelStatus.ComingSoon &&
@@ -538,7 +546,7 @@ fun ModelManagerScreen(
 
     val showDownloadedSection = selectedCategoryFilter == ModelCategoryFilter.All || selectedCategoryFilter == ModelCategoryFilter.Downloaded
     val showRecommendedSection = selectedCategoryFilter == ModelCategoryFilter.All || selectedCategoryFilter == ModelCategoryFilter.Recommended
-    val showTextSection = selectedCategoryFilter == ModelCategoryFilter.All || selectedCategoryFilter == ModelCategoryFilter.Text
+    val showTextSection = selectedCategoryFilter == ModelCategoryFilter.All || selectedCategoryFilter == ModelCategoryFilter.TextModels
     val showImageGenSection = selectedCategoryFilter == ModelCategoryFilter.All || selectedCategoryFilter == ModelCategoryFilter.ImageGeneration
     val showMultimodalSection = selectedCategoryFilter == ModelCategoryFilter.All || selectedCategoryFilter == ModelCategoryFilter.Multimodal
     val showGatedSection = selectedCategoryFilter == ModelCategoryFilter.All || selectedCategoryFilter == ModelCategoryFilter.Gated
@@ -552,7 +560,7 @@ fun ModelManagerScreen(
             ModelCategoryFilter.All -> filteredModels.isNotEmpty()
             ModelCategoryFilter.Downloaded -> downloadedModels.isNotEmpty()
             ModelCategoryFilter.Recommended -> recommendedModels.isNotEmpty()
-            ModelCategoryFilter.Text -> standardTextModels.isNotEmpty()
+            ModelCategoryFilter.TextModels -> standardTextModels.isNotEmpty()
             ModelCategoryFilter.ImageGeneration -> imageGenerationModels.isNotEmpty()
             ModelCategoryFilter.Multimodal -> standardVisionModels.isNotEmpty()
             ModelCategoryFilter.Gated -> gatedTextModels.isNotEmpty() || gatedVisionModels.isNotEmpty()
@@ -1387,7 +1395,7 @@ fun ModelManagerScreen(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = "Add model",
+                        localizedUiText("Add model"),
                         style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold),
                         color = MaterialTheme.colorScheme.onSurface,
                         maxLines = 1
@@ -1498,7 +1506,7 @@ private fun ModelManagerFloatingTopBar(
                 ) {
                     if (searchQuery.isEmpty()) {
                         Text(
-                            text = "Search models",
+                            localizedUiText("Search models"),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -1570,7 +1578,7 @@ private fun ModelManagerFloatingTopBar(
                 contentAlignment = Alignment.Center
             ) {
                 Text(
-                    text = "Model Manager",
+                    localizedUiText("Model Manager"),
                     style = MaterialTheme.typography.titleMedium.copy(
                         fontWeight = FontWeight.SemiBold,
                         letterSpacing = 0.3.sp
@@ -1735,7 +1743,7 @@ private fun <T> CompactFilterDropdownPill(
                     tint = if (isActive) colors.primary else colors.onSurfaceVariant
                 )
                 Text(
-                    text = label,
+                    localizedUiText(label),
                     color = if (isActive) colors.primary else colors.onSurface,
                     style = MaterialTheme.typography.labelLarge,
                     maxLines = 1,
@@ -1763,7 +1771,7 @@ private fun <T> CompactFilterDropdownPill(
                 DropdownMenuItem(
                     text = {
                         Text(
-                            text = optionLabel(option),
+                            localizedUiText(optionLabel(option)),
                             fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal,
                             color = if (isSelected) colors.primary else colors.onSurface
                         )
@@ -1816,7 +1824,7 @@ private fun NoModelsMatchCard(
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             Text(
-                "No models match your filter",
+                localizedUiText("No models match your filter"),
                 style = MaterialTheme.typography.titleSmall
             )
             val summary = buildString {
@@ -1835,14 +1843,14 @@ private fun NoModelsMatchCard(
                 }
             }
             Text(
-                "Nothing found for $summary. Try clearing the filter to see all models.",
+                localizedUiText("Nothing found for $summary. Try clearing the filter to see all models."),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             TextButton(onClick = onClear) {
                 Icon(AppIcons.Close, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(modifier = Modifier.width(6.dp))
-                Text("Clear filter")
+                Text(localizedUiText("Clear filter"))
             }
         }
     }
@@ -1871,9 +1879,9 @@ private fun PrivacyCard(hazeState: HazeState) {
             Icon(AppIcons.Lock, contentDescription = null)
             Spacer(modifier = Modifier.width(16.dp))
             Column(modifier = Modifier.weight(1f)) {
-                Text("Private offline inference", style = MaterialTheme.typography.titleSmall)
+                Text(localizedUiText("Private offline inference"), style = MaterialTheme.typography.titleSmall)
                 Text(
-                    "Downloads use the network once. Chat and image questions run from local files.",
+                    localizedUiText("Downloads use the network once. Chat and image questions run from local files."),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -1927,7 +1935,7 @@ private fun AccessCard(
                 .bringIntoViewRequester(tokenBringIntoViewRequester),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            Text("Access", style = MaterialTheme.typography.titleSmall)
+            Text(localizedUiText("Access"), style = MaterialTheme.typography.titleSmall)
             OutlinedTextField(
                 value = tokenDraft,
                 onValueChange = { tokenDraft = it },
@@ -1943,7 +1951,7 @@ private fun AccessCard(
                         }
                     },
                 singleLine = true,
-                label = { Text("Hugging Face read token") },
+                label = { Text(localizedUiText("Hugging Face read token")) },
                 leadingIcon = { Icon(AppIcons.Lock, contentDescription = null) },
                 visualTransformation = PasswordVisualTransformation(),
                 shape = RoundedCornerShape(12.dp),
@@ -1962,7 +1970,7 @@ private fun AccessCard(
                 TextButton(onClick = onOpenTokenTutorial) {
                     Icon(AppIcons.Link, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("How to create token")
+                    Text(localizedUiText("How to create token"))
                 }
                 Spacer(modifier = Modifier.width(8.dp))
                 LiquidGlassButton(
@@ -1976,7 +1984,7 @@ private fun AccessCard(
                 ) {
                     Icon(AppIcons.Save, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text("Save")
+                    Text(localizedUiText("Save"))
                 }
             }
         }
@@ -2011,7 +2019,7 @@ private fun GlassLabelChip(
         )
         Spacer(modifier = Modifier.width(7.dp))
         Text(
-            label,
+            localizedUiText(label),
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurface
         )
@@ -2294,7 +2302,7 @@ fun ModelItem(
                                             }
                                         }
                                         Text(
-                                            text = "Rename Model",
+                                            localizedUiText("Rename Model"),
                                             style = MaterialTheme.typography.titleMedium,
                                             fontWeight = FontWeight.Bold,
                                             color = dialogColors.onSurface
@@ -2302,7 +2310,7 @@ fun ModelItem(
                                     }
 
                                     Text(
-                                        text = "Choose any display name (1–120 characters). Applies across Model Manager, Chat, Telemetry, and Settings.",
+                                        localizedUiText("Choose any display name (1–120 characters). Applies across Model Manager, Chat, Telemetry, and Settings."),
                                         style = MaterialTheme.typography.bodySmall,
                                         color = dialogColors.onSurfaceVariant
                                     )
@@ -2313,7 +2321,7 @@ fun ModelItem(
                                         modifier = Modifier.fillMaxWidth(),
                                         singleLine = true,
                                         shape = RoundedCornerShape(14.dp),
-                                        label = { Text("Model name") },
+                                        label = { Text(localizedUiText("Model name")) },
                                         colors = OutlinedTextFieldDefaults.colors(
                                             focusedContainerColor = dialogColors.surfaceContainerLow.copy(alpha = 0.65f),
                                             unfocusedContainerColor = dialogColors.surfaceContainerLow.copy(alpha = 0.45f),
@@ -2343,7 +2351,7 @@ fun ModelItem(
                                                 tintColor = dialogColors.surfaceContainerHighest.copy(alpha = 0.42f),
                                                 contentPadding = PaddingValues(horizontal = 14.dp, vertical = 0.dp)
                                             ) {
-                                                Text("Reset", color = dialogColors.onSurfaceVariant)
+                                                Text(localizedUiText("Reset"), color = dialogColors.onSurfaceVariant)
                                             }
                                         }
                                         LiquidGlassButton(
@@ -2354,7 +2362,7 @@ fun ModelItem(
                                             tintColor = dialogColors.surfaceContainerHighest.copy(alpha = 0.55f),
                                             contentPadding = PaddingValues(horizontal = 16.dp, vertical = 0.dp)
                                         ) {
-                                            Text("Cancel", color = dialogColors.onSurface)
+                                            Text(localizedUiText("Cancel"), color = dialogColors.onSurface)
                                         }
                                         LiquidGlassButton(
                                             enabled = valid,
@@ -2369,7 +2377,7 @@ fun ModelItem(
                                             contentPadding = PaddingValues(horizontal = 16.dp, vertical = 0.dp)
                                         ) {
                                             Text(
-                                                text = "Save",
+                                                localizedUiText("Save"),
                                                 color = if (valid) dialogColors.primary else dialogColors.onSurface.copy(alpha = 0.45f),
                                                 fontWeight = FontWeight.Bold
                                             )
@@ -2392,7 +2400,7 @@ fun ModelItem(
                         horizontalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
                         Text(
-                            cleanModelName,
+                            localizedUiText(cleanModelName),
                             style = MaterialTheme.typography.titleMedium,
                             maxLines = 3,
                             overflow = TextOverflow.Ellipsis,
@@ -2413,12 +2421,12 @@ fun ModelItem(
                         }
                     }
                     Text(
-                        "${model.taskLabel}  •  ${model.displaySize}  •  ${model.displayBackend}",
+                        localizedUiText("${model.taskLabel}  •  ${model.displaySize}  •  ${model.displayBackend}"),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     Text(
-                        model.deviceTarget,
+                        localizedUiText(model.deviceTarget),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -2468,7 +2476,7 @@ fun ModelItem(
             }
 
             Text(
-                model.displayDescription,
+                localizedUiText(model.displayDescription),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -2513,7 +2521,7 @@ fun ModelItem(
                                         .background(cardAccent, RoundedCornerShape(4.dp))
                                 )
                                 Text(
-                                    text = cardTitle,
+                                    localizedUiText(cardTitle),
                                     style = MaterialTheme.typography.labelMedium,
                                     fontWeight = FontWeight.Bold,
                                     color = cardAccent
@@ -2525,7 +2533,7 @@ fun ModelItem(
                                     color = modelFamilyAccent.copy(alpha = 0.15f)
                                 ) {
                                     Text(
-                                        text = "⚡ ${formatBytes(model.bytesPerSecond)}/s",
+                                        localizedUiText("⚡ ${formatBytes(model.bytesPerSecond)}/s"),
                                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
                                         style = MaterialTheme.typography.labelSmall,
                                         fontWeight = FontWeight.SemiBold,
@@ -2545,11 +2553,11 @@ fun ModelItem(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
-                                text = if (model.totalBytes > 0L) {
+                                localizedUiText(if (model.totalBytes > 0L) {
                                     "${(model.progress * 100).toInt()}% • ${formatBytes(model.downloadedBytes)} / ${formatBytes(model.totalBytes)}"
                                 } else {
                                     "${formatBytes(model.downloadedBytes)} downloaded"
-                                },
+                                }),
                                 style = MaterialTheme.typography.labelSmall,
                                 fontWeight = FontWeight.Medium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -2557,7 +2565,7 @@ fun ModelItem(
 
                             if (model.status == ModelStatus.Downloading && model.etaString.isNotBlank()) {
                                 Text(
-                                    text = "⏱️ ETA: ${model.etaString}",
+                                    localizedUiText("⏱️ ETA: ${model.etaString}"),
                                     style = MaterialTheme.typography.labelSmall,
                                     fontWeight = FontWeight.SemiBold,
                                     color = MaterialTheme.colorScheme.primary
@@ -2602,7 +2610,7 @@ fun ModelItem(
                                     modifier = Modifier.size(20.dp)
                                 )
                                 Text(
-                                    text = classified?.headline ?: "Error",
+                                    localizedUiText(classified?.headline ?: "Error"),
                                     style = MaterialTheme.typography.titleSmall,
                                     fontWeight = FontWeight.Bold,
                                     color = MaterialTheme.colorScheme.error,
@@ -2615,7 +2623,7 @@ fun ModelItem(
                                     color = MaterialTheme.colorScheme.error.copy(alpha = 0.15f)
                                 ) {
                                     Text(
-                                        text = catName,
+                                        localizedUiText(catName),
                                         modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
                                         style = MaterialTheme.typography.labelSmall,
                                         fontWeight = FontWeight.SemiBold,
@@ -2636,7 +2644,7 @@ fun ModelItem(
 
                         classified?.suggestion?.let { tip ->
                             Text(
-                                text = "💡 $tip",
+                                localizedUiText("💡 $tip"),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -2661,7 +2669,7 @@ fun ModelItem(
                                 ) {
                                     Icon(AppIcons.Settings, contentDescription = null, modifier = Modifier.size(14.dp))
                                     Spacer(modifier = Modifier.width(6.dp))
-                                    Text("Open Settings to add token", style = MaterialTheme.typography.labelSmall)
+                                    Text(localizedUiText("Open Settings to add token"), style = MaterialTheme.typography.labelSmall)
                                 }
                             }
                             if (classified?.isSendCrashReportAction == true) {
@@ -2686,7 +2694,7 @@ fun ModelItem(
                                 ) {
                                     Icon(AppIcons.Bug, contentDescription = null, modifier = Modifier.size(14.dp))
                                     Spacer(modifier = Modifier.width(6.dp))
-                                    Text("Report Crash to Repo", style = MaterialTheme.typography.labelSmall)
+                                    Text(localizedUiText("Report Crash to Repo"), style = MaterialTheme.typography.labelSmall)
                                 }
                             }
                         }
@@ -2728,19 +2736,19 @@ fun ModelItem(
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Text(
-                                    text = "Optional 512×512 HD Add-on (+2.30 GiB)",
+                                    localizedUiText("Optional 512×512 HD Add-on (+2.30 GiB)"),
                                     style = MaterialTheme.typography.labelLarge,
                                     fontWeight = FontWeight.SemiBold
                                 )
                                 Text(
-                                    text = if (is512Ready) "Installed" else "256×256 default active",
+                                    localizedUiText(if (is512Ready) "Installed" else "256×256 default active"),
                                     style = MaterialTheme.typography.labelSmall,
                                     color = if (is512Ready) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                             }
                             if (ramGiB <= 8.5) {
                                 Text(
-                                    text = "On 8 GB devices (~5.0 GiB peak RAM), 512×512 runs slowly; 256×256 is recommended.",
+                                    localizedUiText("On 8 GB devices (~5.0 GiB peak RAM), 512×512 runs slowly; 256×256 is recommended."),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = Color(0xFFFFB300)
                                 )
@@ -2752,14 +2760,14 @@ fun ModelItem(
                                     horizontalArrangement = Arrangement.SpaceBetween,
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
-                                    Text(hdState.label, style = MaterialTheme.typography.labelSmall, modifier = Modifier.weight(1f))
+                                    Text(localizedUiText(hdState.label), style = MaterialTheme.typography.labelSmall, modifier = Modifier.weight(1f))
                                     TextButton(onClick = { bonsaiGen.cancelHd512Download() }) {
-                                        Text("Cancel", style = MaterialTheme.typography.labelSmall)
+                                        Text(localizedUiText("Cancel"), style = MaterialTheme.typography.labelSmall)
                                     }
                                 }
                             } else {
                                 hdState.errorMessage?.takeIf { it.isNotBlank() }?.let { err ->
-                                    Text(err, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.error)
+                                    Text(localizedUiText(err), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.error)
                                 }
                                 Row(
                                     modifier = Modifier.fillMaxWidth(),
@@ -2767,12 +2775,12 @@ fun ModelItem(
                                 ) {
                                     if (is512Ready) {
                                         OutlinedButton(onClick = { bonsaiGen.deleteHd512Graphs(bonsaiDir) }) {
-                                            Text("Remove 512×512 HD", style = MaterialTheme.typography.labelSmall)
+                                            Text(localizedUiText("Remove 512×512 HD"), style = MaterialTheme.typography.labelSmall)
                                         }
                                     } else {
                                         val token = com.shounak.localmeshai.utils.AppSettings.getInstance(bonsaiContext).settings.collectAsState().value.huggingFaceToken
                                         OutlinedButton(onClick = { bonsaiGen.startHd512AddonDownload(bonsaiDir, token) }) {
-                                            Text("Download 512×512 HD", style = MaterialTheme.typography.labelSmall)
+                                            Text(localizedUiText("Download 512×512 HD"), style = MaterialTheme.typography.labelSmall)
                                         }
                                     }
                                 }
@@ -2830,7 +2838,7 @@ fun ModelItem(
                         )
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(
-                            text = "Removing…",
+                            localizedUiText("Removing…"),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.error
                         )
@@ -2846,7 +2854,7 @@ fun ModelItem(
                     ) {
                         Icon(AppIcons.Delete, contentDescription = null, modifier = Modifier.size(16.dp), tint = MaterialTheme.colorScheme.error.copy(alpha = 0.85f))
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text(if (isCustomWithoutFile) "Remove" else "Delete", color = MaterialTheme.colorScheme.error.copy(alpha = 0.90f), style = MaterialTheme.typography.labelMedium)
+                        Text(localizedUiText(if (isCustomWithoutFile) "Remove" else "Delete"), color = MaterialTheme.colorScheme.error.copy(alpha = 0.90f), style = MaterialTheme.typography.labelMedium)
                     }
                 }
 
@@ -2861,7 +2869,7 @@ fun ModelItem(
                     ) {
                         Icon(AppIcons.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text("Relink files")
+                        Text(localizedUiText("Relink files"))
                     }
                 }
 
@@ -2937,13 +2945,13 @@ fun ModelItem(
                                         }
                                         Column(modifier = Modifier.weight(1f)) {
                                             Text(
-                                                text = titleText,
+                                                localizedUiText(titleText),
                                                 style = MaterialTheme.typography.titleMedium,
                                                 fontWeight = FontWeight.Bold,
                                                 color = colors.onSurface
                                             )
                                             Text(
-                                                text = "${model.cleanDisplayName} • ${model.displayBackend}",
+                                                localizedUiText("${model.cleanDisplayName} • ${model.displayBackend}"),
                                                 style = MaterialTheme.typography.bodySmall,
                                                 color = colors.onSurfaceVariant
                                             )
@@ -2968,7 +2976,7 @@ fun ModelItem(
                                                     tintColor = if (!benchAudioInput) colors.primary.copy(alpha = 0.30f) else colors.surfaceContainerHighest,
                                                     contentPadding = PaddingValues(horizontal = 12.dp, vertical = 0.dp)
                                                 ) {
-                                                    Text(if (!benchAudioInput) "Image ✓" else "Image", style = MaterialTheme.typography.labelMedium)
+                                                    Text(localizedUiText(if (!benchAudioInput) "Image ✓" else "Image"), style = MaterialTheme.typography.labelMedium)
                                                 }
                                                 LiquidGlassButton(
                                                     onClick = { benchAudioInput = true; benchResult = null },
@@ -2978,7 +2986,7 @@ fun ModelItem(
                                                     tintColor = if (benchAudioInput) colors.primary.copy(alpha = 0.30f) else colors.surfaceContainerHighest,
                                                     contentPadding = PaddingValues(horizontal = 12.dp, vertical = 0.dp)
                                                 ) {
-                                                    Text(if (benchAudioInput) "Audio ✓" else "Audio", style = MaterialTheme.typography.labelMedium)
+                                                    Text(localizedUiText(if (benchAudioInput) "Audio ✓" else "Audio"), style = MaterialTheme.typography.labelMedium)
                                                 }
                                             }
                                         }
@@ -2999,14 +3007,14 @@ fun ModelItem(
                                                         modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(4.dp))
                                                     )
                                                     Text(
-                                                        if (isStoppingBench) "Stopping benchmark..." else (benchProgress?.phase ?: "Starting benchmark..."),
+                                                        localizedUiText(if (isStoppingBench) "Stopping benchmark..." else (benchProgress?.phase ?: "Starting benchmark...")),
                                                         style = MaterialTheme.typography.bodyMedium,
                                                         fontWeight = FontWeight.SemiBold,
                                                         color = colors.onSurface
                                                     )
                                                     if (!benchProgress?.detail.isNullOrBlank()) {
                                                         Text(
-                                                            benchProgress!!.detail,
+                                                            localizedUiText(benchProgress!!.detail),
                                                             style = MaterialTheme.typography.bodySmall,
                                                             color = colors.onSurfaceVariant
                                                         )
@@ -3021,7 +3029,7 @@ fun ModelItem(
                                                 modifier = Modifier.fillMaxWidth()
                                             ) {
                                                 Text(
-                                                    "❌ Benchmark Error: $benchError",
+                                                    localizedUiText("❌ Benchmark Error: $benchError"),
                                                     color = colors.error,
                                                     style = MaterialTheme.typography.bodySmall,
                                                     modifier = Modifier.padding(12.dp)
@@ -3054,11 +3062,11 @@ fun ModelItem(
                                                         verticalAlignment = Alignment.CenterVertically
                                                     ) {
                                                         Text(
-                                                            if (isGguf) {
+                                                            localizedUiText(if (isGguf) {
                                                                 if (r.qualifiesVulkan) "✅ Vulkan Qualified" else "ℹ️ CPU Preferred"
                                                             } else {
                                                                 "⚡ Benchmark Completed"
-                                                            },
+                                                            }),
                                                             style = MaterialTheme.typography.titleMedium,
                                                             fontWeight = FontWeight.Bold,
                                                             color = if (isGguf && r.qualifiesVulkan) colors.primary else if (!isGguf) colors.primary else colors.tertiary
@@ -3069,7 +3077,7 @@ fun ModelItem(
                                                             border = BorderStroke(0.7.dp, colors.primary.copy(alpha = 0.45f))
                                                         ) {
                                                             Text(
-                                                                text = activeBadge,
+                                                                localizedUiText(activeBadge),
                                                                 style = MaterialTheme.typography.labelSmall,
                                                                 fontWeight = FontWeight.SemiBold,
                                                                 color = colors.primary,
@@ -3077,23 +3085,23 @@ fun ModelItem(
                                                             )
                                                         }
                                                     }
-                                                    Text(r.summary, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+                                                    Text(localizedUiText(r.summary), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
                                                     HorizontalDivider(color = colors.outlineVariant.copy(alpha = 0.35f))
                                                     if (r.taskLatencyMedianMs != null) {
-                                                        Text("• Warm task latency: ${r.taskLatencyMedianMs.toInt()} ms", style = MaterialTheme.typography.bodySmall)
-                                                        Text("• Cold load + task: ${r.cpuColdLoadFtMs.toInt()} ms", style = MaterialTheme.typography.bodySmall)
+                                                        Text(localizedUiText("• Warm task latency: ${r.taskLatencyMedianMs.toInt()} ms"), style = MaterialTheme.typography.bodySmall)
+                                                        Text(localizedUiText("• Cold load + task: ${r.cpuColdLoadFtMs.toInt()} ms"), style = MaterialTheme.typography.bodySmall)
                                                     } else if (isGguf) {
-                                                        Text("• Warm TTFT: CPU ${r.cpuWarmTtftMedianMs.toInt()} ms vs GPU ${r.vulkanWarmTtftMedianMs.toInt()} ms (${String.format(Locale.US, "%.1f", r.warmTtftImprovementPercent)}% diff)", style = MaterialTheme.typography.bodySmall)
-                                                        Text("• Cold Load + First Token: CPU ${r.cpuColdLoadFtMs.toInt()} ms vs GPU ${r.vulkanColdLoadFtMs.toInt()} ms", style = MaterialTheme.typography.bodySmall)
-                                                        Text("• Sustained Decode: CPU ${String.format(Locale.US, "%.1f", r.cpuDecodeTokPerSec)} t/s vs GPU ${String.format(Locale.US, "%.1f", r.vulkanDecodeTokPerSec)} t/s", style = MaterialTheme.typography.bodySmall)
-                                                        Text("• Frame Time p95: CPU ${String.format(Locale.US, "%.1f", r.cpuFrameP95Ms)} ms vs GPU ${String.format(Locale.US, "%.1f", r.vulkanFrameP95Ms)} ms", style = MaterialTheme.typography.bodySmall)
+                                                        Text(localizedUiText("• Warm TTFT: CPU ${r.cpuWarmTtftMedianMs.toInt()} ms vs GPU ${r.vulkanWarmTtftMedianMs.toInt()} ms (${String.format(Locale.US, "%.1f", r.warmTtftImprovementPercent)}% diff)"), style = MaterialTheme.typography.bodySmall)
+                                                        Text(localizedUiText("• Cold Load + First Token: CPU ${r.cpuColdLoadFtMs.toInt()} ms vs GPU ${r.vulkanColdLoadFtMs.toInt()} ms"), style = MaterialTheme.typography.bodySmall)
+                                                        Text(localizedUiText("• Sustained Decode: CPU ${String.format(Locale.US, "%.1f", r.cpuDecodeTokPerSec)} t/s vs GPU ${String.format(Locale.US, "%.1f", r.vulkanDecodeTokPerSec)} t/s"), style = MaterialTheme.typography.bodySmall)
+                                                        Text(localizedUiText("• Frame Time p95: CPU ${String.format(Locale.US, "%.1f", r.cpuFrameP95Ms)} ms vs GPU ${String.format(Locale.US, "%.1f", r.vulkanFrameP95Ms)} ms"), style = MaterialTheme.typography.bodySmall)
                                                     } else {
-                                                        Text("• Warm TTFT: ${r.cpuWarmTtftMedianMs.toInt()} ms", style = MaterialTheme.typography.bodySmall)
-                                                        Text("• Cold Load + First Token: ${r.cpuColdLoadFtMs.toInt()} ms", style = MaterialTheme.typography.bodySmall)
-                                                        Text("• Sustained Decode: ${String.format(Locale.US, "%.1f", r.cpuDecodeTokPerSec)} t/s", style = MaterialTheme.typography.bodySmall)
-                                                        if (r.uiFramesMeasured) Text("• Frame Time p95: ${String.format(Locale.US, "%.1f", r.cpuFrameP95Ms)} ms", style = MaterialTheme.typography.bodySmall)
+                                                        Text(localizedUiText("• Warm TTFT: ${r.cpuWarmTtftMedianMs.toInt()} ms"), style = MaterialTheme.typography.bodySmall)
+                                                        Text(localizedUiText("• Cold Load + First Token: ${r.cpuColdLoadFtMs.toInt()} ms"), style = MaterialTheme.typography.bodySmall)
+                                                        Text(localizedUiText("• Sustained Decode: ${String.format(Locale.US, "%.1f", r.cpuDecodeTokPerSec)} t/s"), style = MaterialTheme.typography.bodySmall)
+                                                        if (r.uiFramesMeasured) Text(localizedUiText("• Frame Time p95: ${String.format(Locale.US, "%.1f", r.cpuFrameP95Ms)} ms"), style = MaterialTheme.typography.bodySmall)
                                                     }
-                                                    if (r.uiFramesMeasured) Text("• Max UI Render Stall: ${r.maxRenderStallMs} ms", style = MaterialTheme.typography.bodySmall)
+                                                    if (r.uiFramesMeasured) Text(localizedUiText("• Max UI Render Stall: ${r.maxRenderStallMs} ms"), style = MaterialTheme.typography.bodySmall)
                                                 }
                                             }
                                         } else {
@@ -3105,22 +3113,22 @@ fun ModelItem(
                                             ) {
                                                 Column(modifier = Modifier.padding(12.dp)) {
                                                     if (model.supportsVision || model.supportsAudio || model.bundle?.capabilities?.task == com.shounak.localmeshai.models.ModelTask.ImageGeneration) {
-                                                        Text("Runs one cold and three warm tasks with synthetic inputs. Measures completion latency, not output quality.", style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+                                                        Text(localizedUiText("Runs one cold and three warm tasks with synthetic inputs. Measures completion latency, not output quality."), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
                                                     } else if (isGguf && (model.localPath != null || model.bundle != null)) {
                                                         Text(
-                                                            "Runs 5 cold samples and 20 warm samples across CPU and Vulkan to verify if Vulkan improves latency by >= 10% without frame stalls or regressions.",
+                                                            localizedUiText("Runs 5 cold samples and 20 warm samples across CPU and Vulkan to verify if Vulkan improves latency by >= 10% without frame stalls or regressions."),
                                                             style = MaterialTheme.typography.bodySmall,
                                                             color = colors.onSurfaceVariant
                                                         )
                                                     } else if (model.localPath != null || model.bundle != null) {
                                                         Text(
-                                                            "Runs cold load and warm prompt evaluations to measure Time to First Token (TTFT), sustained decode throughput (t/s), and UI frame smoothness.",
+                                                            localizedUiText("Runs cold load and warm prompt evaluations to measure Time to First Token (TTFT), sustained decode throughput (t/s), and UI frame smoothness."),
                                                             style = MaterialTheme.typography.bodySmall,
                                                             color = colors.onSurfaceVariant
                                                         )
                                                     } else {
                                                         Text(
-                                                            "Status: ${model.status}\nContext: ${model.contextWindowTokens ?: 2048} tokens",
+                                                            localizedUiText("Status: ${model.status}\nContext: ${model.contextWindowTokens ?: 2048} tokens"),
                                                             style = MaterialTheme.typography.bodySmall,
                                                             color = colors.onSurfaceVariant
                                                         )
@@ -3149,7 +3157,7 @@ fun ModelItem(
                                                 modifier = Modifier.height(42.dp),
                                                 contentPadding = PaddingValues(horizontal = 16.dp, vertical = 0.dp)
                                             ) {
-                                                Text(if (isStoppingBench) "Stopping..." else "Cancel", style = MaterialTheme.typography.labelLarge)
+                                                Text(localizedUiText(if (isStoppingBench) "Stopping..." else "Cancel"), style = MaterialTheme.typography.labelLarge)
                                             }
                                         } else {
                                             if (benchResult != null) {
@@ -3164,7 +3172,7 @@ fun ModelItem(
                                                     modifier = Modifier.height(42.dp),
                                                     contentPadding = PaddingValues(horizontal = 16.dp, vertical = 0.dp)
                                                 ) {
-                                                    Text("Re-test", style = MaterialTheme.typography.labelLarge)
+                                                    Text(localizedUiText("Re-test"), style = MaterialTheme.typography.labelLarge)
                                                 }
                                             }
 
@@ -3249,7 +3257,7 @@ fun ModelItem(
                                                     )
                                                     Spacer(modifier = Modifier.width(6.dp))
                                                     Text(
-                                                        "Run Check",
+                                                        localizedUiText("Run Check"),
                                                         style = MaterialTheme.typography.labelLarge,
                                                         color = Color.White,
                                                         fontWeight = FontWeight.Bold
@@ -3267,7 +3275,7 @@ fun ModelItem(
                                                     .border(0.8.dp, colors.outlineVariant.copy(alpha = 0.30f), RoundedCornerShape(12.dp)),
                                                 contentPadding = PaddingValues(horizontal = 16.dp, vertical = 0.dp)
                                             ) {
-                                                Text("Close", style = MaterialTheme.typography.labelLarge, color = colors.onSurface)
+                                                Text(localizedUiText("Close"), style = MaterialTheme.typography.labelLarge, color = colors.onSurface)
                                             }
                                         }
                                     }
@@ -3292,7 +3300,7 @@ fun ModelItem(
                     ) {
                         Icon(AppIcons.Tune, contentDescription = null, modifier = Modifier.size(15.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                         Spacer(modifier = Modifier.width(4.dp))
-                        Text("Bench", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurface)
+                        Text(localizedUiText("Bench"), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurface)
                     }
                 }
 
@@ -3320,7 +3328,7 @@ fun ModelItem(
                                     modifier = Modifier.size(22.dp)
                                 )
                                 Text(
-                                    "GGUF Native Diagnostics",
+                                    localizedUiText("GGUF Native Diagnostics"),
                                     fontWeight = FontWeight.Bold,
                                     color = MaterialTheme.colorScheme.onSurface
                                 )
@@ -3341,27 +3349,27 @@ fun ModelItem(
                                     ) {
                                         CircularProgressIndicator(modifier = Modifier.size(24.dp))
                                         Text(
-                                            if (isStoppingGgufDiag) "Stopping native diagnostics..." else "Running native GGUF diagnostics (inspect → load → prompt decode → token generation → free)...",
+                                            localizedUiText(if (isStoppingGgufDiag) "Stopping native diagnostics..." else "Running native GGUF diagnostics (inspect → load → prompt decode → token generation → free)..."),
                                             style = MaterialTheme.typography.bodySmall,
                                             color = MaterialTheme.colorScheme.onSurfaceVariant
                                         )
                                     }
                                 } else if (ggufDiagError != null) {
                                     Text(
-                                        "❌ Diagnostic Error: $ggufDiagError",
+                                        localizedUiText("❌ Diagnostic Error: $ggufDiagError"),
                                         color = MaterialTheme.colorScheme.error,
                                         style = MaterialTheme.typography.bodySmall
                                     )
                                 } else if (ggufDiagReport != null) {
                                     val rep = ggufDiagReport!!
                                     Text(
-                                        rep.toMarkdown(),
+                                        localizedUiText(rep.toMarkdown()),
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurface
                                     )
                                 } else {
                                     Text(
-                                        "No diagnostic output was recorded.",
+                                        localizedUiText("No diagnostic output was recorded."),
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
@@ -3378,14 +3386,14 @@ fun ModelItem(
                                         ggufDiagJob?.cancel()
                                     }
                                 ) {
-                                    Text(if (isStoppingGgufDiag) "Stopping..." else "Cancel")
+                                    Text(localizedUiText(if (isStoppingGgufDiag) "Stopping..." else "Cancel"))
                                 }
                             } else {
                                 GlassActionButton(
                                     hazeState = hazeState,
                                     onClick = { showGgufDiagDialog = false }
                                 ) {
-                                    Text("Close")
+                                    Text(localizedUiText("Close"))
                                 }
                             }
                         },
@@ -3399,7 +3407,7 @@ fun ModelItem(
                                         clipboard.setText(AnnotatedString(ggufDiagReport!!.toMarkdown()))
                                     }
                                 ) {
-                                    Text("Copy Report")
+                                    Text(localizedUiText("Copy Report"))
                                 }
                             }
                         }
@@ -3444,7 +3452,7 @@ fun ModelItem(
                     ) {
                         Icon(AppIcons.Bug, contentDescription = null, modifier = Modifier.size(16.dp))
                         Spacer(modifier = Modifier.width(4.dp))
-                        Text("Diag")
+                        Text(localizedUiText("Diag"))
                     }
                 }
 
@@ -3459,7 +3467,7 @@ fun ModelItem(
                     ) {
                         Icon(AppIcons.Link, contentDescription = null, modifier = Modifier.size(16.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                         Spacer(modifier = Modifier.width(4.dp))
-                        Text("Page", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurface)
+                        Text(localizedUiText("Page"), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurface)
                     }
                 }
 
@@ -3496,11 +3504,11 @@ fun ModelItem(
                                 color = MaterialTheme.colorScheme.error
                             )
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text("Cancelling…")
+                            Text(localizedUiText("Cancelling…"))
                         } else {
                             Icon(AppIcons.Close, contentDescription = null, modifier = Modifier.size(18.dp))
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text("Cancel download")
+                            Text(localizedUiText("Cancel download"))
                         }
                     }
                 }
@@ -3589,7 +3597,7 @@ fun ModelItem(
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = when {
+                        localizedUiText(when {
                             isUnloading -> "Ejecting…"
                             isSelected -> "Eject"
                             model.status == ModelStatus.Downloading -> "Pause"
@@ -3603,7 +3611,7 @@ fun ModelItem(
                             isFuturePlaceholder && model.status == ModelStatus.NeedsConversion -> "Future"
                             isFuturePlaceholder && model.status == ModelStatus.ComingSoon -> "Soon"
                             else -> "Download"
-                        },
+                        }),
                         style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
                         color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
                     )
@@ -3699,22 +3707,22 @@ private fun DeleteModelGlassDialog(
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text(
-                        text = when {
+                        localizedUiText(when {
                             isPaused -> "Remove downloaded data?"
                             isCustomWithoutFile -> "Remove imported model?"
                             isStorageImport -> "Unlink model?"
                             else -> "Delete model?"
-                        },
+                        }),
                         style = MaterialTheme.typography.headlineSmall,
                         color = MaterialTheme.colorScheme.onSurface
                     )
                     Text(
-                        text = when {
+                        localizedUiText(when {
                             isPaused -> "Partial download for \"$modelName\" will be removed. You can start the download again at any time."
                             isCustomWithoutFile -> "\"$modelName\" will be removed from Solus. Original files will not be modified, and you can re-add or download it later."
                             isStorageImport -> "\"$modelName\" will be unlinked from Solus. Original files on your device storage will not be modified or deleted."
                             else -> "\"$modelName\" will be deleted from device storage. You can re-download it later."
-                        },
+                        }),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -3731,7 +3739,7 @@ private fun DeleteModelGlassDialog(
                             tintColor = MaterialTheme.colorScheme.surfaceContainerHighest,
                             contentPadding = PaddingValues(horizontal = 16.dp, vertical = 0.dp)
                         ) {
-                            Text("Cancel")
+                            Text(localizedUiText("Cancel"))
                         }
                         Spacer(modifier = Modifier.width(8.dp))
                         LiquidGlassButton(
@@ -3745,11 +3753,11 @@ private fun DeleteModelGlassDialog(
                             Icon(AppIcons.Delete, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(
-                                when {
+                                localizedUiText(when {
                                     isPaused || isCustomWithoutFile -> "Remove"
                                     isStorageImport -> "Unlink"
                                     else -> "Delete"
-                                }
+                                })
                             )
                         }
                     }
@@ -3795,17 +3803,17 @@ private fun RiskyModelActionDialog(
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text(
-                        text = title,
+                        localizedUiText(title),
                         style = MaterialTheme.typography.headlineSmall,
                         color = MaterialTheme.colorScheme.onSurface
                     )
                     Text(
-                        text = "\"$modelName\" is outside the safe device profile.",
+                        localizedUiText("\"$modelName\" is outside the safe device profile."),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurface
                     )
                     Text(
-                        text = message,
+                        localizedUiText(message),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -3822,7 +3830,7 @@ private fun RiskyModelActionDialog(
                             tintColor = MaterialTheme.colorScheme.surfaceContainerHighest,
                             contentPadding = PaddingValues(horizontal = 16.dp, vertical = 0.dp)
                         ) {
-                            Text("Cancel")
+                            Text(localizedUiText("Cancel"))
                         }
                         LiquidGlassButton(
                             onClick = onConfirm,
@@ -3834,7 +3842,7 @@ private fun RiskyModelActionDialog(
                         ) {
                             Icon(AppIcons.Info, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text(confirmLabel)
+                            Text(localizedUiText(confirmLabel))
                         }
                     }
                 }
@@ -3909,13 +3917,13 @@ private fun HfTokenRequiredDialog(
                         }
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Token Required",
+                                localizedUiText("Token Required"),
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                             Text(
-                                text = "Hugging Face Access Token needed",
+                                localizedUiText("Hugging Face Access Token needed"),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -3938,13 +3946,13 @@ private fun HfTokenRequiredDialog(
                     ) {
                         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             Text(
-                                text = "$modelName requires a Hugging Face Access Token to download.",
+                                localizedUiText("$modelName requires a Hugging Face Access Token to download."),
                                 style = MaterialTheme.typography.bodyMedium,
                                 fontWeight = FontWeight.Medium,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                             Text(
-                                text = "Please open Settings → Providers & API to enter your Hugging Face read token.",
+                                localizedUiText("Please open Settings → Providers & API to enter your Hugging Face read token."),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -3964,7 +3972,7 @@ private fun HfTokenRequiredDialog(
                             tintColor = MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.35f),
                             contentPadding = PaddingValues(horizontal = 16.dp, vertical = 0.dp)
                         ) {
-                            Text("Cancel", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(localizedUiText("Cancel"), color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
 
                         LiquidGlassButton(
@@ -3986,7 +3994,7 @@ private fun HfTokenRequiredDialog(
                             )
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(
-                                "Open Settings",
+                                localizedUiText("Open Settings"),
                                 color = MaterialTheme.colorScheme.primary,
                                 fontWeight = FontWeight.SemiBold
                             )

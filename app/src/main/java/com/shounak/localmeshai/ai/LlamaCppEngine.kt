@@ -1096,6 +1096,10 @@ class LlamaCppEngine @VisibleForTesting internal constructor(
         }
 
         // Step 2: Native model load outside lifecycleLock so inference/UI is not blocked
+        val nativeLoadStarted = Qwen35PerformanceDiagnostics.begin(
+            context, "native_model_load",
+            "backend=${backend.displayName} threads=$threads prefillThreads=$prefillThreads context=$contextWindow"
+        )
         var handle = 0L
         var initError: Throwable? = null
         try {
@@ -1138,6 +1142,11 @@ class LlamaCppEngine @VisibleForTesting internal constructor(
         } catch (t: Throwable) {
             initError = t
         }
+
+        Qwen35PerformanceDiagnostics.end(
+            context, "native_model_load", nativeLoadStarted,
+            "backend=${backend.displayName} handleValid=${handle != 0L} error=${initError?.javaClass?.simpleName ?: "none"}"
+        )
 
         // Step 3: Read metadata and construct configuration before publishing
         var metadataError: Throwable? = null
@@ -1281,10 +1290,15 @@ class LlamaCppEngine @VisibleForTesting internal constructor(
 
         var generationError: String? = null
         var wasStopped = false
+        var firstTokenAtNanos = 0L
+        var lastNativeMetrics: LlamaGenerationMetrics? = null
 
         val callback = object : LlamaTokenCallback {
             override fun onFirstToken() {
-                if (!wasStopped && activeGenerationId == genId) onFirstToken?.invoke()
+                if (!wasStopped && activeGenerationId == genId) {
+                    if (firstTokenAtNanos == 0L) firstTokenAtNanos = android.os.SystemClock.elapsedRealtimeNanos()
+                    onFirstToken?.invoke()
+                }
             }
             override fun onToken(token: String) {
                 if (token.isNotEmpty() && !wasStopped && activeGenerationId == genId) onToken(token)
@@ -1307,7 +1321,9 @@ class LlamaCppEngine @VisibleForTesting internal constructor(
             }
             override fun onMetrics(prefillDurationMs: Long, decodeDurationMs: Long, tokenCount: Int) {
                 if (activeGenerationId == genId) {
-                    onMetrics?.invoke(LlamaGenerationMetrics(prefillDurationMs, decodeDurationMs, tokenCount))
+                    val metrics = LlamaGenerationMetrics(prefillDurationMs, decodeDurationMs, tokenCount)
+                    lastNativeMetrics = metrics
+                    onMetrics?.invoke(metrics)
                 }
             }
             override fun onMetrics(
@@ -1319,16 +1335,16 @@ class LlamaCppEngine @VisibleForTesting internal constructor(
                 evaluatedPromptTokens: Int
             ) {
                 if (activeGenerationId == genId) {
-                    onMetrics?.invoke(
-                        LlamaGenerationMetrics(
-                            prefillDurationMs = prefillDurationMs,
-                            decodeDurationMs = decodeDurationMs,
-                            tokenCount = tokenCount,
-                            promptTokens = promptTokens,
-                            reusedPromptTokens = reusedPromptTokens,
-                            evaluatedPromptTokens = evaluatedPromptTokens
-                        )
+                    val metrics = LlamaGenerationMetrics(
+                        prefillDurationMs = prefillDurationMs,
+                        decodeDurationMs = decodeDurationMs,
+                        tokenCount = tokenCount,
+                        promptTokens = promptTokens,
+                        reusedPromptTokens = reusedPromptTokens,
+                        evaluatedPromptTokens = evaluatedPromptTokens
                     )
+                    lastNativeMetrics = metrics
+                    onMetrics?.invoke(metrics)
                 }
             }
         }
@@ -1347,6 +1363,10 @@ class LlamaCppEngine @VisibleForTesting internal constructor(
                 check(nativeBridge === DefaultLlamaNativeBridge && nativeSupportsTools(leaseHandle)) { "Template does not support tools" }
                 nativeSetToolRequest(leaseHandle, toolRequestJson)
             }
+            val nativeGenerationStarted = Qwen35PerformanceDiagnostics.begin(
+                context, "native_generation",
+                "backend=${_activeBackend.displayName} maxTokens=${samplingParams.maxTokens} promptChars=${prompt.length} threadCountAtEntry"
+            )
             val res = NativeBreadcrumbStore.withBreadcrumb(
                 context = context,
                 lastAction = when {
@@ -1379,6 +1399,16 @@ class LlamaCppEngine @VisibleForTesting internal constructor(
                     seed = samplingParams.seed,
                     enableThinking = enableThinking,
                     callback = callback
+                )
+            }
+            Qwen35PerformanceDiagnostics.end(
+                context, "native_generation", nativeGenerationStarted,
+                "result=$res error=${generationError?.javaClass?.simpleName ?: "none"}"
+            )
+            lastNativeMetrics?.let { metrics ->
+                Qwen35PerformanceDiagnostics.mark(
+                    context, "native_prefill_decode_metrics",
+                    "prefillMs=${metrics.prefillDurationMs} decodeMs=${metrics.decodeDurationMs} tokens=${metrics.tokenCount} promptTokens=${metrics.promptTokens} reusedPromptTokens=${metrics.reusedPromptTokens} evaluatedPromptTokens=${metrics.evaluatedPromptTokens} firstTokenAtNs=$firstTokenAtNanos"
                 )
             }
             if (res < 0 || generationError != null) {

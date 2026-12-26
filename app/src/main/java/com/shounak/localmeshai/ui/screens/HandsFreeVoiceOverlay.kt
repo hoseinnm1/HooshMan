@@ -1,5 +1,7 @@
 package com.shounak.localmeshai.ui.screens
 
+import com.shounak.localmeshai.ui.localization.localizedUiText
+
 import com.shounak.localmeshai.ui.components.AppIcons
 
 import androidx.compose.animation.animateColorAsState
@@ -164,13 +166,13 @@ fun HandsFreeVoiceOverlay(
             ) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "Hands-Free Voice",
+                        localizedUiText("Hands-Free Voice"),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
                         color = colors.onSurface
                     )
                     Text(
-                        text = activeModelName?.let { "Offline · $it" } ?: "100% On-Device",
+                        localizedUiText(activeModelName?.let { "Offline · $it" } ?: "100% On-Device"),
                         style = MaterialTheme.typography.labelSmall,
                         color = colors.onSurfaceVariant
                     )
@@ -210,7 +212,7 @@ fun HandsFreeVoiceOverlay(
                 border = BorderStroke(1.dp, phaseAccent.copy(alpha = 0.55f))
             ) {
                 Text(
-                    text = statusLabel,
+                    localizedUiText(statusLabel),
                     style = MaterialTheme.typography.labelMedium,
                     fontWeight = FontWeight.Bold,
                     color = phaseAccent,
@@ -252,14 +254,14 @@ fun HandsFreeVoiceOverlay(
                             modifier = Modifier.size(36.dp)
                         )
                         Text(
-                            text = "Download Offline Voice Models",
+                            localizedUiText("Download Offline Voice Models"),
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
                             color = colors.onSurface,
                             textAlign = TextAlign.Center
                         )
                         Text(
-                            text = "Voice Mode runs 100% locally using Silero VAD, Whisper Tiny EN, and TinyVoca TTS. None are bundled in the APK.",
+                            localizedUiText("Voice Mode uses local speech recognition and synthesis after the required models are downloaded. Supported languages depend on the installed models; voice assets are not bundled in the APK."),
                             style = MaterialTheme.typography.bodySmall,
                             color = colors.onSurfaceVariant,
                             textAlign = TextAlign.Center
@@ -284,14 +286,14 @@ fun HandsFreeVoiceOverlay(
                                 color = Color(0xFF38BDF8)
                             )
                             Text(
-                                text = state.downloadLabel.ifBlank { "Downloading voice models…" },
+                                localizedUiText(state.downloadLabel.ifBlank { "Downloading voice models…" }),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = Color(0xFF38BDF8)
                             )
                         } else {
                             if (!state.errorMessage.isNullOrBlank()) {
                                 Text(
-                                    text = state.errorMessage,
+                                    localizedUiText(state.errorMessage),
                                     style = MaterialTheme.typography.labelSmall,
                                     color = colors.error,
                                     textAlign = TextAlign.Center
@@ -312,7 +314,7 @@ fun HandsFreeVoiceOverlay(
                                 Icon(AppIcons.Download, contentDescription = null, tint = Color(0xFF38BDF8), modifier = Modifier.size(18.dp))
                                 Spacer(Modifier.width(8.dp))
                                 Text(
-                                    text = if (assetsReadyNow) "Start Voice Mode" else "Download Required Models",
+                                    localizedUiText(if (assetsReadyNow) "Start Voice Mode" else "Download Required Models"),
                                     style = MaterialTheme.typography.labelLarge,
                                     fontWeight = FontWeight.Bold,
                                     color = Color.White,
@@ -320,7 +322,7 @@ fun HandsFreeVoiceOverlay(
                                 )
                             }
                             TextButton(onClick = onOpenModelsTab) {
-                                Text("Manage in Model Manager", color = colors.primary)
+                                Text(localizedUiText("Manage in Model Manager"), color = colors.primary)
                             }
                         }
                     }
@@ -449,7 +451,7 @@ fun HandsFreeVoiceOverlay(
                         ) {
                                 if (!state.errorMessage.isNullOrBlank()) {
                                     Text(
-                                        text = state.errorMessage,
+                                        localizedUiText(state.errorMessage),
                                         style = MaterialTheme.typography.bodySmall,
                                         color = colors.error
                                     )
@@ -457,7 +459,7 @@ fun HandsFreeVoiceOverlay(
                                 val displayCaption = state.spokenDisplayText.ifBlank { state.streamingAssistantText }
                                 if (state.lastUserTranscript.isNotBlank()) {
                                     Text(
-                                        text = "You: ${state.lastUserTranscript}",
+                                        localizedUiText("You: ${state.lastUserTranscript}"),
                                         style = MaterialTheme.typography.bodyMedium,
                                         fontWeight = FontWeight.SemiBold,
                                         color = colors.onSurface
@@ -472,7 +474,7 @@ fun HandsFreeVoiceOverlay(
                                             "Select a downloaded chat model below to start Voice Mode. Hearing and speaking models sit idle until the LLM is initialized."
                                     }
                                     Text(
-                                        text = idleText,
+                                        localizedUiText(idleText),
                                         style = MaterialTheme.typography.bodySmall,
                                         color = colors.onSurfaceVariant,
                                         textAlign = TextAlign.Center,
@@ -480,7 +482,7 @@ fun HandsFreeVoiceOverlay(
                                     )
                                 } else if (state.phase == VoiceModePhase.Initializing && displayCaption.isBlank()) {
                                     Text(
-                                        text = "Initializing Silero VAD, Whisper STT, and TinyVoca voice engines…",
+                                        localizedUiText("Initializing Silero VAD, Whisper STT, and TinyVoca voice engines…"),
                                         style = MaterialTheme.typography.bodySmall,
                                         color = colors.onSurfaceVariant,
                                         textAlign = TextAlign.Center,
@@ -488,11 +490,11 @@ fun HandsFreeVoiceOverlay(
                                     )
                                 } else if (state.phase == VoiceModePhase.Listening && displayCaption.isBlank()) {
                                     Text(
-                                        text = if (state.isMuted) {
+                                        localizedUiText(if (state.isMuted) {
                                             "Microphone is muted — tap the mic button below to resume listening with Silero VAD and Whisper."
                                         } else {
                                             "Speak naturally — Solus listens with Silero VAD, transcribes locally with Whisper, and interrupts immediately if you speak over it."
-                                        },
+                                        }),
                                         style = MaterialTheme.typography.bodySmall,
                                         color = colors.onSurfaceVariant,
                                         textAlign = TextAlign.Center,
@@ -526,13 +528,13 @@ fun HandsFreeVoiceOverlay(
                                         }
                                     }
                                     Text(
-                                        text = annotatedCaption,
+                                        localizedUiText(annotatedCaption),
                                         style = MaterialTheme.typography.bodySmall,
                                         color = colors.onSurface.copy(alpha = 0.90f)
                                     )
                                 } else if (state.phase == VoiceModePhase.Thinking) {
                                     Text(
-                                        text = "Preparing spoken reply…",
+                                        localizedUiText("Preparing spoken reply…"),
                                         style = MaterialTheme.typography.bodySmall,
                                         color = colors.onSurfaceVariant
                                     )
@@ -584,7 +586,7 @@ fun HandsFreeVoiceOverlay(
                             ) {
                                 Icon(AppIcons.Stop, contentDescription = null, tint = Color.White, modifier = Modifier.size(16.dp))
                                 Spacer(Modifier.width(6.dp))
-                                Text("Interrupt", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = Color.White)
+                                Text(localizedUiText("Interrupt"), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = Color.White)
                             }
                         }
                     }
@@ -667,7 +669,7 @@ fun HandsFreeVoiceOverlay(
                                         Spacer(Modifier.width(7.dp))
                                     }
                                     Text(
-                                        text = activeModelName?.takeIf { it.isNotBlank() } ?: "Select model",
+                                        localizedUiText(activeModelName?.takeIf { it.isNotBlank() } ?: "Select model"),
                                         style = MaterialTheme.typography.labelLarge,
                                         fontWeight = FontWeight.SemiBold,
                                         color = colors.onSurface,
@@ -708,13 +710,13 @@ fun HandsFreeVoiceOverlay(
                                         text = {
                                             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                                                 Text(
-                                                    text = "No chat models downloaded",
+                                                    localizedUiText("No chat models downloaded"),
                                                     style = MaterialTheme.typography.bodyMedium,
                                                     fontWeight = FontWeight.SemiBold,
                                                     color = colors.onSurface
                                                 )
                                                 Text(
-                                                    text = "Tap to open Model Manager",
+                                                    localizedUiText("Tap to open Model Manager"),
                                                     style = MaterialTheme.typography.labelSmall,
                                                     color = colors.primary
                                                 )
@@ -745,7 +747,7 @@ fun HandsFreeVoiceOverlay(
                                                     ) {
                                                         Column(modifier = Modifier.weight(1f)) {
                                                             Text(
-                                                                text = model.cleanDisplayName,
+                                                                localizedUiText(model.cleanDisplayName),
                                                                 style = MaterialTheme.typography.bodyMedium,
                                                                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
                                                                 color = if (isSelected) colors.primary else colors.onSurface,
@@ -753,12 +755,12 @@ fun HandsFreeVoiceOverlay(
                                                                 overflow = TextOverflow.Ellipsis
                                                             )
                                                             Text(
-                                                                text = when {
+                                                                localizedUiText(when {
                                                                     isSelected && isModelReady -> "Loaded"
                                                                     isSelected && isModelInitializing -> "Initializing…"
                                                                     model.supportsVision -> "Multimodal · ${model.size}"
                                                                     else -> "Text · ${model.size}"
-                                                                },
+                                                                }),
                                                                 style = MaterialTheme.typography.labelSmall,
                                                                 color = if (isSelected && isModelReady) Color(0xFF4CAF50) else colors.onSurfaceVariant,
                                                                 maxLines = 1,
@@ -820,12 +822,12 @@ private fun VoiceReadinessRow(label: String, ready: Boolean) {
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(
-            text = label,
+            localizedUiText(label),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurface
         )
         Text(
-            text = if (ready) "Downloaded" else "Missing",
+            localizedUiText(if (ready) "Downloaded" else "Missing"),
             style = MaterialTheme.typography.labelSmall,
             fontWeight = FontWeight.SemiBold,
             color = if (ready) Color(0xFF10B981) else MaterialTheme.colorScheme.error

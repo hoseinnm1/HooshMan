@@ -1,25 +1,51 @@
-# Privacy Policy for Solus
+# سیاست حریم خصوصی هوش من
 
-**Last updated:** December 8, 2026
+**آخرین به‌روزرسانی:** ۱۸ دسامبر ۲۰۲۶
 
-Solus ("the App"), developed by Shounak Patra, is an offline-first, open-source AI application for Android.
+«هوش من» یک برنامهٔ اندرویدی متن‌باز و آفلاین‌محور برای اجرای مدل‌های هوش مصنوعی روی دستگاه است.
 
-## 1. Data Collection
-Solus does **not** collect, store, sell, or transmit your personal data, conversations, documents, voice recordings, images, or usage analytics to any developer server. The App contains zero telemetry, zero ads, and zero tracking SDKs.
+## ۱. گردآوری داده
 
-## 2. On-Device Processing & Permissions
-- **Chats, Documents (RAG), Memory & Generated Images:** Processed and stored strictly on your device.
-- **Microphone (optional):** Used locally on-device for speech-to-text (Whisper) and Voice Activity Detection (Silero VAD) only when you activate voice input or Hands-Free Voice Mode. Audio is never uploaded to any server.
-- **Camera & Photos/Storage (optional):** Used locally only when you explicitly attach an image, document, or import/export model files and backups.
+برنامه برای تبلیغات یا تحلیل رفتار، داده‌ها را به‌طور خودکار به سرور توسعه‌دهنده ارسال نمی‌کند. گفت‌وگوها، اسناد، حافظهٔ برنامه و فایل‌های تولیدشده در فضای خصوصی برنامه روی دستگاه نگهداری می‌شوند؛ مگر آنکه کاربر خودش از قابلیت اشتراک‌گذاری، خروجی‌گرفتن یا ارسال گزارش استفاده کند.
 
-## 3. Optional Network Features
-Solus works completely offline once models are downloaded. Internet access is used only when you explicitly trigger:
-- Downloading AI models from Hugging Face or direct URLs inside Model Manager.
-- Checking for GitHub app updates or using optional DuckDuckGo web search / Wikipedia skills.
-- Enabling the optional LAN Local API Server or connecting to an MCP endpoint you configure.
+## ۲. پردازش روی دستگاه و مجوزها
 
-## 4. Credentials & Security
-Optional Hugging Face access tokens are encrypted locally using Android Keystore and excluded from workspace backups.
+- **گفت‌وگو و مدل‌های محلی:** وقتی مدل محلی انتخاب شده باشد، پردازش روی سخت‌افزار گوشی انجام می‌شود.
+- **اسناد و پایگاه دانش:** فایل‌هایی که کاربر انتخاب می‌کند برای پردازش و جست‌وجوی محلی استفاده می‌شوند.
+- **میکروفون:** فقط هنگام فعال‌کردن ورودی صوتی یا حالت گفت‌وگوی صوتی استفاده می‌شود. مسیرهای صوتی محلی برنامه برای تشخیص گفتار و تبدیل متن به گفتار طراحی شده‌اند.
+- **تصاویر و فایل‌ها:** فقط پس از انتخاب یا پیوست‌کردن توسط کاربر در اختیار قابلیت مربوط قرار می‌گیرند.
+- **ذخیره‌سازی:** داده‌های داخلی برنامه در فضای خصوصی برنامه قرار می‌گیرند. فایل‌هایی که کاربر صادر یا به اشتراک می‌گذارد، از کنترل فضای خصوصی برنامه خارج می‌شوند.
 
-## 5. Contact
-For privacy questions or requests, contact **Shounak Patra** at **shounakpatra68@gmail.com** or via [GitHub Issues](https://github.com/ShounakPatra/Solus/issues).
+## ۳. ارتباطات شبکه‌ای اختیاری
+
+برنامه پس از دانلود مدل‌های موردنیاز می‌تواند برای قابلیت‌های محلی بدون اینترنت کار کند. اتصال شبکه برای مواردی استفاده می‌شود که کاربر آن‌ها را فعال یا درخواست می‌کند، از جمله:
+
+- دانلود مدل‌ها و فایل‌های همراه از Hugging Face یا نشانی‌هایی که کاربر انتخاب می‌کند؛
+- بررسی نسخه‌های جدید از مخزن رسمی GitHub هوش من؛ این بررسی در صورت فعال‌بودن تنظیم مربوط ممکن است به‌صورت دوره‌ای در پس‌زمینه انجام شود؛
+- جست‌وجوی وب یا دریافت اطلاعات از سرویس‌های بیرونی؛
+- اتصال به سرورهای MCP یا APIهایی که کاربر خودش پیکربندی می‌کند؛
+- ارسال دستی گزارش خطا یا بازخورد به مخزن GitHub.
+
+هنگام استفاده از سرویس بیرونی، درخواست یا داده‌ای که کاربر برای آن سرویس می‌فرستد ممکن است به همان سرویس منتقل شود و تابع سیاست حریم خصوصی آن سرویس است. پیش از اتصال، نشانی و اعتبار سرویس را بررسی کنید.
+
+## ۴. توکن‌ها و اطلاعات دسترسی
+
+توکن Hugging Face، کلیدهای سرویس‌های جست‌وجو، توکن API محلی و اطلاعات ورود سرورهای MCP با استفاده از رمزنگاری AES-GCM و کلید نگهداری‌شده در Android Keystore در فضای خصوصی برنامه ذخیره می‌شوند. هنگام ارتقا از نسخه‌های قدیمی، مقدار متنی قبلی فقط پس از ذخیره و ثبت موفق نسخهٔ رمزگذاری‌شده پاک می‌شود. اگر کلید دستگاه در دسترس نباشد یا رمزگشایی شکست بخورد، دادهٔ رمزگذاری‌شده برای جلوگیری از نابودی اطلاعات دست‌نخورده باقی می‌ماند. این اطلاعات را در اختیار اشخاص دیگر قرار ندهید؛ امنیت دستگاه، قفل صفحه و فایل‌های پشتیبان صادرشده نیز اهمیت دارند.
+
+## ۵. پشتیبان‌گیری و اشتراک‌گذاری
+
+خروجی پشتیبان یا گفت‌وگوی اشتراکی ممکن است شامل محتوایی باشد که کاربر در برنامه ذخیره کرده است. پیش از ارسال یا بارگذاری چنین فایلی، محتوای آن را بررسی کنید و فقط با گیرندهٔ مورداعتماد به اشتراک بگذارید.
+
+## ۶. گزارش خطا
+
+گزارش‌های خطا به‌صورت خودکار برای توسعه‌دهنده ارسال نمی‌شوند. ارسال گزارش به مخزن GitHub فقط پس از اقدام صریح کاربر انجام می‌شود.
+
+## ۷. تغییرات این سیاست
+
+با اضافه‌شدن قابلیت‌های شبکه‌ای یا تغییر نحوهٔ پردازش داده‌ها، این سند به‌روزرسانی خواهد شد. تاریخ آخرین تغییر در ابتدای سند درج می‌شود.
+
+## ۸. تماس و گزارش مسئله
+
+برای پرسش‌های مربوط به حریم خصوصی یا گزارش مشکل، از بخش Issues مخزن رسمی استفاده کنید:
+
+https://github.com/hoseinnm1/HooshMan/issues
