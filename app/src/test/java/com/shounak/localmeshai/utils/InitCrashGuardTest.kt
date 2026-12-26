@@ -195,6 +195,26 @@ class InitCrashGuardTest {
         assertFalse(reopened.isBackendBlacklisted(modelId, InitCrashGuard.BACKEND_NPU))
     }
 
+    @Test fun ambiguousAnrDoesNotBlacklistInterruptedModelOrBackend() {
+        val prefs = FeatureTestPreferences()
+        val modelId = "qwen35_0_8b"
+        InitCrashState(prefs).markBackendStarted(modelId, InitCrashGuard.BACKEND_GPU)
+        InitCrashState(prefs).markNpuStarted(modelId)
+
+        val reopened = InitCrashState(prefs)
+        val anrKind = CrashReportManager.ProcessExitKind.AMBIGUOUS_PROCESS_TERMINATION
+        assertFalse(InitCrashGuard.shouldRecoverInterruptedModelInit(anrKind))
+
+        // This is the same safe cleanup path used by checkAndRecoverCrash for an ambiguous exit.
+        reopened.clearInterruptedNonCrashInit()
+        assertNull(reopened.recoverCrash())
+        assertNull(reopened.recoverBackendCrash())
+        assertNull(reopened.recoverNpuCrash())
+        assertFalse(reopened.isBlocked(modelId))
+        assertFalse(reopened.isBackendBlacklisted(modelId, InitCrashGuard.BACKEND_GPU))
+        assertFalse(reopened.isBackendBlacklisted(modelId, InitCrashGuard.BACKEND_NPU))
+    }
+
     @Test fun ordinaryExitClearsMarkersButConfirmedCrashStillRecoversModel() {
         assertFalse(
             InitCrashGuard.shouldRecoverInterruptedModelInit(
