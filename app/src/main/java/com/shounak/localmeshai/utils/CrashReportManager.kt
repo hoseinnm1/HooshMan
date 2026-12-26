@@ -381,6 +381,7 @@ object CrashReportManager {
     internal enum class ProcessExitKind {
         CONFIRMED_CRASH_OR_OOM,
         SYSTEM_RESOURCE_TERMINATION,
+        AMBIGUOUS_PROCESS_TERMINATION,
         NON_CRASH_USER_OR_SYSTEM_EXIT,
         UNAVAILABLE
     }
@@ -389,9 +390,9 @@ object CrashReportManager {
     internal fun classifyProcessExitReason(reason: Int, status: Int = 0): ProcessExitKind = when (reason) {
         ApplicationExitInfo.REASON_LOW_MEMORY,
         ApplicationExitInfo.REASON_EXCESSIVE_RESOURCE_USAGE -> ProcessExitKind.SYSTEM_RESOURCE_TERMINATION
+        ApplicationExitInfo.REASON_ANR -> ProcessExitKind.AMBIGUOUS_PROCESS_TERMINATION
         ApplicationExitInfo.REASON_CRASH_NATIVE,
-        ApplicationExitInfo.REASON_CRASH,
-        ApplicationExitInfo.REASON_ANR -> ProcessExitKind.CONFIRMED_CRASH_OR_OOM
+        ApplicationExitInfo.REASON_CRASH -> ProcessExitKind.CONFIRMED_CRASH_OR_OOM
         ApplicationExitInfo.REASON_SIGNALED -> if (isFatalCrashExitReason(reason, status)) {
             ProcessExitKind.CONFIRMED_CRASH_OR_OOM
         } else {
