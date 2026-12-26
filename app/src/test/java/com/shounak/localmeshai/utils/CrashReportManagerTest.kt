@@ -18,7 +18,7 @@ class CrashReportManagerTest {
         val report = CrashReport(
             timestamp = now,
             title = "NullPointerException: Attempt to invoke virtual method",
-            details = "### Solus Crash Report\n- **Device:** Google Pixel 8\n```\njava.lang.NullPointerException\n```",
+            details = "### HooshMan Crash Report\n- **Device:** Google Pixel 8\n```\njava.lang.NullPointerException\n```",
             isNativeCrash = false
         )
 
@@ -42,10 +42,10 @@ class CrashReportManagerTest {
 
     @Test
     fun gitHubIssuesUrlTargetOwner() {
-        assertEquals("ShounakPatra", CrashReportManager.GITHUB_REPO_OWNER)
-        assertEquals("Solus", CrashReportManager.GITHUB_REPO_NAME)
+        assertEquals("hoseinnm1", CrashReportManager.GITHUB_REPO_OWNER)
+        assertEquals("HooshMan", CrashReportManager.GITHUB_REPO_NAME)
         assertEquals(
-            "https://github.com/ShounakPatra/Solus/issues/new",
+            "https://github.com/hoseinnm1/HooshMan/issues/new",
             CrashReportManager.GITHUB_ISSUES_URL
         )
     }
@@ -157,6 +157,47 @@ class CrashReportManagerTest {
         assertTrue(decodedBody.contains("### Top Stack Frames"))
         assertTrue(decodedBody.contains("NativeEngine.step0"))
         println("SAMPLE_DECODED_GITHUB_BODY_START\n$decodedBody\nSAMPLE_DECODED_GITHUB_BODY_END")
+    }
+
+    @Test
+    fun resourcePressureExitsAreNotMisclassifiedAsNativeCrashes() {
+        val lmk = android.app.ApplicationExitInfo.REASON_LOW_MEMORY
+        val excessive = android.app.ApplicationExitInfo.REASON_EXCESSIVE_RESOURCE_USAGE
+        val native = android.app.ApplicationExitInfo.REASON_CRASH_NATIVE
+        val javaCrash = android.app.ApplicationExitInfo.REASON_CRASH
+        val anr = android.app.ApplicationExitInfo.REASON_ANR
+
+        assertEquals(
+            CrashReportManager.ProcessExitKind.SYSTEM_RESOURCE_TERMINATION,
+            CrashReportManager.classifyProcessExitReason(lmk)
+        )
+        assertEquals(
+            CrashReportManager.ProcessExitKind.SYSTEM_RESOURCE_TERMINATION,
+            CrashReportManager.classifyProcessExitReason(excessive)
+        )
+        assertEquals(
+            CrashReportManager.ProcessExitKind.CONFIRMED_CRASH_OR_OOM,
+            CrashReportManager.classifyProcessExitReason(native)
+        )
+        assertEquals(
+            CrashReportManager.ProcessExitKind.CONFIRMED_CRASH_OR_OOM,
+            CrashReportManager.classifyProcessExitReason(javaCrash)
+        )
+        assertEquals(
+            CrashReportManager.ProcessExitKind.AMBIGUOUS_PROCESS_TERMINATION,
+            CrashReportManager.classifyProcessExitReason(anr)
+        )
+        assertFalse(CrashReportManager.isNativeExitReason(lmk))
+        assertFalse(CrashReportManager.isNativeExitReason(excessive))
+        assertTrue(CrashReportManager.isNativeExitReason(native))
+        assertEquals(
+            "Android System Termination / Low Memory Kill (LMK)",
+            CrashReportManager.reportClassificationForExitReason(lmk)
+        )
+        assertEquals(
+            "Android Application Not Responding (ANR)",
+            CrashReportManager.reportClassificationForExitReason(android.app.ApplicationExitInfo.REASON_ANR)
+        )
     }
 
     @Test

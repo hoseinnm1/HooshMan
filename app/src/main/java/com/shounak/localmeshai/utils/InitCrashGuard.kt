@@ -86,9 +86,16 @@ object InitCrashGuard {
     const val BACKEND_NPU = "NPU"
     const val BACKEND_GPU = "GPU"
     const val BACKEND_CPU = "CPU"
+    internal fun shouldRecoverInterruptedModelInit(exitKind: CrashReportManager.ProcessExitKind): Boolean =
+        exitKind == CrashReportManager.ProcessExitKind.CONFIRMED_CRASH_OR_OOM ||
+            exitKind == CrashReportManager.ProcessExitKind.UNAVAILABLE
+
     @Synchronized fun checkAndRecoverCrash(context: Context): String? {
         val exitKind = CrashReportManager.classifyLatestProcessExit(context)
-        if (exitKind == CrashReportManager.ProcessExitKind.NON_CRASH_USER_OR_SYSTEM_EXIT) {
+        if (!shouldRecoverInterruptedModelInit(exitKind)) {
+            // ANR alone is ambiguous: current breadcrumbs do not carry a stable model ID plus init phase,
+            // so an ANR cannot safely be attributed to this in-progress model or used to blacklist it.
+            // User/system stops and Android resource-pressure kills must not blacklist a model backend.
             state(context).clearInterruptedNonCrashInit()
             return null
         }

@@ -6,7 +6,7 @@ import java.nio.*
 
 /** Owns cached ORT results until the following decode completes. Never closes borrowed cache tensors. */
 internal class OnnxTextSession(private val session: OrtSession, private val config: JSONObject) : AutoCloseable {
-    private val environment = OrtEnvironment.getEnvironment()
+    private val environment = HooshManOnnxRuntime.environment()
     private val inputs = session.inputInfo.mapValues { (_, node) -> node.info as? TensorInfo ?: error("ONNX text inputs must be tensors") }
     private val caches = inputs.keys.filter { it.startsWith("past_key_values.") }
     private val outputs = caches.associateWith { name ->

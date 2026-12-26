@@ -8,6 +8,7 @@ import ai.onnxruntime.TensorInfo
 import android.content.Context
 import android.util.Log
 import com.shounak.localmeshai.ai.CandleBridge
+import com.shounak.localmeshai.ai.HooshManOnnxRuntime
 import com.shounak.localmeshai.ai.RuntimeExecutionPolicy
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.runBlocking
@@ -84,7 +85,7 @@ class WhisperOnnxRecognizer(
     private val context: Context,
     private val modelDir: File
 ) : AutoCloseable {
-    private val env: OrtEnvironment = OrtEnvironment.getEnvironment()
+    private val env: OrtEnvironment = HooshManOnnxRuntime.environment()
     private val runMutex = Mutex()
     private val closed = AtomicBoolean(false)
     private val activeRunOptions = AtomicReference<OrtSession.RunOptions?>(null)

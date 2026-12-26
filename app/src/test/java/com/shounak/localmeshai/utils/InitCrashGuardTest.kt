@@ -175,6 +175,64 @@ class InitCrashGuardTest {
         assertFalse(prefs.contains("init_in_progress_model_id"))
         assertFalse(prefs.contains("npu_init_in_progress_model_id"))
     }
+    @Test fun androidResourcePressureExitDoesNotBlockOrDemoteInterruptedModel() {
+        val prefs = FeatureTestPreferences()
+        val modelId = "qwen35_0_8b"
+        InitCrashState(prefs).markBackendStarted(modelId, InitCrashGuard.BACKEND_GPU)
+        InitCrashState(prefs).markNpuStarted(modelId)
+
+        val reopened = InitCrashState(prefs)
+        assertFalse(
+            InitCrashGuard.shouldRecoverInterruptedModelInit(
+                CrashReportManager.ProcessExitKind.SYSTEM_RESOURCE_TERMINATION
+            )
+        )
+        reopened.clearInterruptedNonCrashInit()
+        assertNull(reopened.recoverCrash())
+        assertNull(reopened.recoverBackendCrash())
+        assertNull(reopened.recoverNpuCrash())
+        assertFalse(reopened.isBackendBlacklisted(modelId, InitCrashGuard.BACKEND_GPU))
+        assertFalse(reopened.isBackendBlacklisted(modelId, InitCrashGuard.BACKEND_NPU))
+    }
+
+    @Test fun ambiguousAnrDoesNotBlacklistInterruptedModelOrBackend() {
+        val prefs = FeatureTestPreferences()
+        val modelId = "qwen35_0_8b"
+        InitCrashState(prefs).markBackendStarted(modelId, InitCrashGuard.BACKEND_GPU)
+        InitCrashState(prefs).markNpuStarted(modelId)
+
+        val reopened = InitCrashState(prefs)
+        val anrKind = CrashReportManager.ProcessExitKind.AMBIGUOUS_PROCESS_TERMINATION
+        assertFalse(InitCrashGuard.shouldRecoverInterruptedModelInit(anrKind))
+
+        // This is the same safe cleanup path used by checkAndRecoverCrash for an ambiguous exit.
+        reopened.clearInterruptedNonCrashInit()
+        assertNull(reopened.recoverCrash())
+        assertNull(reopened.recoverBackendCrash())
+        assertNull(reopened.recoverNpuCrash())
+        assertFalse(reopened.isBlocked(modelId))
+        assertFalse(reopened.isBackendBlacklisted(modelId, InitCrashGuard.BACKEND_GPU))
+        assertFalse(reopened.isBackendBlacklisted(modelId, InitCrashGuard.BACKEND_NPU))
+    }
+
+    @Test fun ordinaryExitClearsMarkersButConfirmedCrashStillRecoversModel() {
+        assertFalse(
+            InitCrashGuard.shouldRecoverInterruptedModelInit(
+                CrashReportManager.ProcessExitKind.NON_CRASH_USER_OR_SYSTEM_EXIT
+            )
+        )
+        assertTrue(
+            InitCrashGuard.shouldRecoverInterruptedModelInit(
+                CrashReportManager.ProcessExitKind.CONFIRMED_CRASH_OR_OOM
+            )
+        )
+        assertTrue(
+            InitCrashGuard.shouldRecoverInterruptedModelInit(
+                CrashReportManager.ProcessExitKind.UNAVAILABLE
+            )
+        )
+    }
+
     @Test fun exitReasonClassifierIgnoresUserCloseAndKillSignalsAcrossAllModels() {
         assertFalse(CrashReportManager.isFatalCrashExitReason(android.app.ApplicationExitInfo.REASON_USER_REQUESTED))
         assertFalse(CrashReportManager.isFatalCrashExitReason(android.app.ApplicationExitInfo.REASON_USER_STOPPED))
